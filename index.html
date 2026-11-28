@@ -26,8 +26,8 @@
     <div class="brand">
       <img class="brand-mark" src="./assets/icon-192.png" alt="" width="38" height="38">
       <div class="brand-txt">
-        <div class="brand-title">KIMART HQ <span class="sep">·</span> CLASSIFIED OPS</div>
-        <div class="brand-sub">걱정본부 통합 작전 상황실</div>
+        <div class="brand-title">KIMART HQ<span class="wide-only"> <span class="sep">·</span> CLASSIFIED OPS</span></div>
+        <div class="brand-sub">걱정본부 통합 작전실</div>
       </div>
     </div>
     <div class="head-right">
@@ -46,12 +46,12 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2 class="hud-label">OPERATION FLOOR · 작전 상황실</h2>
-      <span class="hint">배지를 탭하면 상세가 열립니다</span>
+      <h2 class="hud-label"><span class="wide-only">OPERATION FLOOR · </span>작전 상황실</h2>
+      <span class="hint">탭해서 상세 보기</span>
     </div>
     <div class="map-wrap" id="mapWrap">
-      <img class="map-img" src="./assets/hq_bg.jpg" width="1400" height="943"
-           alt="아기자기한 미니어처 수사 사무실 — 중앙 작전 테이블, 좌우 요원 책상, 우측 상단 커피 바 휴게실, 좌측 상단 에이전트 대기실">
+      <img class="map-img" src="./assets/hq_bg.jpg" width="1400" height="936"
+           alt="환한 낮빛 수채화풍 수사 사무실 — 중앙 작전 테이블, 좌우 요원 책상, 좌상단 대기실, 우상단 커피 바 휴게실, 벽면 코르크 사건 보드">
       <div class="map-vignette"></div>
       <div class="map-corners"><i></i><i></i><i></i><i></i></div>
     </div>
@@ -64,7 +64,7 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2 class="hud-label">DIVISIONS · 작전 국</h2>
+      <h2 class="hud-label"><span class="wide-only">DIVISIONS · </span>작전 국</h2>
       <span class="hint">국 · 대기실 · 휴게실</span>
     </div>
     <div class="div-grid" id="divGrid"></div>
@@ -76,9 +76,10 @@
 <main class="view" id="view-schedule">
   <section class="panel">
     <div class="panel-head">
-      <h2 class="hud-label">AUTO OPS · 매일 자동 가동 스케줄</h2>
-      <span class="hint" id="nowLine"></span>
+      <h2 class="hud-label"><span class="wide-only">AUTO OPS · </span>자동 가동 스케줄</h2>
+      <span class="hint">매일 반복</span>
     </div>
+    <div class="now-line" id="nowLine"></div>
     <div class="sched-summary" id="schedSummary"></div>
     <div class="tl" id="tlList"></div>
   </section>
@@ -88,7 +89,7 @@
 <main class="view" id="view-lounge">
   <section class="panel">
     <div class="panel-head">
-      <h2 class="hud-label">LOUNGE · 본부 컨디션</h2>
+      <h2 class="hud-label"><span class="wide-only">LOUNGE · </span>본부 컨디션</h2>
       <span class="hint">한눈 요약</span>
     </div>
     <div class="sched-summary" id="condGrid"></div>
@@ -96,7 +97,7 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2 class="hud-label">MASTER ROADMAP · 4단계</h2>
+      <h2 class="hud-label"><span class="wide-only">MASTER ROADMAP · </span>4단계 로드맵</h2>
       <span class="hint">1단계 진행 중</span>
     </div>
     <div class="roadmap" id="roadmap"></div>
@@ -104,8 +105,8 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2 class="hud-label">MEMO · 원장님 메모장</h2>
-      <span class="hint">이 브라우저에만 저장</span>
+      <h2 class="hud-label"><span class="wide-only">MEMO · </span>원장님 메모장</h2>
+      <span class="hint">로컬 저장</span>
     </div>
     <div class="memo-wrap">
       <textarea id="memo" class="memo" placeholder="오늘 챙길 것, 아이디어, 마감 메모…"></textarea>
