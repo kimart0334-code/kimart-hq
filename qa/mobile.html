@@ -32,7 +32,9 @@
   var stamp = 'r=' + Date.now();
   document.querySelectorAll('iframe[data-src]').forEach(function (f) {
     var base = f.getAttribute('data-src');
-    f.src = base + (base.indexOf('?') > -1 ? '&' : '?') + stamp;
+    var parts = base.split('#');
+    var sep = parts[0].indexOf('?') > -1 ? '&' : '?';
+    f.src = parts[0] + sep + stamp + (parts[1] ? '#' + parts[1] : '');
   });
 </script>
 </body>
