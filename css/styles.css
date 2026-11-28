@@ -1365,11 +1365,17 @@ body.sheet-open .sheet { transform: translateY(0); }
   align-items: center;
   align-content: center;
   gap: 8px 14px;
-  flex: 1 1 50%;
+  flex: 1 1 55%;
   min-width: 0;
 }
+.adpost-strip .ap-today {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #E2B857;
+}
 .adpost-strip .ap-side {
-  flex: 1 1 42%;
+  flex: 1 1 37%;
   min-width: 0;
   display: flex;
   flex-direction: column;

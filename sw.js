@@ -1,11 +1,11 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-const CACHE = 'kimart-hq-v23';
+const CACHE = 'kimart-hq-v24';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=23',
-  './js/data.js?v=23',
-  './js/app.js?v=23',
+  './css/styles.css?v=24',
+  './js/data.js?v=24',
+  './js/app.js?v=24',
   './manifest.json',
   './assets/hq_scene_v2.jpg?v=15',
   './assets/icon-192.png',
