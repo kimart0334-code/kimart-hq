@@ -306,10 +306,20 @@
     initMemo();
   }
 
+  let memoReady = false;
+
   function initMemo() {
     const memo = $('#memo');
     const state = $('#memoState');
     if (!memo || !state) return;
+
+    if (memoReady) {
+      const saved = readStore(LS_MEMO, { text: '', at: 0 });
+      if (document.activeElement !== memo) memo.value = saved.text || '';
+      paintMemoState(saved.at);
+      return;
+    }
+    memoReady = true;
 
     const saved = readStore(LS_MEMO, { text: '', at: 0 });
     memo.value = saved.text || '';

@@ -515,6 +515,11 @@ button { font: inherit; color: inherit; }
   font-weight: 700;
   color: #F4F8FF;
   letter-spacing: -0.01em;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dc-en {
@@ -524,7 +529,12 @@ button { font: inherit; color: inherit; }
   color: var(--muted-2);
   text-transform: uppercase;
   margin-left: auto;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 42%;
 }
 
 .dc-sum {
@@ -1113,6 +1123,8 @@ body.sheet-open .sheet { transform: translateY(0); }
   padding: 9px 15px;
   cursor: pointer;
 }
+
+.install-btn[hidden] { display: none; }
 
 /* ---------------- responsive ---------------- */
 @media (min-width: 700px) {
