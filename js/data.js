@@ -8,15 +8,15 @@ const HQ_META = {
   title: 'KIMART HQ',
   subtitle: 'CLASSIFIED OPS',
   org: '걱정본부 통합 작전 상황실',
-  stage: { no: 1, total: 4, name: '기반 구축 & 첫 수익화' },
+  stage: { no: 1, total: 4, name: '블로그 키우기 · 애드포스트 승인이 목표' },
   deadline: {
     date: '2026-12-10',
-    label: '못산템 판매 1건',
-    note: '네이버페이 100만 원 이벤트 자동 응모'
+    label: '못산템 판매 1건 마감',
+    note: '이날까지 판매 1건이면 네이버페이 100만 원 이벤트 자동 응모'
   },
   signal: {
     lamp: 'yellow',
-    text: '12/10 집중 · 불오징어집 임시저장 완료 (이미지 삽입 대기) · 가리비 네이버 클립 첫 게시 완료'
+    text: '오늘 한 일 — 가리비 글 발행 · 가리비 클립 첫 게시 · 불오징어집 임시저장 완료 (사진만 넣으면 발행 가능)'
   }
 };
 
