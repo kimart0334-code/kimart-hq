@@ -137,7 +137,9 @@
     btn.setAttribute('aria-label', item.code + ' ' + item.name + ' 상세 열기');
 
     const num = item.num || (kind === 'room' ? '' : '');
-    const inner = item.emblem || num;
+    const inner = item.avatar
+      ? '<img class="hk-avatar" src="' + item.avatar + '" alt="' + item.name + '">'
+      : (item.emblem || num);
     const shortLabel = item.pinLabel || item.name;
     let stateHtml = '';
     if (item.agentState === 'working') {
