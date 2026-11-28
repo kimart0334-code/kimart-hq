@@ -208,7 +208,7 @@
     m.actions.forEach((a) => {
       const c = sosCmdFor(a);
       const who = c.owner === 'pickle' ? '피클' : '뮤즈';
-      html += '<span class="sos-chip">' + a +
+      html += '<span class="sos-chip"><span class="sos-text">' + a + '</span>' +
         '<button type="button" class="sos-run ' + c.owner + '" data-owner="' + c.owner + '" data-wake="' + c.wake + '" data-cmd="' +
         c.cmd.replace(/"/g, '&quot;') +
         '" aria-label="' + who + ' 실행 지시 복사">▶ ' + who + '</button></span>';
@@ -250,7 +250,7 @@
       '<span class="hot-label">이달의 선점 주제 (' + h.month + ')</span>' +
       '<span class="hot-actions">';
     h.topics.forEach((t) => {
-      html += '<span class="hot-chip">' + t +
+      html += '<span class="hot-chip"><span class="hot-text">' + t + '</span>' +
         '<button type="button" class="hot-run" data-owner="muse" data-wake="' + SOS_WAKE_MUSE + '" data-cmd="' +
         hotCmdFor(t).replace(/"/g, '&quot;') +
         '" aria-label="뮤즈 실행 지시 복사">▶ 뮤즈</button></span>';
