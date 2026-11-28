@@ -1457,17 +1457,19 @@ body.sheet-open .sheet { transform: translateY(0); }
 }
 .sos-strip .sos-run {
   flex: none;
-  width: 20px;
   height: 20px;
   border: none;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #E11D48;
   color: #fff;
   font-size: 9px;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
-  padding: 0;
+  padding: 0 8px;
+  white-space: nowrap;
 }
+.sos-strip .sos-run.pickle { background: #D97706; }
 .sos-strip .sos-run:active { transform: scale(0.92); }
 .sos-toast {
   position: fixed;

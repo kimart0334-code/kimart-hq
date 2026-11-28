@@ -134,18 +134,18 @@
   }
 
   const SOS_CMDS = [
-    ['컬렉션을 먹거리', '상황실 지시: 못산템 컬렉션을 먹거리·살림템 위주로 교체해줘. 뷰티 3종(아쿠아 쌀 폼클렌저, 아누아 PDRN 세럼, 아누아 어성초 토너)은 정리 후보로 보고, 블로그 글로 쓸 수 있는 먹거리·살림템으로 교체 후보를 골라서 보여줘.'],
-    ['벌집 샤워타올 후기 글', '상황실 지시: 벌집 샤워타올 후기 글(테디) 기획안부터 만들어줘. 진행되면 크리에이터샵 링크 연결까지 챙겨줘.'],
-    ['불닭·비비고 만두 세트 글', '상황실 지시: 불닭·비비고 만두 세트 글(모카) 기획안부터 만들어줘. 크리에이터샵 링크 연결까지 챙겨줘.'],
-    ['인스타·스레드에 못산템 컬렉션 소개', '상황실 지시: 인스타·스레드에 올릴 못산템 컬렉션 소개 글을 만들어줘. 샵 주소 https://cshop.naver.com/mokashop 를 넣어서.'],
-    ['클립마다 쇼핑 커넥트 태그', '상황실 지시: 앞으로 클립 만들 때마다 쇼핑 커넥트 태그 다는 걸 제작 체크리스트에 넣어줘.']
+    ['컬렉션을 먹거리', 'muse', '상황실 지시: 못산템 컬렉션을 먹거리·살림템 위주로 교체해줘. 뷰티 3종(아쿠아 쌀 폼클렌저, 아누아 PDRN 세럼, 아누아 어성초 토너)은 정리 후보로 보고, 블로그 글로 쓸 수 있는 먹거리·살림템으로 교체 후보를 골라서 보여줘.'],
+    ['벌집 샤워타올 후기 글', 'muse', '상황실 지시: 벌집 샤워타올 후기 글(테디) 기획안부터 만들어줘. 진행되면 크리에이터샵 링크 연결까지 챙겨줘.'],
+    ['불닭·비비고 만두 세트 글', 'muse', '상황실 지시: 불닭·비비고 만두 세트 글(모카) 기획안부터 만들어줘. 크리에이터샵 링크 연결까지 챙겨줘.'],
+    ['인스타·스레드에 못산템 컬렉션 소개', 'pickle', '[피클오더] 상황실 못산템 건: 인스타·스레드에 못산템 컬렉션 소개 올려줘. 샵 주소 https://cshop.naver.com/mokashop 포함해서.'],
+    ['클립마다 쇼핑 커넥트 태그', 'muse', '상황실 지시: 앞으로 클립 만들 때마다 쇼핑 커넥트 태그 다는 걸 제작 체크리스트에 넣어줘.']
   ];
 
   function sosCmdFor(label) {
     for (let i = 0; i < SOS_CMDS.length; i++) {
-      if (label.indexOf(SOS_CMDS[i][0]) !== -1) return SOS_CMDS[i][1];
+      if (label.indexOf(SOS_CMDS[i][0]) !== -1) return { owner: SOS_CMDS[i][1], cmd: SOS_CMDS[i][2] };
     }
-    return '상황실 지시: ' + label + ' — 이거 진행해줘.';
+    return { owner: 'muse', cmd: '상황실 지시: ' + label + ' — 이거 진행해줘.' };
   }
 
   function sosToast(msg) {
@@ -163,8 +163,11 @@
   }
 
   function sosCopy(text, btn) {
+    const isPickle = btn && btn.getAttribute('data-owner') === 'pickle';
     const done = () => {
-      sosToast('지시문이 복사됐어요 — 뮤즈 채팅에 붙여넣으면 바로 시작해요');
+      sosToast(isPickle
+        ? '피클 지시문이 복사됐어요 — 뮤즈 채팅에 붙여넣으면 슬랙으로 전달할게요'
+        : '지시문이 복사됐어요 — 뮤즈 채팅에 붙여넣으면 바로 시작해요');
       if (btn) {
         const old = btn.textContent;
         btn.textContent = '✓';
@@ -201,10 +204,12 @@
       '<span class="sos-count">판매 <b>' + m.sales + '</b>/' + m.target + '건 · ' + dl.text + ' (12/10 마감)</span>' +
       '<span class="sos-actions">';
     m.actions.forEach((a) => {
+      const c = sosCmdFor(a);
+      const who = c.owner === 'pickle' ? '피클' : '뮤즈';
       html += '<span class="sos-chip">' + a +
-        '<button type="button" class="sos-run" data-cmd="' +
-        sosCmdFor(a).replace(/"/g, '&quot;') +
-        '" aria-label="실행 지시 복사">▶</button></span>';
+        '<button type="button" class="sos-run ' + c.owner + '" data-owner="' + c.owner + '" data-cmd="' +
+        c.cmd.replace(/"/g, '&quot;') +
+        '" aria-label="' + who + ' 실행 지시 복사">▶ ' + who + '</button></span>';
     });
     html += '</span>';
     el.innerHTML = html;
