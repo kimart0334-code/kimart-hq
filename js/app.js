@@ -71,15 +71,15 @@
     const stageEl = $('#stagePill');
     if (stageEl) {
       stageEl.innerHTML =
-        '<span class="st-no">STAGE ' + HQ_META.stage.no + '</span>' +
-        '기반 구축 &amp; 첫 수익화';
+        '<span class="st-no">지금 단계</span>' +
+        HQ_META.stage.no + '단계 · ' + HQ_META.stage.name;
     }
 
     const dl = deadlineText();
     const urgent = $('#ddPill');
     if (urgent) {
       urgent.innerHTML =
-        '<span class="pulse"></span><b>' + dl.text + '</b>' +
+        '<span class="pulse"></span><span class="st-no">가장 급한 일</span><b>' + dl.text + '</b>' +
         HQ_META.deadline.label + ' <em>(' +
         HQ_META.deadline.date.slice(5).replace('-', '/') + ')</em>';
     }
@@ -96,7 +96,7 @@
     el.dataset.lamp = sig.lamp || 'yellow';
     el.innerHTML =
       '<span class="sig-lamp"></span>' +
-      '<span class="sig-label">🚦 로드맵 신호등</span>' +
+      '<span class="sig-label">오늘 한 일</span>' +
       '<span class="sig-text">' + sig.text + '</span>';
   }
 
