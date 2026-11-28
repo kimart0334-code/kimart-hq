@@ -100,7 +100,8 @@
         '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
         '<span class="ap-count"><b>' + b.count + '</b>/' + ap.target + '개</span>' +
         '<span class="ap-bar"><i style="width:' + pct + '%"></i></span>' +
-        '<span class="ap-today">' + (b.today || 0) + '</span></span>';
+        '<span class="ap-today">' + (b.today || 0) + '</span>' +
+        '<span class="ap-nb">' + (b.nbTotal == null ? '(이웃 -/-)' : '(이웃 <b>' + (b.nbToday || 0) + '</b>/<b>' + b.nbTotal + '</b>)') + '</span></span>';
     });
     html += '</div><div class="ap-side">';
     DIVISIONS.filter((d) => d.id !== 'div-01' && d.id !== 'div-02').forEach((d) => {

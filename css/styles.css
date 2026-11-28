@@ -1348,9 +1348,11 @@ body.sheet-open .sheet { transform: translateY(0); }
 .adpost-strip .ap-name { font-weight: 700; }
 .adpost-strip .ap-count b { color: #FFE9B8; font-family: var(--mono); }
 .adpost-strip .ap-bar {
-  width: 74px; height: 7px; border-radius: 99px;
+  width: 44px; height: 7px; border-radius: 99px;
   background: rgba(255,255,255,0.14); overflow: hidden; display: inline-block;
 }
+.adpost-strip .ap-nb { color: var(--muted, #B7C7DD); font-size: 11px; white-space: nowrap; }
+.adpost-strip .ap-nb b { color: #7DD3FC; font-family: var(--mono); font-weight: 700; }
 .adpost-strip .ap-bar i {
   display: block; height: 100%; border-radius: 99px;
   background: linear-gradient(90deg, #38BDF8, #E2B857);
