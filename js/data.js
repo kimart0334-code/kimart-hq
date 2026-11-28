@@ -72,7 +72,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '못산템 컬렉션 등록', value: 10, max: 10, unit: '개' }
+    progress: { label: '오늘 블로그 목표', value: 2, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
@@ -97,7 +97,7 @@ const DIVISIONS = [
     agents: ['피클부장', '뮤즈요원', '원장님'],
     times: ['07:00 · 11:30 · 20:00 발행', '10:30 Flow 4컷', '21:00 다음날 시안'],
     links: [{ label: '인스타그램 @kzen.note', url: 'https://www.instagram.com/kzen.note/' }],
-    progress: { label: 'Flow 라이브러리 확보', value: 4, max: 50, unit: '종' }
+    progress: { label: '오늘 3타임 발행', value: 2, max: 3, unit: '편', sub: 'Flow 루프 누적 4/50종' }
   },
   {
     id: 'div-04',
@@ -144,7 +144,8 @@ const DIVISIONS = [
     ],
     agents: ['피클부장', '원장님'],
     times: ['08:00 출석체크 · 1분 퀴즈'],
-    links: []
+    links: [],
+    progress: { label: '오늘 출석·퀴즈', value: 1, max: 2, unit: '건' }
   }
 ];
 
