@@ -247,7 +247,7 @@
     const h = HQ_META.hotTopics;
     if (!h) return;
     let html =
-      '<span class="hot-label">이달의 선점 주제 (' + h.month + ')</span>' +
+      '<span class="hot-label">이달의 선점 (' + h.month + ') · 오늘의 SNS 화제</span>' +
       '<span class="hot-actions">';
     h.topics.forEach((t) => {
       html += '<span class="hot-chip"><span class="hot-text">' + t + '</span>' +
