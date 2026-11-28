@@ -1,13 +1,13 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-const CACHE = 'kimart-hq-v11';
+const CACHE = 'kimart-hq-v12';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=11',
-  './js/data.js?v=11',
-  './js/app.js?v=11',
+  './css/styles.css?v=12',
+  './js/data.js?v=12',
+  './js/app.js?v=12',
   './manifest.json',
-  './assets/hq_bg.jpg?v=11',
+  './assets/hq_bg.jpg?v=12',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',

@@ -161,13 +161,13 @@ const DIVISIONS = [
       { text: '08:00 출석체크', done: true },
       '1분 웹 퀴즈 · 기프티콘 응모',
       '소형 · 지역 체험단 신청',
-      'PC Aside 카카오 선물하기 체험단 (장기 플랜)',
+      { text: 'PC Aside 카카오 선물하기 체험단 1차 신청 완료', done: true },
       '국내 웹 설문 — 엠브레인 · 패널나우 등 (장기 플랜)'
     ],
-    agents: ['피클부장', '원장님'],
+    agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크 · 1분 퀴즈'],
     links: [],
-    progress: { label: '오늘 출석·퀴즈', value: 1, max: 2, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 2, max: 2, unit: '건' }
   }
 ];
 
