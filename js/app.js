@@ -1,0 +1,603 @@
+/* ============================================================
+   KIMART HQ · CLASSIFIED OPS — app
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const LS_CHECKS = 'kimart_hq_checks_v1';
+  const LS_MEMO = 'kimart_hq_memo_v1';
+
+  /* ---------- storage helpers ---------- */
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function writeStore(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ---------- KST time helpers ---------- */
+  const KST_PARTS = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Seoul',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  function kstNow() {
+    const parts = KST_PARTS.formatToParts(new Date());
+    const get = (t) => Number(parts.find((p) => p.type === t).value);
+    return { h: get('hour') % 24, m: get('minute'), s: get('second') };
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  /* ---------- deadline ---------- */
+  function deadlineText() {
+    const target = new Date(HQ_META.deadline.date + 'T23:59:59+09:00').getTime();
+    const now = Date.now();
+    const diff = target - now;
+    if (diff <= 0) return { text: '마감', days: 0 };
+    const days = Math.ceil(diff / 86400000);
+    return { text: 'D-' + days, days: days };
+  }
+
+  /* ---------- header ---------- */
+  function initHeader() {
+    const stageEl = $('#stagePill');
+    if (stageEl) {
+      stageEl.innerHTML =
+        '<span class="st-no">STAGE ' + HQ_META.stage.no + '</span>' +
+        '기반 구축 &amp; 첫 수익화';
+    }
+
+    const dl = deadlineText();
+    const urgent = $('#ddPill');
+    if (urgent) {
+      urgent.innerHTML =
+        '<span class="pulse"></span><b>' + dl.text + '</b>' +
+        HQ_META.deadline.label + ' <em>(' +
+        HQ_META.deadline.date.slice(5).replace('-', '/') + ')</em>';
+    }
+
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
+  function tickClock() {
+    const el = $('#clock');
+    if (!el) return;
+    const t = kstNow();
+    el.innerHTML = pad(t.h) + ':' + pad(t.m) + ':' + pad(t.s) + '<span>KST</span>';
+  }
+
+  /* ---------- map ---------- */
+  function renderMap() {
+    const wrap = $('#mapWrap');
+    if (!wrap) return;
+
+    const frag = document.createDocumentFragment();
+
+    DIVISIONS.forEach((d) => {
+      if (!d.spot) return;
+      frag.appendChild(makeHotspot(d, 'div'));
+    });
+    ROOMS.forEach((r) => {
+      if (!r.spot) return;
+      frag.appendChild(makeHotspot(r, 'room'));
+    });
+
+    wrap.appendChild(frag);
+  }
+
+  function makeHotspot(item, kind) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hotspot';
+    btn.dataset.kind = kind;
+    btn.dataset.open = item.id;
+    btn.style.setProperty('--x', (item.spot ? item.spot.x : 50) + '%');
+    btn.style.setProperty('--y', (item.spot ? item.spot.y : 50) + '%');
+    btn.setAttribute('aria-label', item.code + ' ' + item.name + ' 상세 열기');
+
+    const num = item.num || (kind === 'room' ? '' : '');
+    const inner = num ? num : item.emblem;
+    btn.innerHTML =
+      '<span class="hk-ring"></span>' +
+      '<span class="hk-dot">' + inner + '</span>' +
+      '<span class="hk-label">' + item.name + '</span>';
+
+    btn.addEventListener('click', () => openEntry(item.id));
+    return btn;
+  }
+
+  /* ---------- division cards ---------- */
+  function renderCards() {
+    const grid = $('#divGrid');
+    if (!grid) return;
+
+    const all = DIVISIONS.concat(ROOMS);
+    grid.innerHTML = all
+      .map((d) => {
+        const isRoom = !!d.goto;
+        const kind = isRoom ? 'room' : 'div';
+        const dotClass = d.status === '준비 중' ? 'status-dot warn' : 'status-dot';
+        let bar = '';
+        if (d.progress) {
+          const pct = Math.round((d.progress.value / d.progress.max) * 100);
+          bar =
+            '<div class="dc-bar"><div class="track"><div class="fill" style="width:' +
+            Math.max(2, pct) + '%"></div></div><div class="val">' +
+            d.progress.value + '/' + d.progress.max + d.progress.unit +
+            '</div></div>';
+        }
+        return (
+          '<button type="button" class="div-card" data-kind="' + kind +
+          '" data-open="' + d.id + '">' +
+          '<div class="dc-top">' +
+          '<span class="dc-code">' + d.code + '</span>' +
+          '<span class="' + dotClass + '"></span>' +
+          '<span class="dc-name">' + d.name + '</span>' +
+          '<span class="dc-en">' + d.en + '</span>' +
+          '</div>' +
+          '<div class="dc-sum">' + d.summary + '</div>' +
+          bar +
+          '</button>'
+        );
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-open]').forEach((el) => {
+      el.addEventListener('click', () => openEntry(el.dataset.open));
+    });
+  }
+
+  /* ---------- schedule ---------- */
+  function timeToMinutes(t) {
+    if (!/^\d{2}:\d{2}$/.test(t)) return null;
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function nextScheduleIndex() {
+    const now = kstNow();
+    const nowMin = now.h * 60 + now.m;
+    let best = -1;
+    let bestVal = Infinity;
+    SCHEDULE.forEach((s, i) => {
+      const m = timeToMinutes(s.t);
+      if (m === null) return;
+      if (m > nowMin && m < bestVal) {
+        bestVal = m;
+        best = i;
+      }
+    });
+    if (best === -1) {
+      // nothing left today → first timed entry tomorrow
+      SCHEDULE.forEach((s, i) => {
+        const m = timeToMinutes(s.t);
+        if (m !== null && m < bestVal) {
+          bestVal = m;
+          best = i;
+        }
+      });
+      return { index: best, tomorrow: true };
+    }
+    return { index: best, tomorrow: false };
+  }
+
+  function divById(id) {
+    return DIVISIONS.find((d) => d.id === id) || null;
+  }
+
+  function renderNextOp() {
+    const el = $('#nextOp');
+    if (!el) return;
+    const nx = nextScheduleIndex();
+    const s = SCHEDULE[nx.index];
+    if (!s) return;
+    el.innerHTML =
+      '<span class="nx-k">NEXT</span>' +
+      '<b>' + (nx.tomorrow ? '내일 ' : '') + s.t + '</b>' +
+      '<span class="nx-t">' + s.title + '</span>';
+  }
+
+  function renderSchedule() {
+    const list = $('#tlList');
+    if (!list) return;
+
+    const nx = nextScheduleIndex();
+    const now = kstNow();
+
+    list.innerHTML = SCHEDULE.map((s, i) => {
+      const div = divById(s.div);
+      const isNext = i === nx.index;
+      const modeClass =
+        s.mode === '원장님' ? 'warn' : s.mode === '예약' ? 'cyan' : 'ok';
+      return (
+        '<div class="tl-item' + (isNext ? ' is-next' : '') + '">' +
+        '<div class="tl-top">' +
+        '<span class="tl-time">' + s.t + '</span>' +
+        '<span class="tl-title">' + s.title + '</span>' +
+        (isNext ? '<span class="next-badge">UP NEXT</span>' : '') +
+        '</div>' +
+        '<div class="tl-meta">' +
+        (div ? '<span class="chip">' + div.code + ' ' + div.name + '</span>' : '') +
+        '<span class="chip ' + modeClass + '">' + s.mode + '</span>' +
+        (s.note ? '<span class="tl-note">' + s.note + '</span>' : '') +
+        '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    const sum = $('#schedSummary');
+    if (sum) {
+      const timed = SCHEDULE.filter((s) => timeToMinutes(s.t) !== null).length;
+      const auto = SCHEDULE.filter((s) => s.mode === '자동').length;
+      const owner = SCHEDULE.filter((s) => s.mode === '원장님').length;
+      sum.innerHTML =
+        stat('시각 고정', timed, '건') +
+        stat('자동 처리', auto, '건') +
+        stat('원장님 컨펌', owner, '건');
+    }
+
+    const nowLine = $('#nowLine');
+    if (nowLine) {
+      nowLine.textContent =
+        '지금 ' + pad(now.h) + ':' + pad(now.m) + ' KST · ' +
+        (SCHEDULE[nx.index]
+          ? (nx.tomorrow ? '다음 가동은 내일 ' : '다음 가동은 ') +
+            SCHEDULE[nx.index].t + ' ' + SCHEDULE[nx.index].title
+          : '오늘 가동 종료');
+    }
+  }
+
+  function stat(k, v, unit) {
+    return (
+      '<div class="stat"><div class="k">' + k + '</div>' +
+      '<div class="v">' + v + '<small>' + unit + '</small></div></div>'
+    );
+  }
+
+  /* ---------- lounge ---------- */
+  function renderLounge() {
+    const rm = $('#roadmap');
+    if (rm) {
+      rm.innerHTML = ROADMAP.map((r, i) => {
+        const last = i === ROADMAP.length - 1;
+        return (
+          '<div class="rm-item ' + (r.state === 'now' ? 'now' : '') + '">' +
+          '<div class="rm-rail"><div class="rm-no">' + r.stage + '</div>' +
+          (last ? '' : '<div class="rm-line"></div>') + '</div>' +
+          '<div class="rm-body">' +
+          '<div class="rm-when">STAGE ' + r.stage + ' · ' + r.when + '</div>' +
+          '<div class="rm-name">' + r.name + '</div>' +
+          '<ul class="rm-points">' +
+          r.points.map((p) => '<li>' + p + '</li>').join('') +
+          '</ul></div></div>'
+        );
+      }).join('');
+    }
+
+    const cond = $('#condGrid');
+    if (cond) {
+      const dl = deadlineText();
+      const flow = DIVISIONS.find((d) => d.progress && d.id === 'div-03');
+      cond.innerHTML =
+        stat('현재 단계', HQ_META.stage.no + '/' + HQ_META.stage.total, '') +
+        stat('가동 작전 국', DIVISIONS.filter((d) => d.status === '가동 중').length + '/' + DIVISIONS.length, '') +
+        stat('대기 요원', 4, '명') +
+        stat('급한 마감', dl.text, '') +
+        stat('Flow 라이브러리', flow ? flow.progress.value + '/' + flow.progress.max : '-', '종') +
+        stat('자동 스케줄', SCHEDULE.filter((s) => timeToMinutes(s.t) !== null).length, '건');
+    }
+
+    initMemo();
+  }
+
+  function initMemo() {
+    const memo = $('#memo');
+    const state = $('#memoState');
+    if (!memo || !state) return;
+
+    const saved = readStore(LS_MEMO, { text: '', at: 0 });
+    memo.value = saved.text || '';
+    paintMemoState(saved.at);
+
+    let timer = null;
+    memo.addEventListener('input', () => {
+      state.textContent = '입력 중…';
+      state.style.color = 'var(--cyan)';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const ok = writeStore(LS_MEMO, { text: memo.value, at: Date.now() });
+        paintMemoState(ok ? Date.now() : 0, !ok);
+      }, 420);
+    });
+
+    const clear = $('#memoClear');
+    if (clear) {
+      clear.addEventListener('click', () => {
+        if (!memo.value.trim()) return;
+        if (!window.confirm('메모장 내용을 모두 지울까요?')) return;
+        memo.value = '';
+        writeStore(LS_MEMO, { text: '', at: Date.now() });
+        paintMemoState(Date.now());
+      });
+    }
+
+    function paintMemoState(at, failed) {
+      if (failed) {
+        state.textContent = '저장 실패 — 이 브라우저에서 저장이 막혀 있어요';
+        state.style.color = 'var(--warn)';
+        return;
+      }
+      if (!at) {
+        state.textContent = '이 브라우저에만 저장됩니다';
+        state.style.color = '';
+        return;
+      }
+      const d = new Date(at);
+      state.textContent =
+        '저장됨 · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+        ' (이 브라우저에만)';
+      state.style.color = 'var(--ok)';
+    }
+  }
+
+  /* ---------- detail sheet ---------- */
+  let sheetOpen = false;
+  let lastFocus = null;
+
+  function openEntry(id) {
+    const div = DIVISIONS.find((d) => d.id === id);
+    const room = ROOMS.find((r) => r.id === id);
+
+    if (room && room.goto === 'lounge') {
+      switchView('lounge');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (div) return openSheet(div, 'div');
+    if (room) return openSheet(room, 'room');
+  }
+
+  function openSheet(item, kind) {
+    const sheet = $('#sheet');
+    const body = $('#sheetBody');
+    if (!sheet || !body) return;
+
+    const checks = readStore(LS_CHECKS, {});
+    const dotClass = item.status === '준비 중' ? 'status-dot warn' : 'status-dot';
+
+    let html = '';
+
+    html +=
+      '<div class="sheet-head">' +
+      '<span class="sheet-code">' + item.code + '</span>' +
+      '<div><div class="sheet-title">' + item.name + '</div>' +
+      '<div class="sheet-en">' + item.en + '</div></div>' +
+      '<button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>' +
+      '</div>';
+
+    html += '<div class="sheet-sum"><span class="' + dotClass +
+      '" style="display:inline-block;margin-right:6px"></span>' +
+      item.status + ' · ' + item.summary + '</div>';
+
+    if (item.goal) {
+      html +=
+        '<div class="sheet-sec"><div class="hud-label">MISSION · 임무</div>' +
+        '<div class="sheet-goal">' + item.goal + '</div></div>';
+    }
+
+    /* roster (ready room) */
+    if (item.roster) {
+      html += '<div class="sheet-sec"><div class="hud-label">ROSTER · 요원</div>';
+      html += item.roster
+        .map((p) =>
+          '<div class="roster-item"><div class="roster-top">' +
+          '<span class="status-dot' + (p.state === '빈자리' ? ' warn' : '') + '"></span>' +
+          '<span class="roster-name">' + p.name + '</span>' +
+          '<span class="chip' + (p.state === '빈자리' ? '' : ' cyan') + '" style="margin-left:auto">' +
+          p.state + '</span></div>' +
+          '<div class="roster-role">' + p.role + '</div></div>'
+        )
+        .join('');
+      html += '</div>';
+    }
+
+    /* checklist */
+    if (item.tasks) {
+      const done = item.tasks.filter((_, i) => checks[item.id + ':' + i]).length;
+      html += '<div class="sheet-sec"><div class="hud-label ck-label">CHECKLIST · 오늘 체크 (' +
+        done + '/' + item.tasks.length + ')</div>';
+      html += item.tasks
+        .map((t, i) => {
+          const cid = item.id + ':' + i;
+          const on = !!checks[cid];
+          return (
+            '<label class="task" for="ck-' + cid + '">' +
+            '<input type="checkbox" id="ck-' + cid + '" data-cid="' + cid + '"' +
+            (on ? ' checked' : '') + '>' +
+            '<span class="box"></span><span class="txt">' + t + '</span></label>'
+          );
+        })
+        .join('');
+      html += '</div>';
+    }
+
+    /* agents */
+    if (item.agents) {
+      html += '<div class="sheet-sec"><div class="hud-label">ASSIGNED · 담당</div>' +
+        '<div class="agent-row">' +
+        item.agents.map((a) => '<span class="agent-chip">' + a + '</span>').join('') +
+        '</div></div>';
+    }
+
+    /* schedule */
+    if (item.times) {
+      html += '<div class="sheet-sec"><div class="hud-label">TIMES · 관련 스케줄</div>' +
+        item.times
+          .map((t) => {
+            const m = t.match(/^(\d{2}:\d{2})\s*(.*)$/);
+            return m
+              ? '<div class="time-row"><span class="tk">' + m[1] + '</span><span>' + m[2] + '</span></div>'
+              : '<div class="time-row"><span class="tk">•</span><span>' + t + '</span></div>';
+          })
+          .join('') +
+        '</div>';
+    }
+
+    /* links */
+    if (item.links && item.links.length) {
+      html += '<div class="sheet-sec"><div class="hud-label">LINKS · 바로가기</div>' +
+        item.links
+          .map((l) =>
+            '<a class="link-btn" href="' + l.url + '" target="_blank" rel="noopener noreferrer">↗ ' + l.label + '</a>'
+          )
+          .join(' ') +
+        '</div>';
+    }
+
+    body.innerHTML = html;
+
+    /* wire checklist */
+    body.querySelectorAll('input[data-cid]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const store = readStore(LS_CHECKS, {});
+        if (cb.checked) store[cb.dataset.cid] = true;
+        else delete store[cb.dataset.cid];
+        writeStore(LS_CHECKS, store);
+        const head = body.querySelector('.ck-label');
+        if (head && item.tasks) {
+          const done = item.tasks.filter((_, i) => store[item.id + ':' + i]).length;
+          head.textContent = 'CHECKLIST · 오늘 체크 (' + done + '/' + item.tasks.length + ')';
+        }
+      });
+    });
+
+    const closeBtn = $('#sheetClose');
+    if (closeBtn) closeBtn.addEventListener('click', () => closeSheet(false));
+
+    lastFocus = document.activeElement;
+    document.body.classList.add('sheet-open');
+    sheetOpen = true;
+    sheet.setAttribute('aria-hidden', 'false');
+
+    try {
+      history.pushState({ sheet: item.id }, '');
+    } catch (e) { /* file:// or restricted history */ }
+
+    setTimeout(() => {
+      const c = $('#sheetClose');
+      if (c) c.focus({ preventScroll: true });
+    }, 60);
+  }
+
+  function closeSheet(fromPop) {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    document.body.classList.remove('sheet-open');
+    const sheet = $('#sheet');
+    if (sheet) sheet.setAttribute('aria-hidden', 'true');
+    if (!fromPop && history.state && history.state.sheet) {
+      history.back();
+    } else if (lastFocus && lastFocus.focus) {
+      lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- view switching ---------- */
+  function switchView(name) {
+    document.querySelectorAll('.view').forEach((v) => {
+      v.classList.toggle('is-active', v.id === 'view-' + name);
+    });
+    document.querySelectorAll('.tab').forEach((t) => {
+      const on = t.dataset.view === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (name === 'schedule') renderSchedule();
+    if (name === 'lounge') renderLounge();
+  }
+
+  /* ---------- PWA ---------- */
+  function initPWA() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferred = null;
+    const btn = $('#installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferred = e;
+      if (btn) btn.hidden = false;
+    });
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        if (!deferred) return;
+        deferred.prompt();
+        try { await deferred.userChoice; } catch (e) {}
+        deferred = null;
+        btn.hidden = true;
+      });
+    }
+    window.addEventListener('appinstalled', () => {
+      if (btn) btn.hidden = true;
+    });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    initHeader();
+    renderMap();
+    renderCards();
+    renderNextOp();
+    renderSchedule();
+    renderLounge();
+
+    document.querySelectorAll('.tab').forEach((t) => {
+      t.addEventListener('click', () => switchView(t.dataset.view));
+    });
+
+    const backdrop = $('.sheet-backdrop');
+    if (backdrop) backdrop.addEventListener('click', () => closeSheet(false));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sheetOpen) closeSheet(false);
+    });
+
+    window.addEventListener('popstate', () => {
+      if (sheetOpen) closeSheet(true);
+    });
+
+    // keep "next operation" fresh
+    setInterval(renderNextOp, 60000);
+
+    // manifest shortcuts (#schedule / #lounge)
+    const hash = (location.hash || '').replace('#', '');
+    if (hash === 'schedule' || hash === 'lounge') switchView(hash);
+
+    initPWA();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

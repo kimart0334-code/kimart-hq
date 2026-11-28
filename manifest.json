@@ -1,0 +1,46 @@
+{
+  "name": "KIMART HQ · CLASSIFIED OPS",
+  "short_name": "KIMART HQ",
+  "description": "걱정본부 통합 작전 상황실 — 5개 작전 국, 에이전트 대기실, 요원 휴게실, 매일 자동 가동 스케줄",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0A101D",
+  "theme_color": "#0A101D",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "자동 스케줄",
+      "short_name": "스케줄",
+      "url": "./index.html#schedule"
+    },
+    {
+      "name": "요원 휴게실",
+      "short_name": "휴게실",
+      "url": "./index.html#lounge"
+    }
+  ]
+}
