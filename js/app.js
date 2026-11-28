@@ -133,19 +133,21 @@
     el.innerHTML = html;
   }
 
+  const SOS_WAKE_MUSE = 'https://muse.ai';
+  const SOS_WAKE_SLACK_INST = 'https://w1795696439-2ys587696.slack.com/archives/C0CME8XJN3W';
   const SOS_CMDS = [
-    ['컬렉션을 먹거리', 'muse', '상황실 지시: 못산템 컬렉션을 먹거리·살림템 위주로 교체해줘. 뷰티 3종(아쿠아 쌀 폼클렌저, 아누아 PDRN 세럼, 아누아 어성초 토너)은 정리 후보로 보고, 블로그 글로 쓸 수 있는 먹거리·살림템으로 교체 후보를 골라서 보여줘.'],
-    ['벌집 샤워타올 후기 글', 'muse', '상황실 지시: 벌집 샤워타올 후기 글(테디) 기획안부터 만들어줘. 진행되면 크리에이터샵 링크 연결까지 챙겨줘.'],
-    ['불닭·비비고 만두 세트 글', 'muse', '상황실 지시: 불닭·비비고 만두 세트 글(모카) 기획안부터 만들어줘. 크리에이터샵 링크 연결까지 챙겨줘.'],
-    ['인스타·스레드에 못산템 컬렉션 소개', 'pickle', '[피클오더] 상황실 못산템 건: 인스타·스레드에 못산템 컬렉션 소개 올려줘. 샵 주소 https://cshop.naver.com/mokashop 포함해서.'],
-    ['클립마다 쇼핑 커넥트 태그', 'muse', '상황실 지시: 앞으로 클립 만들 때마다 쇼핑 커넥트 태그 다는 걸 제작 체크리스트에 넣어줘.']
+    ['컬렉션을 먹거리', 'muse', SOS_WAKE_MUSE, '상황실 지시: 못산템 컬렉션을 먹거리·살림템 위주로 교체해줘. 뷰티 3종(아쿠아 쌀 폼클렌저, 아누아 PDRN 세럼, 아누아 어성초 토너)은 정리 후보로 보고, 블로그 글로 쓸 수 있는 먹거리·살림템으로 교체 후보를 골라서 보여줘.'],
+    ['벌집 샤워타올 후기 글', 'muse', SOS_WAKE_MUSE, '상황실 지시: 벌집 샤워타올 후기 글(테디) 기획안부터 만들어줘. 진행되면 크리에이터샵 링크 연결까지 챙겨줘.'],
+    ['불닭·비비고 만두 세트 글', 'muse', SOS_WAKE_MUSE, '상황실 지시: 불닭·비비고 만두 세트 글(모카) 기획안부터 만들어줘. 크리에이터샵 링크 연결까지 챙겨줘.'],
+    ['인스타·스레드에 못산템 컬렉션 소개', 'pickle', SOS_WAKE_SLACK_INST, '[피클오더] 상황실 못산템 건: 인스타·스레드에 못산템 컬렉션 소개 올려줘. 샵 주소 https://cshop.naver.com/mokashop 포함해서.'],
+    ['클립마다 쇼핑 커넥트 태그', 'muse', SOS_WAKE_MUSE, '상황실 지시: 앞으로 클립 만들 때마다 쇼핑 커넥트 태그 다는 걸 제작 체크리스트에 넣어줘.']
   ];
 
   function sosCmdFor(label) {
     for (let i = 0; i < SOS_CMDS.length; i++) {
-      if (label.indexOf(SOS_CMDS[i][0]) !== -1) return { owner: SOS_CMDS[i][1], cmd: SOS_CMDS[i][2] };
+      if (label.indexOf(SOS_CMDS[i][0]) !== -1) return { owner: SOS_CMDS[i][1], wake: SOS_CMDS[i][2], cmd: SOS_CMDS[i][3] };
     }
-    return { owner: 'muse', cmd: '상황실 지시: ' + label + ' — 이거 진행해줘.' };
+    return { owner: 'muse', wake: SOS_WAKE_MUSE, cmd: '상황실 지시: ' + label + ' — 이거 진행해줘.' };
   }
 
   function sosToast(msg) {
@@ -166,8 +168,8 @@
     const isPickle = btn && btn.getAttribute('data-owner') === 'pickle';
     const done = () => {
       sosToast(isPickle
-        ? '피클 지시문이 복사됐어요 — 뮤즈 채팅에 붙여넣으면 슬랙으로 전달할게요'
-        : '지시문이 복사됐어요 — 뮤즈 채팅에 붙여넣으면 바로 시작해요');
+        ? '피클 지시문 복사 + 슬랙 채널을 열었어요 — 거기에 붙여넣으면 피클이 받아요'
+        : '지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요');
       if (btn) {
         const old = btn.textContent;
         btn.textContent = '✓';
@@ -207,7 +209,7 @@
       const c = sosCmdFor(a);
       const who = c.owner === 'pickle' ? '피클' : '뮤즈';
       html += '<span class="sos-chip">' + a +
-        '<button type="button" class="sos-run ' + c.owner + '" data-owner="' + c.owner + '" data-cmd="' +
+        '<button type="button" class="sos-run ' + c.owner + '" data-owner="' + c.owner + '" data-wake="' + c.wake + '" data-cmd="' +
         c.cmd.replace(/"/g, '&quot;') +
         '" aria-label="' + who + ' 실행 지시 복사">▶ ' + who + '</button></span>';
     });
@@ -215,7 +217,11 @@
     el.innerHTML = html;
     el.onclick = (ev) => {
       const btn = ev.target.closest ? ev.target.closest('.sos-run') : null;
-      if (btn) sosCopy(btn.getAttribute('data-cmd'), btn);
+      if (btn) {
+        const wake = btn.getAttribute('data-wake');
+        if (wake) window.open(wake, '_blank');
+        sosCopy(btn.getAttribute('data-cmd'), btn);
+      }
     };
   }
 
