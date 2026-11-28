@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-11-28 공개 글 기준',
+    updated: '2026-11-29 공개 글 기준',
     blogs: [
-      { name: '모카', count: 25, today: 2, nbToday: 14, nbTotal: 34 },
-      { name: '호야', count: 3, today: 2, nbToday: 5, nbTotal: 16 },
-      { name: '테디', count: 33, today: 0, nbToday: 1, nbTotal: 13 }
+      { name: '모카', count: 25, today: 0, nbToday: 0, nbTotal: 34 },
+      { name: '호야', count: 3, today: 0, nbToday: 0, nbTotal: 16 },
+      { name: '테디', count: 33, today: 0, nbToday: 0, nbTotal: 13 }
     ]
   },
   hotTopics: {
@@ -55,7 +55,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-11(못산템 0/1) · 홍가리비·가리비클립·호야 요산/독감 발행 · 불오징어집·벌집샤워타올 임시저장 · 이웃 모카30·호야40·테디28 · Flow 4/50종'
+    text: 'D-11(못산템 0/1) · 불오징어집 클립 제작 완료 (앱 게시 대기) · 호야 중성지방·단백뇨 글 조립 중'
   }
 };
 
@@ -82,7 +82,7 @@ const DIVISIONS = [
       '긴급 마감(못산템 12/10) 카운트 확인'
     ],
     agents: ['피클부장', '원장님'],
-    times: ['06:00 아침 브리핑', '11:30 · 19:00 수치 갱신', '12:30 · 18:30 · 22:50 막내 감시', '23:00 하루 마무리'],
+    times: ['00:00 자정 초기화', '06:00 아침 브리핑', '11:30 · 19:00 수치 갱신', '12:30 · 18:30 · 22:50 막내 감시', '23:00 하루 마무리'],
     links: []
   },
   {
@@ -113,7 +113,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 2, max: 3, unit: '편' }
+    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
@@ -139,7 +139,7 @@ const DIVISIONS = [
     agents: ['피클부장', '뮤즈요원', '원장님'],
     times: ['07:00 · 11:30 · 20:00 발행', '10:30 Flow 4컷', '21:00 다음날 시안'],
     links: [{ label: '인스타그램 @kzen.note', url: 'https://www.instagram.com/kzen.note/' }],
-    progress: { label: '오늘 3타임 발행', value: 2, max: 3, unit: '편', sub: 'Flow 루프 누적 4/50종' }
+    progress: { label: '오늘 3타임 발행', value: 0, max: 3, unit: '편', sub: 'Flow 루프 누적 4/50종' }
   },
   {
     id: 'div-04',
@@ -187,7 +187,7 @@ const DIVISIONS = [
     agents: ['피클부장', '원장님'],
     times: ['12/01 00:00 선플 캠페인 알림'],
     links: [],
-    progress: { label: '클립 등록 현황', value: 1, max: 2, unit: '건' }
+    progress: { label: '클립 등록 현황', value: 0, max: 2, unit: '건' }
   },
   {
     id: 'div-05',
@@ -213,7 +213,7 @@ const DIVISIONS = [
     agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크 · 1분 퀴즈'],
     links: [],
-    progress: { label: '오늘 리워드·체험단', value: 2, max: 2, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 0, max: 2, unit: '건' }
   }
 ];
 
@@ -253,6 +253,7 @@ const ROOMS = [
 
 /* ---------- 매일 자동 가동 스케줄 ---------- */
 const SCHEDULE = [
+  { t: '00:00', title: '상황실 자정 초기화', div: 'div-01', mode: '자동', note: '오늘 발행·이웃 오늘분·부서 오늘 진행·오늘 한 일 리셋 (누적 수치는 유지)' },
   { t: '06:00', title: '아침 통합 브리핑', div: 'div-01', mode: '자동', note: '출시 캘린더 스캔 · 피드 하트 점검 포함' },
   { t: '07:00', title: 'K-Zen 1타임 발행', div: 'div-03', mode: '예약', note: '카드뉴스 · 릴스' },
   { t: '08:00', title: '출석체크 · 1분 웹 퀴즈', div: 'div-05', mode: '자동', note: '앱 전용 조작은 원장님' },
