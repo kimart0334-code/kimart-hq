@@ -1438,3 +1438,31 @@ body.sheet-open .sheet { transform: translateY(0); }
 @media (max-width: 699px) {
   .hk-label { font-size: 9.5px; padding: 4px 8px; }
 }
+
+/* ---------------- desk nameplates (v16) ---------------- */
+.hk-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: #26314A;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(38, 49, 74, 0.14);
+  border-radius: 8px;
+  padding: 5px 10px 5px 8px;
+  box-shadow: 0 2px 0 rgba(60, 45, 10, 0.25), 0 8px 16px rgba(25, 20, 5, 0.28);
+}
+.hk-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold, #E2B857);
+  flex: none;
+}
+.hotspot[data-kind="room"] .hk-label::before { background: #38BDF8; }
+@media (max-width: 699px) {
+  .hk-label { font-size: 9px; padding: 3px 7px 3px 6px; gap: 4px; border-radius: 6px; }
+  .hk-label::before { width: 5px; height: 5px; }
+}
