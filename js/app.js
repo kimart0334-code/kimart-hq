@@ -249,13 +249,20 @@
         const isRoom = !!d.goto;
         const kind = isRoom ? 'room' : 'div';
         const dotClass = d.status === '준비 중' ? 'status-dot warn' : 'status-dot';
-        let meta = '';
+        let bar = '';
         if (d.progress) {
-          meta =
-            '<div class="dc-meta"><span class="dc-meta-label">' + d.progress.label + '</span>' +
-            '<span class="dc-count">' + d.progress.value + '/' + d.progress.max + d.progress.unit + '</span></div>';
-        } else if (d.status) {
-          meta = '<div class="dc-meta"><span class="dc-meta-label">' + d.status + '</span></div>';
+          const pct = Math.round((d.progress.value / d.progress.max) * 100);
+          const subLine = d.progress.sub
+            ? '<div style="font-size:10.5px;color:#38BDF8;margin-top:4px;text-align:right">' + d.progress.sub + '</div>'
+            : '';
+          bar =
+            '<div class="dc-bar-label" style="font-size:10.5px;color:#9FB3CE;margin-top:8px;margin-bottom:3px;display:flex;justify-content:space-between"><span>' +
+            d.progress.label + '</span><span style="color:#E2B857;font-weight:700">' +
+            d.progress.value + '/' + d.progress.max + d.progress.unit +
+            '</span></div>' +
+            '<div class="dc-bar" style="margin-top:0"><div class="track"><div class="fill" style="width:' +
+            Math.max(2, pct) + '%"></div></div></div>' +
+            subLine;
         }
         return (
           '<button type="button" class="div-card" data-kind="' + kind +
@@ -264,8 +271,10 @@
           '<span class="dc-code">' + d.code + '</span>' +
           '<span class="' + dotClass + '"></span>' +
           '<span class="dc-name">' + d.name + '</span>' +
+          '<span class="dc-en">' + d.en + '</span>' +
           '</div>' +
-          meta +
+          '<div class="dc-sum">' + d.summary + '</div>' +
+          bar +
           '</button>'
         );
       })
