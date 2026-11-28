@@ -137,11 +137,12 @@
     btn.setAttribute('aria-label', item.code + ' ' + item.name + ' 상세 열기');
 
     const num = item.num || (kind === 'room' ? '' : '');
-    const inner = num ? num : item.emblem;
+    const inner = item.emblem || num;
+    const shortLabel = item.pinLabel || item.name;
     btn.innerHTML =
       '<span class="hk-ring"></span>' +
       '<span class="hk-dot">' + inner + '</span>' +
-      '<span class="hk-label">' + item.name + '</span>';
+      '<span class="hk-label">' + shortLabel + '</span>';
 
     btn.addEventListener('click', () => openEntry(item.id));
     return btn;
@@ -454,18 +455,25 @@
 
     /* checklist */
     if (item.tasks) {
-      const done = item.tasks.filter((_, i) => checks[item.id + ':' + i]).length;
+      const isDone = (t, i) => {
+        const cid = item.id + ':' + i;
+        if (checks[cid] !== undefined) return !!checks[cid];
+        return !!(t && typeof t === 'object' && t.done);
+      };
+      const done = item.tasks.filter((t, i) => isDone(t, i)).length;
       html += '<div class="sheet-sec"><div class="hud-label ck-label">CHECKLIST · 오늘 체크 (' +
         done + '/' + item.tasks.length + ')</div>';
       html += item.tasks
         .map((t, i) => {
           const cid = item.id + ':' + i;
-          const on = !!checks[cid];
+          const label = t && typeof t === 'object' ? t.text : t;
+          const badge = t && typeof t === 'object' && t.done ? ' <span style="font-size:10px;color:#34D399;font-weight:700">[완료]</span>' : '';
+          const on = isDone(t, i);
           return (
             '<label class="task" for="ck-' + cid + '">' +
             '<input type="checkbox" id="ck-' + cid + '" data-cid="' + cid + '"' +
             (on ? ' checked' : '') + '>' +
-            '<span class="box"></span><span class="txt">' + t + '</span></label>'
+            '<span class="box"></span><span class="txt">' + label + badge + '</span></label>'
           );
         })
         .join('');
@@ -516,7 +524,11 @@
         writeStore(LS_CHECKS, store);
         const head = body.querySelector('.ck-label');
         if (head && item.tasks) {
-          const done = item.tasks.filter((_, i) => store[item.id + ':' + i]).length;
+          const done = item.tasks.filter((t, i) => {
+            const c = item.id + ':' + i;
+            if (store[c] !== undefined) return !!store[c];
+            return !!(t && typeof t === 'object' && t.done);
+          }).length;
           head.textContent = 'CHECKLIST · 오늘 체크 (' + done + '/' + item.tasks.length + ')';
         }
       });
