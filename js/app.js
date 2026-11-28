@@ -93,7 +93,7 @@
     if (!el) return;
     const ap = HQ_META.adpost;
     if (!ap) return;
-    let html = '<span class="ap-label">블로그 애드포스트까지 (목표 ' + ap.target + '개)</span>';
+    let html = '<div class="ap-main"><span class="ap-label">블로그 애드포스트까지 (목표 ' + ap.target + '개)</span>';
     ap.blogs.forEach((b) => {
       const pct = Math.min(100, Math.round((b.count / ap.target) * 100));
       const left = ap.target - b.count;
@@ -103,7 +103,20 @@
         '<span class="ap-bar"><i style="width:' + pct + '%"></i></span>' +
         '<span class="ap-left">' + (left > 0 ? left + '개 남음' : '달성') + '</span></span>';
     });
+    html += '</div><div class="ap-side">';
+    DIVISIONS.forEach((d) => {
+      const val = d.progress
+        ? '<span class="ap-slot-val">' + d.progress.value + '/' + d.progress.max + d.progress.unit + '</span>'
+        : '<span class="ap-slot-val st">' + d.status + '</span>';
+      html +=
+        '<button type="button" class="ap-slot" data-open="' + d.id + '">' +
+        '<span class="ap-slot-name">' + d.name + '</span>' + val + '</button>';
+    });
+    html += '</div>';
     el.innerHTML = html;
+    el.querySelectorAll('[data-open]').forEach((slot) => {
+      slot.addEventListener('click', () => openEntry(slot.dataset.open));
+    });
   }
 
   function renderDrafts() {

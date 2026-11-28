@@ -1357,6 +1357,62 @@ body.sheet-open .sheet { transform: translateY(0); }
 }
 .adpost-strip .ap-left { color: var(--muted-2, #94A3B8); font-size: 11px; }
 
+/* adpost strip: left blog progress + right division mini slots */
+.adpost-strip { align-items: stretch; }
+.adpost-strip .ap-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 8px 14px;
+  flex: 1 1 50%;
+  min-width: 0;
+}
+.adpost-strip .ap-side {
+  flex: 1 1 42%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(56, 189, 248, 0.25);
+  padding-left: 10px;
+}
+.ap-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed rgba(168, 191, 222, 0.14);
+  padding: 2.5px 0;
+  font-size: 11px;
+  color: var(--text, #E8EDF5);
+  text-align: left;
+  cursor: pointer;
+}
+.ap-slot:last-child { border-bottom: 0; }
+.ap-slot-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ap-slot-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #E2B857;
+  flex: none;
+}
+.ap-slot-val.st {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--muted-2, #94A3B8);
+}
+
 /* ---------------- motsantem SOS ---------------- */
 .sos-strip {
   display: flex;
