@@ -39,7 +39,7 @@ const HQ_META = {
     blogs: [
       { name: '모카', count: 2 },
       { name: '호야', count: 2 },
-      { name: '테디', count: 2 }
+      { name: '테디', count: 0 }
     ]
   },
   motsantem: {
