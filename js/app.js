@@ -231,8 +231,6 @@
       }
     }
     btn.innerHTML =
-      '<span class="hk-ring"></span>' +
-      '<span class="hk-dot">' + inner + '</span>' +
       stateHtml +
       '<span class="hk-label">' + shortLabel + '</span>';
 
