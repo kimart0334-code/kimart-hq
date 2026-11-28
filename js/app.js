@@ -144,8 +144,27 @@
     let stateHtml = '';
     if (item.agentState === 'working') {
       stateHtml = '<span class="hk-gauge" aria-label="작업 중"><span class="hk-gauge-fill"></span></span>';
-    } else if (item.agentState === 'sleeping') {
-      stateHtml = '<span class="hk-zzz" aria-label="쉬는 중">zZ</span>';
+    } else if (kind === 'div') {
+      const now = kstNow();
+      const nowMin = now.h * 60 + now.m;
+      let nextTime = null;
+      let bestMin = Infinity;
+      (item.times || []).forEach((tStr) => {
+        const matches = tStr.match(/\b(\d{2}:\d{2})\b/g);
+        if (!matches) return;
+        matches.forEach((hm) => {
+          const m = timeToMinutes(hm);
+          if (m !== null && m > nowMin && m < bestMin) {
+            bestMin = m;
+            nextTime = hm;
+          }
+        });
+      });
+      if (nextTime) {
+        stateHtml = '<span class="hk-next" aria-label="다음 예정">' + nextTime + '</span>';
+      } else if (item.agentState === 'sleeping') {
+        stateHtml = '<span class="hk-zzz" aria-label="쉬는 중">zZ</span>';
+      }
     }
     btn.innerHTML =
       '<span class="hk-ring"></span>' +
