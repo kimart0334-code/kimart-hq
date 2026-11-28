@@ -23,6 +23,14 @@ const HQ_META = {
       { name: '테디', count: 33 }
     ]
   },
+  drafts: {
+    updated: '2026-11-28 원장님 확인',
+    blogs: [
+      { name: '모카', count: 2 },
+      { name: '호야', count: 1 },
+      { name: '테디', count: 0 }
+    ]
+  },
   motsantem: {
     sales: 0,
     target: 1,

@@ -106,6 +106,20 @@
     el.innerHTML = html;
   }
 
+  function renderDrafts() {
+    const el = $('#draftBar');
+    if (!el) return;
+    const d = HQ_META.drafts;
+    if (!d) return;
+    let html = '<span class="ap-label">임시저장 (발행 대기)</span>';
+    d.blogs.forEach((b) => {
+      html +=
+        '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
+        '<span class="ap-count"><b>' + b.count + '</b>개</span></span>';
+    });
+    el.innerHTML = html;
+  }
+
   function renderSos() {
     const el = $('#sosBar');
     if (!el) return;
@@ -682,6 +696,7 @@
     initHeader();
     renderSignal();
     renderAdpost();
+    renderDrafts();
     renderSos();
     renderMap();
     renderCards();
