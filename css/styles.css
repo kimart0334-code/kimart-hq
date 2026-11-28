@@ -1134,6 +1134,17 @@ body.sheet-open .sheet { transform: translateY(0); }
   .hk-dot { font-size: 10.5px; }
   .hotspot[data-kind="room"] .hk-dot { font-size: 14px; }
   .hotspot { gap: 3px; }
+  .brand-title { font-size: 11px; letter-spacing: 0.05em; }
+  .brand-sub { font-size: 9.5px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+  .clock { font-size: 11px; padding: 4px 6px; }
+  .dc-en { display: none; }
+  .panel-head { flex-wrap: wrap; gap: 2px; }
+  .panel-head .hint { text-align: left; font-size: 10.5px; }
+  .stat .k { font-size: 8px; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat .v { font-size: 15px; }
+  .stat .v small { font-size: 9px; }
+  .stat { padding: 8px; }
 }
 
 @media (min-width: 700px) {
