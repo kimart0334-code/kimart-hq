@@ -225,6 +225,22 @@
     };
   }
 
+  const HOT_CMDS = [
+    ['불오징어집', '상황실 지시: 불오징어집 실물 후기 건 — 11/30 출시 당일 일정 체크하고, 실물 사진·감상 받으면 바로 후기 원고 쓸 수 있게 준비해줘.'],
+    ['헬로키티 하트 티라미수', '상황실 지시: 12/9 세븐일레븐 헬로키티 하트 티라미수 2종 기획안 만들어줘. 벤치마킹 후킹 포인트 포함해서.'],
+    ['딸기 샌드위치', '상황실 지시: 12월 중순 딸기 샌드위치·딸기 디저트 신상 기획안 만들어줘. 출시일 확인부터 해줘.'],
+    ['크리스마스 케이크', '상황실 지시: 크리스마스 케이크·한정 메뉴 예약 기획안 만들어줘. 12월 초부터 움직이게 일정도 잡아줘.'],
+    ['건강검진', '상황실 지시: 호야 연말 건강검진 몰림·독감 예방접종 기획안 만들어줘. 세부 주제는 같이 상의해서 정하자.'],
+    ['겨울 살림템', '상황실 지시: 테디 겨울 살림템·난방·손난로 후기 기획안 만들어줘. 손난로 임시저장 글 상태부터 확인해줘.']
+  ];
+
+  function hotCmdFor(label) {
+    for (let i = 0; i < HOT_CMDS.length; i++) {
+      if (label.indexOf(HOT_CMDS[i][0]) !== -1) return HOT_CMDS[i][1];
+    }
+    return '상황실 지시: 선점 주제 「' + label + '」 기획안 만들어줘.';
+  }
+
   function renderHot() {
     const el = $('#hotBar');
     if (!el) return;
@@ -234,10 +250,21 @@
       '<span class="hot-label">이달의 선점 주제 (' + h.month + ')</span>' +
       '<span class="hot-actions">';
     h.topics.forEach((t) => {
-      html += '<span class="hot-chip">' + t + '</span>';
+      html += '<span class="hot-chip">' + t +
+        '<button type="button" class="hot-run" data-owner="muse" data-wake="' + SOS_WAKE_MUSE + '" data-cmd="' +
+        hotCmdFor(t).replace(/"/g, '&quot;') +
+        '" aria-label="뮤즈 실행 지시 복사">▶ 뮤즈</button></span>';
     });
     html += '</span>';
     el.innerHTML = html;
+    el.onclick = (ev) => {
+      const btn = ev.target.closest ? ev.target.closest('.hot-run') : null;
+      if (btn) {
+        const wake = btn.getAttribute('data-wake');
+        if (wake) window.open(wake, '_blank');
+        sosCopy(btn.getAttribute('data-cmd'), btn);
+      }
+    };
   }
 
   function renderSignal() {

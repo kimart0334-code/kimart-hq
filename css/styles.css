@@ -1514,13 +1514,31 @@ body.sheet-open .sheet { transform: translateY(0); }
 }
 .hot-strip .hot-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .hot-strip .hot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: 1px solid rgba(226, 184, 87, 0.32);
   background: rgba(226, 184, 87, 0.09);
   border-radius: 999px;
-  padding: 3px 9px;
+  padding: 3px 5px 3px 9px;
   font-size: 11px;
   white-space: nowrap;
 }
+.hot-strip .hot-run {
+  flex: none;
+  height: 20px;
+  border: none;
+  border-radius: 999px;
+  background: #E11D48;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.hot-strip .hot-run:active { transform: scale(0.92); }
 
 /* ---------------- full-body scene: pill-only hotspots ---------------- */
 .hotspot { padding: 8px; }
