@@ -241,13 +241,13 @@ const ROOMS = [
   {
     id: 'room-lounge',
     code: 'ROOM-B',
-    name: '요원 휴게실',
-    en: 'Agent Lounge',
-    emblem: '☕',
-    status: '오픈',
+    name: '성과달성 TF · 아이디어실',
+    en: 'Growth TF & Ideas',
+    emblem: '🎯',
+    status: '가동 중',
     spot: { x: 84, y: 29 },
-    summary: '본부 컨디션 · 4단계 로드맵 · 원장님 메모장',
-    goal: '커피 한 잔 하면서 오늘 본부 컨디션과 장기 로드맵을 봅니다. 메모장은 이 브라우저에만 저장됩니다.',
+    summary: '장기목표(1~4단계) 수익화 · 모카 500+ · 12/10 못산템 TF 아이디어',
+    goal: '4단계 장기 로드맵과 단기 미션(모카 500+·못산템 첫 판매·K-Zen 해외유입·유튜브)을 달성하기 위한 실행 아이디어를 모으는 TF실입니다.',
     goto: 'lounge'
   }
 ];
