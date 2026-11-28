@@ -236,9 +236,11 @@
 
   function hotCmdFor(label) {
     for (let i = 0; i < HOT_CMDS.length; i++) {
-      if (label.indexOf(HOT_CMDS[i][0]) !== -1) return HOT_CMDS[i][1];
+      if (label.indexOf(HOT_CMDS[i][0]) !== -1) {
+        return HOT_CMDS[i][1] + ' (필수: 공식 출처·실측 팩트 검증 후 작성, 네이버 로그인·계정 전환 전엔 반드시 원장님 사전 허락 받기)';
+      }
     }
-    return '상황실 지시: 선점 주제 「' + label + '」 기획안 만들어줘.';
+    return '상황실 지시: 「' + label + '」 공식 출처·1p 실측 팩트 확인 후 원고 작성해줘. (필수: 네이버 로그인·계정 전환 전엔 반드시 원장님 사전 허락 먼저 받기)';
   }
 
   function renderHot() {
