@@ -14,6 +14,15 @@ const HQ_META = {
     label: '못산템 판매 1건 마감',
     note: '이날까지 판매 1건이면 네이버페이 100만 원 이벤트 자동 응모'
   },
+  adpost: {
+    target: 50,
+    updated: '2026-11-28 공개 글 기준',
+    blogs: [
+      { name: '모카', count: 25 },
+      { name: '호야', count: 2 },
+      { name: '테디', count: 33 }
+    ]
+  },
   signal: {
     lamp: 'yellow',
     text: '가리비 글 발행 · 가리비 클립 첫 게시 · 불오징어집 임시저장 완료 (사진만 넣으면 발행 가능)'

@@ -88,6 +88,24 @@
     setInterval(tickClock, 1000);
   }
 
+  function renderAdpost() {
+    const el = $('#adpostBar');
+    if (!el) return;
+    const ap = HQ_META.adpost;
+    if (!ap) return;
+    let html = '<span class="ap-label">블로그 애드포스트까지 (목표 ' + ap.target + '개)</span>';
+    ap.blogs.forEach((b) => {
+      const pct = Math.min(100, Math.round((b.count / ap.target) * 100));
+      const left = ap.target - b.count;
+      html +=
+        '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
+        '<span class="ap-count"><b>' + b.count + '</b>/' + ap.target + '개</span>' +
+        '<span class="ap-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="ap-left">' + (left > 0 ? left + '개 남음' : '달성') + '</span></span>';
+    });
+    el.innerHTML = html;
+  }
+
   function renderSignal() {
     const el = $('#signalBar');
     if (!el) return;
@@ -646,6 +664,7 @@
   function boot() {
     initHeader();
     renderSignal();
+    renderAdpost();
     renderMap();
     renderCards();
     renderNextOp();
