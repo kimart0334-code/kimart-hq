@@ -1356,3 +1356,35 @@ body.sheet-open .sheet { transform: translateY(0); }
   background: linear-gradient(90deg, #38BDF8, #E2B857);
 }
 .adpost-strip .ap-left { color: var(--muted-2, #94A3B8); font-size: 11px; }
+
+/* ---------------- motsantem SOS ---------------- */
+.sos-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 8px 12px 0;
+  padding: 9px 13px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 12px;
+  background: rgba(248, 113, 113, 0.07);
+  font-size: 12px;
+  color: var(--text, #E8EDF5);
+}
+.sos-strip .sos-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #FCA5A5;
+  flex: none;
+}
+.sos-strip .sos-count b { color: #FFE9B8; font-family: var(--mono); }
+.sos-strip .sos-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.sos-strip .sos-chip {
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.1);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}

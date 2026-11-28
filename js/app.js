@@ -106,6 +106,23 @@
     el.innerHTML = html;
   }
 
+  function renderSos() {
+    const el = $('#sosBar');
+    if (!el) return;
+    const m = HQ_META.motsantem;
+    if (!m) return;
+    const dl = deadlineText();
+    let html =
+      '<span class="sos-label">못산템 긴급 방안</span>' +
+      '<span class="sos-count">판매 <b>' + m.sales + '</b>/' + m.target + '건 · ' + dl.text + ' (12/10 마감)</span>' +
+      '<span class="sos-actions">';
+    m.actions.forEach((a) => {
+      html += '<span class="sos-chip">' + a + '</span>';
+    });
+    html += '</span>';
+    el.innerHTML = html;
+  }
+
   function renderSignal() {
     const el = $('#signalBar');
     if (!el) return;
@@ -665,6 +682,7 @@
     initHeader();
     renderSignal();
     renderAdpost();
+    renderSos();
     renderMap();
     renderCards();
     renderNextOp();
