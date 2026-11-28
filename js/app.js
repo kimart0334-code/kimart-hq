@@ -88,6 +88,18 @@
     setInterval(tickClock, 1000);
   }
 
+  function renderSignal() {
+    const el = $('#signalBar');
+    if (!el) return;
+    const sig = HQ_META.signal;
+    if (!sig) return;
+    el.dataset.lamp = sig.lamp || 'yellow';
+    el.innerHTML =
+      '<span class="sig-lamp"></span>' +
+      '<span class="sig-label">🚦 로드맵 신호등</span>' +
+      '<span class="sig-text">' + sig.text + '</span>';
+  }
+
   function tickClock() {
     const el = $('#clock');
     if (!el) return;
@@ -587,6 +599,7 @@
   /* ---------- boot ---------- */
   function boot() {
     initHeader();
+    renderSignal();
     renderMap();
     renderCards();
     renderNextOp();
