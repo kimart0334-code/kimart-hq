@@ -137,6 +137,21 @@
     el.innerHTML = html;
   }
 
+  function renderHot() {
+    const el = $('#hotBar');
+    if (!el) return;
+    const h = HQ_META.hotTopics;
+    if (!h) return;
+    let html =
+      '<span class="hot-label">이달의 선점 주제 (' + h.month + ')</span>' +
+      '<span class="hot-actions">';
+    h.topics.forEach((t) => {
+      html += '<span class="hot-chip">' + t + '</span>';
+    });
+    html += '</span>';
+    el.innerHTML = html;
+  }
+
   function renderSignal() {
     const el = $('#signalBar');
     if (!el) return;
@@ -698,6 +713,7 @@
     renderAdpost();
     renderDrafts();
     renderSos();
+    renderHot();
     renderMap();
     renderCards();
     renderNextOp();

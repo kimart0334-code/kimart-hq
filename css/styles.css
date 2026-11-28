@@ -1388,3 +1388,34 @@ body.sheet-open .sheet { transform: translateY(0); }
   font-size: 11px;
   white-space: nowrap;
 }
+
+/* ---------------- hot topics ---------------- */
+.hot-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 8px 12px 0;
+  padding: 9px 13px;
+  border: 1px solid rgba(226, 184, 87, 0.4);
+  border-radius: 12px;
+  background: rgba(226, 184, 87, 0.06);
+  font-size: 12px;
+  color: var(--text, #E8EDF5);
+}
+.hot-strip .hot-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--gold, #E2B857);
+  flex: none;
+}
+.hot-strip .hot-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.hot-strip .hot-chip {
+  border: 1px solid rgba(226, 184, 87, 0.32);
+  background: rgba(226, 184, 87, 0.09);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
