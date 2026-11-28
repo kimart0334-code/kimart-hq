@@ -44,12 +44,25 @@
   function pad(n) { return String(n).padStart(2, '0'); }
 
   /* ---------- deadline ---------- */
+  const KST_DATE = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
+
+  function kstDayStamp(date) {
+    const parts = KST_DATE.formatToParts(date || new Date());
+    const get = (t) => Number(parts.find((p) => p.type === t).value);
+    return Date.UTC(get('year'), get('month') - 1, get('day'));
+  }
+
   function deadlineText() {
-    const target = new Date(HQ_META.deadline.date + 'T23:59:59+09:00').getTime();
-    const now = Date.now();
-    const diff = target - now;
-    if (diff <= 0) return { text: '마감', days: 0 };
-    const days = Math.ceil(diff / 86400000);
+    const target = kstDayStamp(new Date(HQ_META.deadline.date + 'T12:00:00+09:00'));
+    const today = kstDayStamp(new Date());
+    const days = Math.round((target - today) / 86400000);
+    if (days < 0) return { text: '마감', days: days };
+    if (days === 0) return { text: 'D-DAY', days: 0 };
     return { text: 'D-' + days, days: days };
   }
 
