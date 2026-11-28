@@ -1245,3 +1245,43 @@ body.sheet-open .sheet { transform: translateY(0); }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* agent live state: working gauge & sleeping zZ */
+.hk-gauge {
+  display: block;
+  width: 28px;
+  height: 4px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  overflow: hidden;
+}
+.hk-gauge-fill {
+  display: block;
+  height: 100%;
+  width: 35%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8, #34D399);
+  animation: gauge-run 1.8s ease-in-out infinite;
+}
+@keyframes gauge-run {
+  0% { width: 20%; opacity: 0.75; }
+  60% { width: 92%; opacity: 1; }
+  100% { width: 20%; opacity: 0.75; }
+}
+.hk-zzz {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #FDE68A;
+  text-shadow: 0 1px 4px rgba(10, 16, 29, 0.95);
+  pointer-events: none;
+  animation: zzz-float 2.4s ease-in-out infinite;
+}
+@keyframes zzz-float {
+  0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.45; }
+  50% { transform: translate(3px, -5px) scale(1.1); opacity: 1; }
+}

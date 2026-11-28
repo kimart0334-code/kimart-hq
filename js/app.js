@@ -139,9 +139,16 @@
     const num = item.num || (kind === 'room' ? '' : '');
     const inner = item.emblem || num;
     const shortLabel = item.pinLabel || item.name;
+    let stateHtml = '';
+    if (item.agentState === 'working') {
+      stateHtml = '<span class="hk-gauge" aria-label="작업 중"><span class="hk-gauge-fill"></span></span>';
+    } else if (item.agentState === 'sleeping') {
+      stateHtml = '<span class="hk-zzz" aria-label="쉬는 중">zZ</span>';
+    }
     btn.innerHTML =
       '<span class="hk-ring"></span>' +
       '<span class="hk-dot">' + inner + '</span>' +
+      stateHtml +
       '<span class="hk-label">' + shortLabel + '</span>';
 
     btn.addEventListener('click', () => openEntry(item.id));
