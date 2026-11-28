@@ -728,6 +728,8 @@ button { font: inherit; color: inherit; }
 }
 
 .chip.gold { color: #FFE0A3; border-color: rgba(226, 184, 87, 0.38); background: rgba(226, 184, 87, 0.10); }
+.chip.todo-btn { cursor: pointer; color: #6EE7B7; border-color: rgba(52, 211, 153, 0.48); background: rgba(52, 211, 153, 0.16); font-weight: 700; }
+.chip.todo-btn:active { transform: scale(0.97); }
 .chip.cyan { color: #B9ECFF; border-color: rgba(56, 189, 248, 0.38); background: rgba(56, 189, 248, 0.10); }
 .chip.ok { color: #C7F9D9; border-color: rgba(74, 222, 128, 0.35); background: rgba(74, 222, 128, 0.10); }
 .chip.warn { color: #FFDFAE; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.10); }

@@ -857,6 +857,26 @@
     const hash = (location.hash || '').replace('#', '');
     if (hash === 'schedule' || hash === 'lounge') switchView(hash);
 
+    const todoBtn = $('#todayTodoBtn');
+    if (todoBtn) {
+      todoBtn.addEventListener('click', () => {
+        const t = HQ_META.todayTodos || { note: '', tasks: [], times: [] };
+        openSheet({
+          id: 'today-todos',
+          code: 'TODAY',
+          name: '오늘 할 일 & 진행 상황',
+          en: 'Daily Action Board',
+          emblem: '📋',
+          status: '진행 중',
+          summary: (HQ_META.signal && HQ_META.signal.text) || '',
+          goal: t.note || '',
+          tasks: t.tasks || [],
+          times: t.times || [],
+          agents: ['원장님', '피클부장', '뮤즈요원', 'Aside']
+        }, 'div');
+      });
+    }
+
     initPWA();
   }
 
