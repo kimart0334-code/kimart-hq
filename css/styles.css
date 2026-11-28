@@ -1325,10 +1325,10 @@ body.sheet-open .sheet { transform: translateY(0); }
 
 /* ---------------- adpost progress ---------------- */
 .adpost-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px 10px;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
   margin: 8px 12px 0;
   padding: 9px 13px;
   border: 1px solid rgba(56, 189, 248, 0.3);
@@ -1338,19 +1338,18 @@ body.sheet-open .sheet { transform: translateY(0); }
   color: var(--text, #E8EDF5);
 }
 .adpost-strip .ap-label {
-  grid-column: 1 / -1;
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.08em;
   color: var(--cyan, #38BDF8);
+  flex: none;
 }
-.adpost-strip .ap-blog { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
-.adpost-strip .ap-line { white-space: nowrap; }
+.adpost-strip .ap-blog { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .adpost-strip .ap-name { font-weight: 700; }
 .adpost-strip .ap-count b { color: #FFE9B8; font-family: var(--mono); }
 .adpost-strip .ap-bar {
-  width: 100%; height: 7px; border-radius: 99px;
-  background: rgba(255,255,255,0.14); overflow: hidden; display: block;
+  width: 74px; height: 7px; border-radius: 99px;
+  background: rgba(255,255,255,0.14); overflow: hidden; display: inline-block;
 }
 .adpost-strip .ap-bar i {
   display: block; height: 100%; border-radius: 99px;

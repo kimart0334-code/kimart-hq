@@ -98,8 +98,8 @@
       const pct = Math.min(100, Math.round((b.count / ap.target) * 100));
       const left = ap.target - b.count;
       html +=
-        '<span class="ap-blog"><span class="ap-line"><span class="ap-name">' + b.name + '</span> ' +
-        '<span class="ap-count"><b>' + b.count + '</b>/' + ap.target + '개</span></span>' +
+        '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
+        '<span class="ap-count"><b>' + b.count + '</b>/' + ap.target + '개</span>' +
         '<span class="ap-bar"><i style="width:' + pct + '%"></i></span>' +
         '<span class="ap-left">' + (left > 0 ? left + '개 남음' : '달성') + '</span></span>';
     });
@@ -114,8 +114,8 @@
     let html = '<span class="ap-label">임시저장 (발행 대기)</span>';
     d.blogs.forEach((b) => {
       html +=
-        '<span class="ap-blog"><span class="ap-line"><span class="ap-name">' + b.name + '</span> ' +
-        '<span class="ap-count"><b>' + b.count + '</b>개</span></span></span>';
+        '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
+        '<span class="ap-count"><b>' + b.count + '</b>개</span></span>';
     });
     el.innerHTML = html;
   }
