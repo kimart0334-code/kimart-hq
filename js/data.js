@@ -18,7 +18,7 @@ const HQ_META = {
     target: 50,
     updated: '2026-11-30 공개 글 기준',
     blogs: [
-      { name: '모카', count: 28, today: 0, nbToday: 0, nbTotal: 52 },
+      { name: '모카', count: 29, today: 1, nbToday: 0, nbTotal: 52 },
       { name: '호야', count: 5, today: 1, nbToday: 0, nbTotal: 23 },
       { name: '테디', count: 35, today: 1, nbToday: 0, nbTotal: 34 }
     ]
@@ -35,9 +35,9 @@ const HQ_META = {
     ]
   },
   drafts: {
-    updated: '2026-11-30 07:59 기준',
+    updated: '2026-11-30 08:44 기준',
     blogs: [
-      { name: '모카', count: 5 },
+      { name: '모카', count: 4 },
       { name: '호야', count: 0 },
       { name: '테디', count: 1 }
     ]
@@ -59,7 +59,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-10(못산템 0/1) · 블로그 68글(모카28/테디35/호야5) · Flow 8/50종 · 이웃 하루 10곳 규칙 전환'
+    text: 'D-10(못산템 0/1) · 블로그 69글(모카29/테디35/호야5) · Flow 8/50종 · 이웃 하루 10곳 규칙 전환'
   },
   todayTodos: {
     note: '원장님 직접 발행·세팅 몫과 요원 진행 중인 오늘(11/30) 할 일을 한눈에 확인합니다.',
