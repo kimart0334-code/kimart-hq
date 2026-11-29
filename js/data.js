@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-11-29 19:00 공개 실측 기준',
+    updated: '2026-11-30 공개 글 기준',
     blogs: [
-      { name: '모카', count: 28, today: 3, nbToday: 0, nbTotal: 52 },
-      { name: '호야', count: 4, today: 1, nbToday: 0, nbTotal: 23 },
-      { name: '테디', count: 34, today: 1, nbToday: 0, nbTotal: 34 }
+      { name: '모카', count: 28, today: 0, nbToday: 0, nbTotal: 52 },
+      { name: '호야', count: 4, today: 0, nbToday: 0, nbTotal: 23 },
+      { name: '테디', count: 34, today: 0, nbToday: 0, nbTotal: 34 }
     ]
   },
   hotTopics: {
@@ -59,7 +59,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: '11/29 마감 · 발행 5편(모카 3·테디 1·호야 1) · 임시저장 5편 · 이웃 신청 70곳 · 못산템 D-11(0/1) · 성과 장부·나레이션·Gmail 완료'
+    text: 'D-10(0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '원장님 직접 발행·세팅 몫과 요원 진행 중인 오늘(11/29) 할 일을 한눈에 확인합니다.',
@@ -146,7 +146,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 5, max: 3, unit: '편', sub: '목표 초과 달성 (모카 3 · 테디 1 · 호야 1)' }
+    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
@@ -172,7 +172,7 @@ const DIVISIONS = [
     agents: ['피클부장', '뮤즈요원', '원장님'],
     times: ['07:00 · 11:30 · 20:00 발행', '10:30 Flow 4컷', '21:00 다음날 시안'],
     links: [{ label: '인스타그램 @kzen.note', url: 'https://www.instagram.com/kzen.note/' }],
-    progress: { label: '오늘 3타임 발행', value: 2, max: 3, unit: '편', sub: 'Flow 루프 누적 8/50종' }
+    progress: { label: '오늘 3타임 발행', value: 0, max: 3, unit: '편', sub: 'Flow 루프 누적 8/50종' }
   },
   {
     id: 'div-04',
@@ -225,7 +225,7 @@ const DIVISIONS = [
     agents: ['피클부장', '원장님'],
     times: ['12/01 00:00 선플 캠페인 알림'],
     links: [],
-    progress: { label: '클립 등록 현황', value: 1, max: 2, unit: '건' }
+    progress: { label: '클립 등록 현황', value: 0, max: 2, unit: '건' }
   },
   {
     id: 'div-05',
