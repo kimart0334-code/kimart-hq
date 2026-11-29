@@ -19,7 +19,7 @@ const HQ_META = {
     updated: '2026-11-29 공개 글 기준',
     blogs: [
       { name: '모카', count: 27, today: 2, nbToday: 0, nbTotal: 35 },
-      { name: '호야', count: 3, today: 0, nbToday: 0, nbTotal: 23 },
+      { name: '호야', count: 4, today: 1, nbToday: 0, nbTotal: 23 },
       { name: '테디', count: 33, today: 0, nbToday: 0, nbTotal: 23 }
     ]
   },
@@ -30,15 +30,15 @@ const HQ_META = {
       '📌 12/9 헬로키티 하트 티라미수 2종 (모카)',
       '📌 12월 중순 딸기 샌드위치·디저트 (모카)',
       '🔥 [SNS] 심폐소생술 순서·주의사항 (호야)',
-      '🔥 [실측1픽] 12월 편의점 1+1·와인 (모카)',
-      '🔥 [실측] 12월 공모주 13곳·연말정산 (테디)'
+      '📌 12/9 세븐일레븐 감자 신상 2종 (모카) — 편의점 총정리 대체',
+      '🔥 [실측] 12월 공모주 14곳 일정·증거금 (테디)'
     ]
   },
   drafts: {
-    updated: '2026-11-29 오전 점검 기준',
+    updated: '2026-11-29 낮 점검 기준',
     blogs: [
       { name: '모카', count: 2 },
-      { name: '호야', count: 2 },
+      { name: '호야', count: 1 },
       { name: '테디', count: 1 }
     ]
   },
@@ -55,7 +55,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-11(못산템 0/1) · 불오징어집 클립 제작 완료 (앱 게시 대기) · 호야 중성지방·단백뇨 글 임시저장 완료 · 호야 이웃 신청 20곳'
+    text: 'D-11(못산템 0/1) · 모카 신라면 발행 · 호야 단백뇨 발행 · 모카 이웃+감자 글 임시저장 진행 중'
   },
   todayTodos: {
     note: '원장님 직접 발행·세팅 몫과 요원 진행 중인 오늘(11/29) 할 일을 한눈에 확인합니다.',
