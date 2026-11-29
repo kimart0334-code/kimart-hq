@@ -39,7 +39,7 @@ const HQ_META = {
     blogs: [
       { name: '모카', count: 3 },
       { name: '호야', count: 1 },
-      { name: '테디', count: 1 }
+      { name: '테디', count: 3 }
     ]
   },
   motsantem: {
@@ -58,7 +58,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-11(못산템 0/1) · 모카 신라면·불오징어집·호야 단백뇨 발행 · 모카 이웃 20곳+감자 임시저장 완료 · 테디 세션 진행 중'
+    text: 'D-11(못산템 0/1) · 모카 이웃 20곳+감자 임시저장 완료 · 테디 임시저장 2건+이웃 20곳 완료 · 호야 이웃 오후 배치 예정'
   },
   todayTodos: {
     note: '원장님 직접 발행·세팅 몫과 요원 진행 중인 오늘(11/29) 할 일을 한눈에 확인합니다.',
