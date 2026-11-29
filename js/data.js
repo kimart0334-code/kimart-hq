@@ -35,9 +35,9 @@ const HQ_META = {
     ]
   },
   drafts: {
-    updated: '2026-11-30 07:31 기준',
+    updated: '2026-11-30 07:59 기준',
     blogs: [
-      { name: '모카', count: 2 },
+      { name: '모카', count: 5 },
       { name: '호야', count: 0 },
       { name: '테디', count: 1 }
     ]
