@@ -19,8 +19,8 @@ const HQ_META = {
     updated: '2026-11-30 공개 글 기준',
     blogs: [
       { name: '모카', count: 28, today: 0, nbToday: 0, nbTotal: 52 },
-      { name: '호야', count: 4, today: 0, nbToday: 0, nbTotal: 23 },
-      { name: '테디', count: 34, today: 0, nbToday: 0, nbTotal: 34 }
+      { name: '호야', count: 5, today: 1, nbToday: 0, nbTotal: 23 },
+      { name: '테디', count: 35, today: 1, nbToday: 0, nbTotal: 34 }
     ]
   },
   hotTopics: {
@@ -35,11 +35,11 @@ const HQ_META = {
     ]
   },
   drafts: {
-    updated: '2026-11-29 23:00 기준',
+    updated: '2026-11-30 07:31 기준',
     blogs: [
       { name: '모카', count: 2 },
-      { name: '호야', count: 1 },
-      { name: '테디', count: 2 }
+      { name: '호야', count: 0 },
+      { name: '테디', count: 1 }
     ]
   },
   motsantem: {
@@ -59,13 +59,13 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-10(못산템 0/1) · 블로그 66글(모카28/테디34/호야4) · Flow 8/50종 · 이웃 하루 10곳 규칙 전환'
+    text: 'D-10(못산템 0/1) · 블로그 68글(모카28/테디35/호야5) · Flow 8/50종 · 이웃 하루 10곳 규칙 전환'
   },
   todayTodos: {
     note: '원장님 직접 발행·세팅 몫과 요원 진행 중인 오늘(11/30) 할 일을 한눈에 확인합니다.',
     tasks: [
       { text: '[원장님] 집 PC Aside 인스타·카카오 연동 완료 (12/1 한도 리셋 대기)', done: true },
-      '[원장님] 블로그 임시저장 발행 검토 (테디 털슬리퍼·공모주 · 호야 중성지방 · 모카 감자·편의점)',
+      '[원장님] 블로그 임시저장 발행 검토 (테디 털슬리퍼 · 모카 감자·편의점) — 테디 공모주·호야 중성지방 발행 완료',
       { text: '[원장님] 네이버 클립 앱 업로드: 벌집 샤워글로브 18초 실사 클립 완료', done: true },
       { text: '[원장님] 네이버 클립 앱 업로드: 불오징어집 출시 예고 16초 완료 (게시 확인)', done: true },
       { text: '[뮤즈] 모카 감자·편의점 & 테디 털슬리퍼·공모주 임시저장 + 호야 이웃 30곳 완료', done: true },
