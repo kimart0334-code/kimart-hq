@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-11-30 23:00 기준 (돼지불백 사용자 발행 확인 포함)',
+    updated: '2026-12-01 공개 글 기준',
     blogs: [
-      { name: '모카', count: 31, today: 3, nbToday: 0, nbTotal: 70 },
-      { name: '호야', count: 7, today: 1, nbToday: 0, nbTotal: 38 },
-      { name: '테디', count: 35, today: 1, nbToday: 0, nbTotal: 39 }
+      { name: '모카', count: 31, today: 0, nbToday: 0, nbTotal: 70 },
+      { name: '호야', count: 7, today: 0, nbToday: 0, nbTotal: 38 },
+      { name: '테디', count: 35, today: 0, nbToday: 0, nbTotal: 39 }
     ]
   },
   hotTopics: {
@@ -60,7 +60,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-10(못산템 0/1) · 블로그 73글(모카31/테디35/호야7) · 오늘 발행 5편 · Flow 8/50종 · 막내 봇 복구 2회'
+    text: 'D-9(못산템 0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '원장님 직접 발행·세팅 몫과 요원 진행 중인 오늘(11/30) 할 일을 한눈에 확인합니다.',
@@ -157,7 +157,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 3, max: 3, unit: '편' }
+    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
