@@ -1,5 +1,5 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-const CACHE = 'kimart-hq-v58';
+const CACHE = 'kimart-hq-v59';
 const SHELL = [
   './',
   './index.html',
