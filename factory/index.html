@@ -60,6 +60,7 @@
       <div id="b_out" style="margin-top:8px; font-size:12px; opacity:.65; line-height:1.7;"></div>
       <div style="margin-top:14px; display:flex; gap:8px; align-items:center;">
         <button class="sub" id="b_logAdd">현재 소재를 발행 로그에 기록</button>
+        <button class="sub" id="b_call">뮤즈 호출</button>
         <span class="hint" id="b_logHint"></span>
       </div>
       <div id="b_log" style="margin-top:8px; font-size:13px; line-height:1.7; max-height:180px; overflow-y:auto; padding-right:6px;"></div>
@@ -754,6 +755,18 @@ function saveBank() { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
 function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
 let batch = JSON.parse(localStorage.getItem(BATCH_KEY) || '[]');
 function saveBatch() { localStorage.setItem(BATCH_KEY, JSON.stringify(batch)); }
+const SIG_KEY = BANK_KEY + '_signal';
+function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => {}); }
+function saveSignal(list, factory) {
+  const d = new Date();
+  const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const lines = list.map(x => `· ${x.topic} — ${x.title}`).join('\n');
+  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.`;
+  localStorage.setItem(SIG_KEY, text);
+  copyText(text);
+  return text;
+}
+
 function renderBank() {
   const loggedNames = new Set(logs.map(l => l.topic));
   batch = batch.filter(n => { const x = bank.find(y => y.name === n); return x && !x.done && !loggedNames.has(n); });
@@ -775,6 +788,7 @@ function renderBank() {
       ship.title = '배치 소재를 한 번에 발행 기록하고 창고에서 출고합니다';
       ship.onclick = () => {
         const items = [...batch];
+        const shipped = [];
         items.forEach((name, idx) => {
           const it = bank.find(x => x.name === name);
           if (!it) return;
@@ -790,10 +804,12 @@ function renderBank() {
           const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
           if (!logs.some(l => l.topic === name)) logs.push({ date, topic: name, title: titleLine });
           it.done = true;
+          shipped.push({ topic: name, title: titleLine });
         });
         batch = [];
         saveLogs(); saveBank(); saveBatch(); renderBank();
-        $('b_logHint').textContent = `배치 ${items.length}편을 발행 로그에 기록하고 출고했어요.`;
+        if (shipped.length) saveSignal(shipped, '모카 공장');
+        $('b_logHint').textContent = `배치 ${items.length}편을 발행 로그에 기록하고 출고했어요. 발행 신호도 복사해뒀어요.`;
       };
       bBox.appendChild(ship);
       const clr = document.createElement('button');
@@ -872,7 +888,15 @@ $('b_logAdd').addEventListener('click', () => {
   const it = bank.find(x => x.name === topic); if (it) it.done = true;
   batch = batch.filter(n => n !== topic); saveBatch();
   saveLogs(); saveBank(); renderBank();
-  $('b_logHint').textContent = '기록했어요. 이 소재는 창고에서 출고돼서 다시 나오지 않아요.';
+  saveSignal([{ topic, title: titleLine }], '모카 공장');
+  $('b_logHint').textContent = '기록했어요. 발행 신호도 복사해뒀어요 — 뮤즈 호출 버튼을 누르면 바로 보낼 수 있어요.';
+});
+$('b_call').addEventListener('click', () => {
+  const sig = localStorage.getItem(SIG_KEY);
+  if (!sig) { $('b_logHint').textContent = '아직 발행 신호가 없어요. 발행 로그에 기록하면 신호가 만들어져요.'; return; }
+  copyText(sig);
+  window.open('https://muse.ai', '_blank');
+  $('b_logHint').textContent = '신호를 복사하고 뮤즈 채팅을 열었어요. 채팅에 붙여넣어 주세요.';
 });
 renderBank();
 </script>
