@@ -343,22 +343,22 @@ function drawCirclePhoto(ctx, img, cx, cy, r) {
 function renderCover() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H);
-  else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
-  const g = ctx.createLinearGradient(0, 0, 0, 360);
-  g.addColorStop(0, 'rgba(35,25,15,0.55)'); g.addColorStop(1, 'rgba(35,25,15,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 360);
+  else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 0, W, H); }
+  const panelY = 428;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, panelY, W, H - panelY);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, panelY, W, 8);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(33); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, panelY + 62);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  let size = 118; ctx.font = font(size);
-  while (ctx.measureText(title).width > W - 120 && size > 40) { size -= 6; ctx.font = font(size); }
-  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
-  centerText(ctx, title, W / 2, 92 + size * 0.92, size, '#FFFFFF');
-  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  let size = 84; ctx.font = font(size);
+  while (ctx.measureText(title).width > W - 112 && size > 40) { size -= 5; ctx.font = font(size); }
+  ctx.fillStyle = '#1E2A32';
+  ctx.fillText(title, 56, panelY + 152);
   const sub = $('f_coverSub').value;
-  ctx.font = font(54); const tw = ctx.measureText(sub).width;
-  const bw = tw + 96, bh = 96, bx = (W - bw) / 2, by = 92 + size * 0.92 + 34;
-  ctx.fillStyle = '#0E7C7B'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-  centerText(ctx, sub, W / 2, by + 66, 54, '#FFFFFF');
-  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 0, W, 14);
+  ctx.font = font(42); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(56, panelY + 182, sw + 8, 52);
+  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 60, panelY + 222);
 }
 function effData() {
   const names = [...document.querySelectorAll('.eff-name')].map(e => e.value.trim());
@@ -726,19 +726,20 @@ function renderIG() {
     const last = idx === total - 1;
     if (m === 'cover') {
       if (coverImg) {
-        const s = Math.max(1080 / coverImg.width, 1350 / coverImg.height);
+        const s = Math.max(1080 / coverImg.width, 860 / coverImg.height);
         const w = coverImg.width * s, h = coverImg.height * s;
-        ctx.drawImage(coverImg, (1080 - w) / 2, (1350 - h) / 2, w, h);
-      } else { ctx.fillStyle = '#EFE7D8'; ctx.fillRect(0, 0, 1080, 1350); }
-      const g = ctx.createLinearGradient(0, 560, 0, 1350);
-      g.addColorStop(0, 'rgba(20,14,8,0)'); g.addColorStop(1, 'rgba(20,14,8,0.82)');
-      ctx.fillStyle = g; ctx.fillRect(0, 560, 1080, 790);
-      ctx.fillStyle = IG_ACC; rr(ctx, 90, 96, 400, 64, 32); ctx.fill();
-      ctx.font = font(30); ctx.fillStyle = '#FFF'; ctx.fillText('호야 · 검진 수치 쉽게 읽기', 122, 139);
-      ctx.font = font(88); ctx.fillStyle = '#FFF';
-      wrapLines(ctx, $('f_question').value || `${topic}효능, 제대로 알고 먹자`, 900).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 90, 950 + i * 108));
-      ctx.font = font(34, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.fillText('옆으로 넘겨서 확인하세요 →', 90, 1290);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1080, 860); ctx.clip();
+        ctx.drawImage(coverImg, (1080 - w) / 2, (860 - h) / 2, w, h); ctx.restore();
+      } else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 0, 1080, 860); }
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 860, 1080, 490);
+      ctx.fillStyle = IG_ACC; ctx.fillRect(0, 860, 1080, 10);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.font = font(34); ctx.fillStyle = IG_ACC;
+      ctx.fillText('호야 · 검진 수치 쉽게 읽기', 90, 950);
+      ctx.font = font(76); ctx.fillStyle = IG_INK;
+      wrapLines(ctx, $('f_question').value || `${topic}효능, 제대로 알고 먹자`, 900).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 90, 1052 + i * 96));
+      ctx.font = font(32, 600); ctx.fillStyle = IG_SUB;
+      ctx.fillText('옆으로 넘겨서 확인하세요 →', 90, 1300);
     } else if (m === 'eff') {
       igBase(ctx, idx, '효능 정리'); const y = igTitle(ctx, `${topic}, 왜 챙겨 먹을까?`); igList(ctx, effs, y + 60);
     } else if (m === 'warn') {
