@@ -855,16 +855,17 @@ function renderBank() {
   const axisOrder = [];
   avail.forEach(it => { if (!axisOrder.includes(it.axis)) axisOrder.push(it.axis); });
   axisOrder.forEach(axis => {
+    const AXIS_VER = { '수치해석': 'V1', '음식': 'V2', '생활습관': 'V3', '검사예방': 'V4', '증상': 'V5' };
     const head = document.createElement('div');
     head.style.cssText = 'flex-basis:100%; font-size:12px; font-weight:700; opacity:.55; margin-top:8px;';
-    head.textContent = '— ' + axis + ' —';
+    head.textContent = '— ' + axis + (AXIS_VER[axis] ? ' · ' + AXIS_VER[axis] : '') + ' —';
     box.appendChild(head);
     avail.filter(it => it.axis === axis).forEach(it => {
       const b = document.createElement('button');
       const selIdx = batch.indexOf(it.name);
       b.className = 'sub';
       b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (selIdx >= 0 ? ' background:#1E2A32; color:#fff; font-weight:700;' : '');
-      b.textContent = (selIdx >= 0 ? (selIdx + 1) + '번 · ' : '') + it.name;
+      b.textContent = (selIdx >= 0 ? (selIdx + 1) + '번 · ' : '') + it.name + (AXIS_VER[it.axis] ? ' · ' + AXIS_VER[it.axis] : '');
       b.title = '누르면 배치에 담기고 폼에 채워집니다. 다시 누르면 배치에서 빠져요.';
       b.onclick = () => {
         const idx = batch.indexOf(it.name);
