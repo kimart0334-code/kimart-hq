@@ -101,6 +101,9 @@
         <option value="v3">v3 그린</option>
         <option value="v4">v4 민트</option>
         <option value="v5">v5 옐로우</option>
+        <option value="v6">v6 라벤더</option>
+        <option value="v7">v7 스카이</option>
+        <option value="set">세트 연동 (커버 스타일과 같은 번호)</option>
       </select>
       <p class="hint">소재를 고르면 카테고리 규칙으로 버전이 자동 적용됩니다 — 수치해석→v1 브라운 · 음식→v2 코랄 · 생활습관→v3 그린 · 검사예방→v4 민트 · 증상→v5 옐로우. 여기서 직접 바꾸면 수동으로 고정돼요.</p>
     </fieldset>
@@ -315,18 +318,19 @@ function drawIcon(ctx, kind, cx, cy, s, color) {
   }
   ctx.restore();
 }
+let BANDS = [['#EFF4EC', '#2E5E43'], ['#FBEEED', '#C0452F'], ['#FAF2E4', '#A8741A'], ['#EBF2EB', '#3E6B4F'], ['#FCF7EF', '#B26A1B'], ['#EEF5EE', '#1F7A5C']];
 const ROW_PALETTE = [
   ['#EFF4EC', '#2E5E43'], ['#FBEEED', '#C0452F'], ['#FAF2E4', '#A8741A'],
   ['#EBF2EB', '#3E6B4F'], ['#FCF7EF', '#B26A1B'], ['#EEF5EE', '#1F7A5C']
 ];
 function headerBanner(ctx, text, W, y = 56) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(29); ctx.fillStyle = '#1B302A';
+  ctx.font = font(29); ctx.fillStyle = BROWN_D;
   ctx.fillText('호야 · 검진 수치 쉽게 읽기', 90, y + 28);
   ctx.font = fontSerif(60); ctx.fillStyle = INK;
   ctx.fillText(text, 90, y + 104);
   const tw = Math.min(ctx.measureText(text).width, 320);
-  ctx.fillStyle = '#1B302A'; ctx.fillRect(90, y + 128, tw, 8);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(90, y + 128, tw, 8);
   return y + 152;
 }
 function cardBase(ctx, W, H) {
@@ -563,7 +567,7 @@ function renderEff() {
   const bottom = headerBanner(ctx, `${$('f_topic').value} 효능 ${items.length}가지`, W);
   let y = bottom + 96;
   items.forEach((it, idx) => {
-    const [bg, deep] = ROW_PALETTE[idx % ROW_PALETTE.length];
+    const [bg, deep] = BANDS[idx % BANDS.length];
     const first = idx === 0, last = idx === items.length - 1;
     ctx.fillStyle = bg;
     ctx.beginPath();
@@ -596,9 +600,8 @@ function renderWarn() {
   const items = warnData();
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
   let y = bottom + 108;
-  const WARN_PALETTE = [['#F9E5E4', '#C0452F'], ['#F8EBD8', '#A8741A'], ['#F6DFDF', '#A83A3A']];
   items.forEach((it, idx) => {
-    const [bg, deep] = WARN_PALETTE[idx % WARN_PALETTE.length];
+    const [bg, deep] = BANDS[idx % BANDS.length];
     ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 24); ctx.fill();
     ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 36, 50, 0, Math.PI * 2); ctx.fill();
     drawIcon(ctx, WARN_ICONS[idx % 3], 148, y + 36, 54, '#FFFFFF');
@@ -704,7 +707,8 @@ function buildPackage() {
 }
 
 /* ---------- wiring ---------- */
-function renderAll() { renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); if (window.renderCmp) renderCmp(); if (window.renderFaq) renderFaq(); if (window.applyConfig) applyConfig(); if (window.renderIG) renderIG(); buildPackage(); }
+function renderAll() {
+  if ($('f_skin').value === 'set') applySkin(); renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); if (window.renderCmp) renderCmp(); if (window.renderFaq) renderFaq(); if (window.applyConfig) applyConfig(); if (window.renderIG) renderIG(); buildPackage(); }
 document.querySelectorAll('#form input, #form textarea, #form select').forEach(el => el.addEventListener('input', renderAll));
 document.querySelectorAll('[data-dl]').forEach(btn => btn.addEventListener('click', () => {
   const a = document.createElement('a');
@@ -778,14 +782,23 @@ renderBank();
 <script>
 /* ---------- 카드 구성 · 디자인 버전(스킨) · 비교/FAQ 카드 ---------- */
 const SKINS = {
-  v1: { CREAM: '#FAF6EF', BROWN: '#4A3220', BROWN_D: '#54382A', BEIGE: '#F3E3C8', LINE: '#E7DCC9', IG_ACC: '#54382A' },
-  v2: { CREAM: '#FFF8F1', BROWN: '#5A3428', BROWN_D: '#E14E38', BEIGE: '#FFE1D4', LINE: '#F3DAD0', IG_ACC: '#E14E38' },
-  v3: { CREAM: '#F7F9F1', BROWN: '#3E4A34', BROWN_D: '#5C7351', BEIGE: '#E3EAD3', LINE: '#DCE3CC', IG_ACC: '#5C7351' },
-  v4: { CREAM: '#F4F9F8', BROWN: '#2F4A4A', BROWN_D: '#2E7D74', BEIGE: '#D9ECE7', LINE: '#CFE3DD', IG_ACC: '#2E7D74' },
-  v5: { CREAM: '#FFFBF0', BROWN: '#5A4020', BROWN_D: '#D98E04', BEIGE: '#FBEBC8', LINE: '#F3E3BC', IG_ACC: '#D98E04' }
+  v1: { CREAM: '#FAF6EF', BROWN: '#4A3220', BROWN_D: '#54382A', BEIGE: '#F3E3C8', LINE: '#E7DCC9', IG_ACC: '#54382A',
+    BANDS: [['#F5EBDC', '#8A5A2B'], ['#F9F0E2', '#A8741A'], ['#EFE3D3', '#7A4A21'], ['#F6E7DA', '#B26A1B'], ['#F1EAD9', '#8A6D2B'], ['#F9E9E9', '#A83A3A']] },
+  v2: { CREAM: '#FFF8F1', BROWN: '#5A3428', BROWN_D: '#E14E38', BEIGE: '#FFE1D4', LINE: '#F3DAD0', IG_ACC: '#E14E38',
+    BANDS: [['#FBEEED', '#C0452F'], ['#FEF2E8', '#C25E3A'], ['#EFF4EC', '#2E5E43'], ['#FCEDF4', '#A83A6B'], ['#FFF8E4', '#A8741A'], ['#F5EEE2', '#8A5A2B']] },
+  v3: { CREAM: '#F7F9F1', BROWN: '#3E4A34', BROWN_D: '#5C7351', BEIGE: '#E3EAD3', LINE: '#DCE3CC', IG_ACC: '#5C7351',
+    BANDS: [['#EFF4EC', '#2E5E43'], ['#F1F5E7', '#6B7A2E'], ['#EAF2EE', '#3E6B4F'], ['#FFF8E4', '#A8741A'], ['#FBEEED', '#C0452F'], ['#F5EEE2', '#8A5A2B']] },
+  v4: { CREAM: '#F4F9F8', BROWN: '#2F4A4A', BROWN_D: '#0E7C7B', BEIGE: '#D9ECE7', LINE: '#CFE3DD', IG_ACC: '#0E7C7B',
+    BANDS: [['#EAF4F1', '#0E7C7B'], ['#E5F0E5', '#1F7A5C'], ['#EFF4EC', '#2E5E43'], ['#FCEDF4', '#A83A6B'], ['#FFF8E4', '#A8741A'], ['#FDECEA', '#C0452F']] },
+  v5: { CREAM: '#FFFBF0', BROWN: '#5A4020', BROWN_D: '#D98E04', BEIGE: '#FBEBC8', LINE: '#F3E3BC', IG_ACC: '#D98E04',
+    BANDS: [['#FAF2E4', '#A8741A'], ['#FFF8E4', '#B26A1B'], ['#FEF2E8', '#C25E3A'], ['#EFF4EC', '#2E5E43'], ['#F5EEE2', '#8A5A2B'], ['#F9E9E9', '#A83A3A']] },
+  v6: { CREAM: '#F8F6FC', BROWN: '#463A5A', BROWN_D: '#6C4AB0', BEIGE: '#E4DEF5', LINE: '#DDD5F0', IG_ACC: '#6C4AB0',
+    BANDS: [['#F0EBFA', '#6C4AB0'], ['#EDEBF7', '#5B4B9E'], ['#FCEDF4', '#A83A6B'], ['#EAF4F1', '#0E7C7B'], ['#FFF8E4', '#A8741A'], ['#FDECEA', '#C0452F']] },
+  v7: { CREAM: '#F4F9FC', BROWN: '#2F455A', BROWN_D: '#2F6DB0', BEIGE: '#DCEBF7', LINE: '#CFE0F0', IG_ACC: '#2F6DB0',
+    BANDS: [['#EAF2FB', '#2F5D9E'], ['#EAF4F1', '#0E7C7B'], ['#EFF4EC', '#2E5E43'], ['#FFF8E4', '#A8741A'], ['#FCEDF4', '#A83A6B'], ['#FDECEA', '#C0452F']] }
 };
 const CAT_RULE = { '수치해석': 'v1', '음식': 'v2', '생활습관': 'v3', '검사예방': 'v4', '증상': 'v5' };
-const VER_NAME = { v1: 'v1 브라운', v2: 'v2 코랄', v3: 'v3 그린', v4: 'v4 민트', v5: 'v5 옐로우' };
+const VER_NAME = { v1: 'v1 브라운', v2: 'v2 코랄', v3: 'v3 그린', v4: 'v4 민트', v5: 'v5 옐로우', v6: 'v6 라벤더', v7: 'v7 스카이' };
 function applyCategorySkin(cat) {
   const v = CAT_RULE[cat]; if (!v) return;
   $('f_skin').value = v; applySkin();
@@ -812,8 +825,10 @@ $('f_topic').addEventListener('input', () => {
   renderAll();
 });
 function applySkin() {
-  const s = SKINS[$('f_skin').value] || SKINS.v2;
-  CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = '#0E7C7B';
+  let key = $('f_skin').value;
+  if (key === 'set') key = 'v' + coverStyleIdx();
+  const s = SKINS[key] || SKINS.v2;
+  CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = s.IG_ACC; BANDS = s.BANDS;
   localStorage.setItem('hoya_skin', $('f_skin').value);
 }
 $('f_skin').value = localStorage.getItem('hoya_skin') || 'v2';
@@ -896,7 +911,7 @@ applyConfig();
 const IG_BG = '#E9F3EF', IG_INK = '#1E2A32', IG_SUB = '#55705F', IG_LINE = '#C4DAD2';
 let IG_ACC = '#0E7C7B';
 function igBase(ctx, page, label) {
-  ctx.fillStyle = IG_BG; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 1080, 1350);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(30); ctx.fillStyle = IG_ACC;
   ctx.fillText(label, 90, 120);
