@@ -770,7 +770,23 @@ function renderBank() {
     }
   }
   const outBox = $('b_out');
-  if (outBox) outBox.textContent = out.length ? '출고 완료 (다시 나오지 않음): ' + out.map(x => x.name).join(' · ') : '';
+  if (outBox) {
+    outBox.innerHTML = '';
+    if (out.length) {
+      const lbl = document.createElement('span');
+      lbl.textContent = '출고 완료 (누르면 창고로 복원): ';
+      outBox.appendChild(lbl);
+      out.forEach(it => {
+        const rb = document.createElement('button');
+        rb.className = 'sub';
+        rb.style.cssText = 'padding:1px 9px; margin:0 2px; font-size:12px; text-decoration:line-through;';
+        rb.textContent = it.name;
+        rb.title = '누르면 창고 재고로 복원됩니다';
+        rb.onclick = () => { it.done = false; saveBank(); renderBank(); $('b_logHint').textContent = `'${it.name}' 소재를 창고로 복원했어요.`; };
+        outBox.appendChild(rb);
+      });
+    }
+  }
   const axisOrder = [];
   avail.forEach(it => { if (!axisOrder.includes(it.axis)) axisOrder.push(it.axis); });
   axisOrder.forEach(axis => {
@@ -814,6 +830,7 @@ $('b_add').addEventListener('click', () => {
 });
 $('b_logAdd').addEventListener('click', () => {
   const topic = $('f_topic').value.trim(); if (!topic) return;
+  if (logs.some(l => l.topic === topic)) { $('b_logHint').textContent = `'${topic}'은 이미 발행 로그에 있어요. 중복 기록은 막아뒀어요.`; return; }
   const titleLine = ($('package').value.match(/1\. (.+)/) || [])[1] || '';
   const d = new Date();
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
