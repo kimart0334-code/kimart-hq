@@ -205,6 +205,9 @@
       '<span class="sos-label">못산템 긴급 방안</span>' +
       '<span class="sos-count">판매 <b>' + m.sales + '</b>/' + m.target + '건 · ' + dl.text + ' (12/10 마감)</span>' +
       '<span class="sos-actions">';
+    if (m.actions.length > 3) {
+      html += '<button type="button" class="sos-more" id="sosMoreBtn">펼치기 (' + (m.actions.length - 3) + '개 더)</button>';
+    }
     const chipHtml = (a) => {
       const c = sosCmdFor(a);
       const who = c.owner === 'pickle' ? '피클' : '뮤즈';
@@ -217,7 +220,6 @@
     m.actions.slice(0, MAX_SHOW).forEach((a) => { html += chipHtml(a); });
     html += '</span>';
     if (m.actions.length > MAX_SHOW) {
-      html += '<button type="button" class="sos-more" id="sosMoreBtn">펼치기 (' + (m.actions.length - MAX_SHOW) + '개 더)</button>';
       html += '<span class="sos-actions sos-extra" id="sosExtra" style="display:none;">';
       m.actions.slice(MAX_SHOW).forEach((a) => { html += chipHtml(a); });
       html += '</span>';
