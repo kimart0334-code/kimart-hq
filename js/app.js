@@ -205,17 +205,31 @@
       '<span class="sos-label">못산템 긴급 방안</span>' +
       '<span class="sos-count">판매 <b>' + m.sales + '</b>/' + m.target + '건 · ' + dl.text + ' (12/10 마감)</span>' +
       '<span class="sos-actions">';
-    m.actions.forEach((a) => {
+    const chipHtml = (a) => {
       const c = sosCmdFor(a);
       const who = c.owner === 'pickle' ? '피클' : '뮤즈';
-      html += '<span class="sos-chip"><span class="sos-text">' + a + '</span>' +
+      return '<span class="sos-chip"><span class="sos-text">' + a + '</span>' +
         '<button type="button" class="sos-run ' + c.owner + '" data-owner="' + c.owner + '" data-wake="' + c.wake + '" data-cmd="' +
         c.cmd.replace(/"/g, '&quot;') +
         '" aria-label="' + who + ' 실행 지시 복사">▶ ' + who + '</button></span>';
-    });
+    };
+    const MAX_SHOW = 3;
+    m.actions.slice(0, MAX_SHOW).forEach((a) => { html += chipHtml(a); });
     html += '</span>';
+    if (m.actions.length > MAX_SHOW) {
+      html += '<button type="button" class="sos-more" id="sosMoreBtn">펼치기 (' + (m.actions.length - MAX_SHOW) + '개 더)</button>';
+      html += '<span class="sos-actions sos-extra" id="sosExtra" style="display:none;">';
+      m.actions.slice(MAX_SHOW).forEach((a) => { html += chipHtml(a); });
+      html += '</span>';
+    }
     el.innerHTML = html;
     el.onclick = (ev) => {
+      if (ev.target && ev.target.id === 'sosMoreBtn') {
+        const extra = document.getElementById('sosExtra');
+        if (extra.style.display === 'none') { extra.style.display = 'flex'; ev.target.textContent = '접기'; }
+        else { extra.style.display = 'none'; ev.target.textContent = '펼치기 (' + (m.actions.length - MAX_SHOW) + '개 더)'; }
+        return;
+      }
       const btn = ev.target.closest ? ev.target.closest('.sos-run') : null;
       if (btn) {
         const wake = btn.getAttribute('data-wake');
