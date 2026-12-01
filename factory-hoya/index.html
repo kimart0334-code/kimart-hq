@@ -53,8 +53,10 @@
         </select></div>
         <div><label>&nbsp;</label><button id="b_add" style="width:100%;">뱅크에 추가</button></div>
       </div>
-      <label>소재를 누르면 입력 폼에 채워집니다. ✓ 표시는 발행 완료 소재예요.</label>
+      <label>소재 창고예요. 누르면 입력 폼에 채워지고, 발행 로그에 기록하면 출고돼서 다시 나오지 않아요.</label>
+      <div id="b_stock" style="margin-top:6px; font-size:13px; font-weight:700;"></div>
       <div id="b_chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;"></div>
+      <div id="b_out" style="margin-top:8px; font-size:12px; opacity:.65; line-height:1.7;"></div>
       <div style="margin-top:14px; display:flex; gap:8px; align-items:center;">
         <button class="sub" id="b_logAdd">현재 소재를 발행 로그에 기록</button>
         <span class="hint" id="b_logHint"></span>
@@ -753,23 +755,27 @@ function saveBank() { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
 function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
 function renderBank() {
   const box = $('b_chips'); box.innerHTML = '';
-  bank.forEach((it, i) => {
+  const avail = bank.filter(x => !x.done);
+  const out = bank.filter(x => x.done);
+  const stock = $('b_stock');
+  if (stock) stock.textContent = `창고 재고 ${avail.length}개 · 출고 완료 ${out.length}개`;
+  const outBox = $('b_out');
+  if (outBox) outBox.textContent = out.length ? '출고 완료 (다시 나오지 않음): ' + out.map(x => x.name).join(' · ') : '';
+  avail.forEach((it, ai) => {
     const b = document.createElement('button');
     b.className = 'sub';
-    b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (it.done ? ' opacity:.45; text-decoration:line-through;' : '');
-    b.textContent = (it.done ? '✓ ' : '') + it.name + ' · ' + it.axis;
-    b.title = '누르면 폼에 채워지고, 다시 누르면 완료 토글';
+    b.style.cssText = 'border-radius:999px; padding:7px 13px;';
+    b.textContent = it.name + ' · ' + it.axis;
+    b.title = '누르면 폼에 채워집니다';
     b.onclick = () => {
-      bankSetIdx = i + 1;
+      bankSetIdx = ai + 1;
       $('f_topic').value = it.name;
       $('f_coverTitle').value = it.name + '효능';
       $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
       $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
-      $('f_cond').value = it.axis === '수치해석' ? it.name.replace(' 수치', '') + ' 높을 때' : (it.axis === '음식' ? '수치 높을 때' : $('f_cond').value);
       if (window.applyCategorySkin && $('f_skin').value !== 'set') applyCategorySkin(it.axis);
       renderAll();
     };
-    b.ondblclick = () => { it.done = !it.done; saveBank(); renderBank(); };
     box.appendChild(b);
   });
   $('b_log').innerHTML = logs.length
@@ -789,7 +795,7 @@ $('b_logAdd').addEventListener('click', () => {
   logs.push({ date, topic, title: titleLine });
   const it = bank.find(x => x.name === topic); if (it) it.done = true;
   saveLogs(); saveBank(); renderBank();
-  $('b_logHint').textContent = '기록했어요. 소재에 ✓ 표시가 붙습니다.';
+  $('b_logHint').textContent = '기록했어요. 이 소재는 창고에서 출고돼서 다시 나오지 않아요.';
 });
 renderBank();
 </script>
