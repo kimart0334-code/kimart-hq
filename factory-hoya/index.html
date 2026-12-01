@@ -316,17 +316,17 @@ function drawIcon(ctx, kind, cx, cy, s, color) {
   ctx.restore();
 }
 const ROW_PALETTE = [
-  ['#E3F0E9', '#1F7A5C'], ['#FDE8E4', '#C0452F'], ['#E8E4F5', '#5B4B9E'],
-  ['#FFF1DC', '#B26A1B'], ['#E2EEFB', '#2F5D9E'], ['#FCE7F1', '#A83A6B']
+  ['#E6EDE3', '#2E5E43'], ['#F9E5E4', '#C0452F'], ['#F8EBD8', '#A8741A'],
+  ['#E2ECE3', '#3E6B4F'], ['#FAF2E7', '#B26A1B'], ['#E5F0E5', '#1F7A5C']
 ];
 function headerBanner(ctx, text, W, y = 56) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(29); ctx.fillStyle = '#0E7C7B';
+  ctx.font = font(29); ctx.fillStyle = '#1B302A';
   ctx.fillText('호야 · 검진 수치 쉽게 읽기', 90, y + 28);
   ctx.font = fontSerif(60); ctx.fillStyle = INK;
   ctx.fillText(text, 90, y + 104);
   const tw = Math.min(ctx.measureText(text).width, 320);
-  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(90, y + 128, tw, 8);
+  ctx.fillStyle = '#1B302A'; ctx.fillRect(90, y + 128, tw, 8);
   return y + 152;
 }
 function cardBase(ctx, W, H) {
@@ -596,7 +596,7 @@ function renderWarn() {
   const items = warnData();
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
   let y = bottom + 108;
-  const WARN_PALETTE = [['#FDE8E4', '#C0452F'], ['#FFF1DC', '#B26A1B'], ['#FCE7F1', '#A83A6B']];
+  const WARN_PALETTE = [['#F9E5E4', '#C0452F'], ['#F8EBD8', '#A8741A'], ['#F6DFDF', '#A83A3A']];
   items.forEach((it, idx) => {
     const [bg, deep] = WARN_PALETTE[idx % WARN_PALETTE.length];
     ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 24); ctx.fill();
