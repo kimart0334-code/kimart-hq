@@ -364,12 +364,14 @@ function fitSize(ctx, text, maxW, start, min) {
   while (ctx.measureText(text).width > maxW && s > min) { s -= 4; ctx.font = font(s); }
   return s;
 }
+let bankSetIdx = 0;
 function coverStyleIdx() {
   const v = $('f_coverStyle').value;
   if (v !== 'auto') return parseInt(v, 10);
+  if (bankSetIdx) return (bankSetIdx - 1) % 6 + 1;
   const t = $('f_topic').value || ''; let h = 0;
   for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 997;
-  return h % 7 + 1;
+  return h % 6 + 1;
 }
 function drawCirclePhoto(ctx, img, cx, cy, r) {
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
@@ -724,11 +726,12 @@ function renderBank() {
     b.textContent = (it.done ? '✓ ' : '') + it.name + ' · ' + it.axis;
     b.title = '누르면 폼에 채워지고, 다시 누르면 완료 토글';
     b.onclick = () => {
+      bankSetIdx = i + 1;
       $('f_topic').value = it.name;
       $('f_coverTitle').value = it.name + '효능';
       $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
       $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
-      if (window.applyCategorySkin) applyCategorySkin(it.axis);
+      if (window.applyCategorySkin && $('f_skin').value !== 'set') applyCategorySkin(it.axis);
       renderAll();
     };
     b.ondblclick = () => { it.done = !it.done; saveBank(); renderBank(); };
@@ -794,6 +797,7 @@ function guessCategory(topic) {
 let lastGuessedTopic = '';
 $('f_topic').addEventListener('input', () => {
   const t = $('f_topic').value.trim();
+  bankSetIdx = 0;
   if (!t || t === lastGuessedTopic) return;
   lastGuessedTopic = t;
   const hit = (typeof bank !== 'undefined') ? bank.find(b => b.name === t) : null;
