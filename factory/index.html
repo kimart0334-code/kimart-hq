@@ -64,6 +64,11 @@
         <span class="hint" id="b_logHint"></span>
       </div>
       <div id="b_log" style="margin-top:8px; font-size:13px; line-height:1.7; max-height:180px; overflow-y:auto; padding-right:6px;"></div>
+      <div style="margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input id="sig_hook" type="text" placeholder="신호 웹훅 주소 — 이 기기에만 저장돼요 (공개 코드에 넣지 마세요)" style="flex:1; min-width:220px;">
+        <button class="sub" id="sig_save">웹훅 저장</button>
+        <span class="hint" id="sig_hint"></span>
+      </div>
     </fieldset>
   </section>
   <section id="form">
@@ -765,8 +770,9 @@ function saveSignal(list, factory) {
   const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.`;
   localStorage.setItem(SIG_KEY, text);
   copyText(text);
-  if (SIGNAL_WEBHOOK) {
-    fetch(SIGNAL_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+  const hookUrl = (() => { try { return localStorage.getItem('factory_signal_webhook') || SIGNAL_WEBHOOK; } catch (e) { return SIGNAL_WEBHOOK; } })();
+  if (hookUrl) {
+    fetch(hookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
       .then(() => { const h = $('b_logHint'); if (h) h.textContent = '발행 신호를 슬랙으로 보냈어요.'; })
       .catch(() => {});
   }
@@ -904,6 +910,20 @@ $('b_call').addEventListener('click', () => {
   window.open('https://muse.ai', '_blank');
   $('b_logHint').textContent = '신호를 복사하고 뮤즈 채팅을 열었어요. 채팅에 붙여넣어 주세요.';
 });
+
+(function wireSignalHook() {
+  const inp = $('sig_hook'), btn = $('sig_save'), hint = $('sig_hint');
+  if (!inp || !btn) return;
+  try { inp.value = localStorage.getItem('factory_signal_webhook') || ''; } catch (e) {}
+  if (inp.value && hint) hint.textContent = '웹훅이 이 기기에 저장돼 있어요.';
+  btn.addEventListener('click', () => {
+    const v = inp.value.trim();
+    try {
+      if (v) localStorage.setItem('factory_signal_webhook', v); else localStorage.removeItem('factory_signal_webhook');
+    } catch (e) {}
+    if (hint) hint.textContent = v ? '웹훅을 이 기기에 저장했어요. 다음 발행부터 슬랙으로 신호가 가요.' : '웹훅을 지웠어요.';
+  });
+})();
 renderBank();
 </script>
 <script>
