@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>호야 공장 — 발행 패키지 생성기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -253,6 +254,7 @@ function rr(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 function font(size, weight = 800) { return `${weight} ${size}px 'Pretendard Variable', Pretendard, sans-serif`; }
+function fontSerif(size, weight = 900) { return `${weight} ${size}px 'Noto Serif KR', 'MaruBuri', serif`; }
 function centerText(ctx, text, cx, y, size, color, weight = 800) {
   ctx.font = font(size, weight); ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillText(text, cx, y);
@@ -321,7 +323,7 @@ function headerBanner(ctx, text, W, y = 56) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(29); ctx.fillStyle = '#0E7C7B';
   ctx.fillText('호야 · 검진 수치 쉽게 읽기', 90, y + 28);
-  ctx.font = font(60); ctx.fillStyle = INK;
+  ctx.font = fontSerif(60); ctx.fillStyle = INK;
   ctx.fillText(text, 90, y + 104);
   const tw = Math.min(ctx.measureText(text).width, 320);
   ctx.fillStyle = '#0E7C7B'; ctx.fillRect(90, y + 128, tw, 8);
@@ -562,14 +564,24 @@ function renderEff() {
   let y = bottom + 96;
   items.forEach((it, idx) => {
     const [bg, deep] = ROW_PALETTE[idx % ROW_PALETTE.length];
-    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 186, 28); ctx.fill();
-    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(152, y + 24, 52, 0, Math.PI * 2); ctx.fill();
-    drawIcon(ctx, it.icon, 152, y + 24, 58, '#FFFFFF');
+    const first = idx === 0, last = idx === items.length - 1;
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    const bx = 64, by = y - 62, bw = W - 128, bh = 186;
+    if (first && last) rr(ctx, bx, by, bw, bh, 28);
+    else if (first) { ctx.moveTo(bx + 28, by); ctx.lineTo(bx + bw - 28, by); ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + 28); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + 28); ctx.quadraticCurveTo(bx, by, bx + 28, by); }
+    else if (last) { ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + bh - 28); ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - 28, by + bh); ctx.lineTo(bx + 28, by + bh); ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - 28); ctx.closePath(); }
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill();
+    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 24, 50, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, it.icon, 148, y + 24, 56, '#FFFFFF');
+    ctx.strokeStyle = deep; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(224, y - 34); ctx.lineTo(224, y + 96); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = font(47);
-    ctx.fillText(it.name, 238, y + 8);
+    ctx.fillText(it.name, 252, y + 8);
     ctx.font = font(36, 600); ctx.fillStyle = '#43534B';
-    wrapLines(ctx, it.desc, W - 238 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 238, y + 62 + j * 46));
-    y += 202;
+    wrapLines(ctx, it.desc, W - 252 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 62 + j * 46));
+    y += 194;
   });
 }
 function warnData() {
@@ -587,14 +599,16 @@ function renderWarn() {
   const WARN_PALETTE = [['#FDE8E4', '#C0452F'], ['#FFF1DC', '#B26A1B'], ['#FCE7F1', '#A83A6B']];
   items.forEach((it, idx) => {
     const [bg, deep] = WARN_PALETTE[idx % WARN_PALETTE.length];
-    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 28); ctx.fill();
-    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(152, y + 36, 52, 0, Math.PI * 2); ctx.fill();
-    drawIcon(ctx, WARN_ICONS[idx % 3], 152, y + 36, 56, '#FFFFFF');
+    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 24); ctx.fill();
+    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 36, 50, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, WARN_ICONS[idx % 3], 148, y + 36, 54, '#FFFFFF');
+    ctx.strokeStyle = deep; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(224, y - 26); ctx.lineTo(224, y + 106); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = font(47);
-    ctx.fillText(it.name, 238, y + 16);
+    ctx.fillText(it.name, 252, y + 16);
     ctx.font = font(36, 600); ctx.fillStyle = '#43534B';
-    wrapLines(ctx, it.desc, W - 238 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 238, y + 70 + j * 46));
-    y += 252;
+    wrapLines(ctx, it.desc, W - 252 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 70 + j * 46));
+    y += 206;
   });
 }
 </script>
