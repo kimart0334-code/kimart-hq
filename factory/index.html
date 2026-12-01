@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>모카 공장 — 발행 패키지 생성기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -251,6 +252,7 @@ function rr(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 function font(size, weight = 800) { return `${weight} ${size}px 'Pretendard Variable', Pretendard, sans-serif`; }
+function fontSerif(size, weight = 700) { return `${weight} ${size}px 'MaruBuri', serif`; }
 function centerText(ctx, text, cx, y, size, color, weight = 800) {
   ctx.font = font(size, weight); ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillText(text, cx, y);
@@ -311,12 +313,17 @@ function drawIcon(ctx, kind, cx, cy, s, color) {
   }
   ctx.restore();
 }
+const ROW_PALETTE = [
+  ['#FDEBDD', '#C25E3A'], ['#FFF3D6', '#A8741A'], ['#EAF0DC', '#6B7A2E'],
+  ['#FBE3EE', '#A83A6B'], ['#EFE3D3', '#8A5A2B'], ['#F6DFDF', '#A83A3A']
+];
 function headerBanner(ctx, text, W, y = 64) {
   ctx.font = font(64); const tw = ctx.measureText(text).width;
   const bw = tw + 130, bh = 118, bx = (W - bw) / 2;
   ctx.fillStyle = BROWN; rr(ctx, bx, y + 12, bw, bh, bh / 2); ctx.fill();
   ctx.fillStyle = BROWN_D; rr(ctx, bx, y, bw, bh, bh / 2); ctx.fill();
-  centerText(ctx, text, W / 2, y + 82, 64, '#FFFFFF');
+  ctx.font = fontSerif(64); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(text, W / 2, y + 84);
   return y + bh + 12;
 }
 function cardBase(ctx, W, H) {
@@ -534,14 +541,25 @@ function renderEff() {
   const bottom = headerBanner(ctx, `${$('f_topic').value} 효능 ${items.length}가지`, W);
   let y = bottom + 92;
   items.forEach((it, idx) => {
-    ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(150, y + 8, 62, 0, Math.PI * 2); ctx.fill();
-    drawIcon(ctx, it.icon, 150, y + 8, 74, BROWN);
-    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(56);
-    ctx.fillText(it.name, 252, y + 2);
-    ctx.font = font(37, 600); ctx.fillStyle = GRAY;
-    wrapLines(ctx, it.desc, W - 252 - 70).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 56 + j * 48));
-    if (idx < items.length - 1) { ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(70, y + 118); ctx.lineTo(W - 70, y + 118); ctx.stroke(); }
-    y += 208;
+    const [bg, deep] = ROW_PALETTE[idx % ROW_PALETTE.length];
+    const first = idx === 0, last = idx === items.length - 1;
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    const bx = 64, by = y - 62, bw = W - 128, bh = 186;
+    if (first && last) rr(ctx, bx, by, bw, bh, 28);
+    else if (first) { ctx.moveTo(bx + 28, by); ctx.lineTo(bx + bw - 28, by); ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + 28); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + 28); ctx.quadraticCurveTo(bx, by, bx + 28, by); }
+    else if (last) { ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + bh - 28); ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - 28, by + bh); ctx.lineTo(bx + 28, by + bh); ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - 28); ctx.closePath(); }
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill();
+    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 24, 50, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, it.icon, 148, y + 24, 56, '#FFFFFF');
+    ctx.strokeStyle = deep; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(224, y - 34); ctx.lineTo(224, y + 96); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = fontSerif(49);
+    ctx.fillText(it.name, 252, y + 10);
+    ctx.font = font(36, 600); ctx.fillStyle = '#5A4A3A';
+    wrapLines(ctx, it.desc, W - 252 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 64 + j * 46));
+    y += 194;
   });
 }
 function warnData() {
@@ -556,14 +574,19 @@ function renderWarn() {
   const items = warnData();
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
   let y = bottom + 108;
+  const WARN_PALETTE = [['#FDE8E4', '#C0452F'], ['#FFF1DC', '#B26A1B'], ['#FBE3EE', '#A83A6B']];
   items.forEach((it, idx) => {
-    ctx.fillStyle = '#FFE1D4'; ctx.beginPath(); ctx.arc(150, y + 8, 62, 0, Math.PI * 2); ctx.fill();
-    drawIcon(ctx, WARN_ICONS[idx % 3], 150, y + 8, 70, '#9A4A2F');
-    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(54);
-    ctx.fillText(it.name, 252, y + 2);
-    ctx.font = font(37, 600); ctx.fillStyle = GRAY;
-    wrapLines(ctx, it.desc, W - 252 - 70).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 56 + j * 48));
-    y += 252;
+    const [bg, deep] = WARN_PALETTE[idx % WARN_PALETTE.length];
+    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 24); ctx.fill();
+    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 36, 50, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, WARN_ICONS[idx % 3], 148, y + 36, 54, '#FFFFFF');
+    ctx.strokeStyle = deep; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(224, y - 26); ctx.lineTo(224, y + 106); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = fontSerif(49);
+    ctx.fillText(it.name, 252, y + 18);
+    ctx.font = font(36, 600); ctx.fillStyle = '#5A4A3A';
+    wrapLines(ctx, it.desc, W - 252 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 72 + j * 46));
+    y += 206;
   });
 }
 </script>
