@@ -72,6 +72,17 @@
       <input type="text" id="f_coverSub" value="이렇게 먹으면 좋아요">
       <label>커버 사진 (무료 스톡 등에서 받은 파일)</label>
       <input type="file" id="f_coverImg" accept="image/*">
+      <label>커버 스타일</label>
+      <select id="f_coverStyle">
+        <option value="auto" selected>자동 (소재마다 회전)</option>
+        <option value="1">1 · 오버레이 (사진 위 중앙 제목)</option>
+        <option value="2">2 · 타이포 단독 (사진 없이 글자만)</option>
+        <option value="3">3 · 하단 띠 (사진 + 아래 색 띠)</option>
+        <option value="4">4 · 좌측 패널</option>
+        <option value="5">5 · 프레임 (사진 액자형)</option>
+        <option value="6">6 · 상단 바</option>
+        <option value="7">7 · 좌하단 그라데이션</option>
+      </select>
       <label>글 제목 재료 — 비교 대상 (없으면 비움)</label>
       <input type="text" id="f_compare" value="">
       <label>글 제목 재료 — 핵심 질문</label>
@@ -330,6 +341,25 @@ function drawCoverPhoto(ctx, img, W, H) {
   const w = img.width * s, h = img.height * s;
   ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
 }
+
+function drawPhotoRect(ctx, img, x, y, w, h) {
+  const s = Math.max(w / img.width, h / img.height);
+  const dw = img.width * s, dh = img.height * s;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); ctx.restore();
+}
+function fitSize(ctx, text, maxW, start, min) {
+  let s = start; ctx.font = font(s);
+  while (ctx.measureText(text).width > maxW && s > min) { s -= 4; ctx.font = font(s); }
+  return s;
+}
+function coverStyleIdx() {
+  const v = $('f_coverStyle').value;
+  if (v !== 'auto') return parseInt(v, 10);
+  const t = $('f_topic').value || ''; let h = 0;
+  for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  return h % 7 + 1;
+}
 function drawCirclePhoto(ctx, img, cx, cy, r) {
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
   const s = Math.max(r * 2 / img.width, r * 2 / img.height);
@@ -338,7 +368,7 @@ function drawCirclePhoto(ctx, img, cx, cy, r) {
 }
 
 /* ---------- card renderers ---------- */
-function renderCover() {
+function coverS1() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H);
   else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
@@ -364,6 +394,89 @@ function effData() {
   const icons = [...document.querySelectorAll('.eff-icon')].map(e => e.value);
   return names.map((n, i) => ({ name: n, desc: descs[i], icon: icons[i] })).filter(x => x.name);
 }
+
+function coverS2() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 16);
+  centerText(ctx, '모카의 한입노트', W / 2, 172, 40, BROWN_D);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 140, 150, 60);
+  centerText(ctx, title, W / 2, 172 + s * 1.3, s, INK);
+  const tw = Math.min(ctx.measureText(title).width, 340);
+  ctx.fillStyle = BROWN_D; ctx.fillRect((W - tw) / 2, 172 + s * 1.3 + 36, tw, 10);
+  centerText(ctx, $('f_coverSub').value, W / 2, 172 + s * 1.3 + 122, 46, GRAY, 600);
+}
+function coverS3() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, H - 190, W, 190);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(38, 600); ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.fillText($('f_coverSub').value, 56, H - 132);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 112, 80, 46);
+  ctx.font = font(s); ctx.fillStyle = '#FFF';
+  ctx.fillText(title, 56, H - 38);
+}
+function coverS4() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawPhotoRect(ctx, coverImg, 460, 0, 740, 675); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(460, 0, 740, 675); }
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 460, 675);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, 14, 675);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(34); ctx.fillStyle = BROWN_D;
+  ctx.fillText('모카의 한입노트', 52, 148);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  ctx.font = font(72); ctx.fillStyle = INK;
+  wrapLines(ctx, title, 356).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 52, 248 + i * 88));
+  const sub = $('f_coverSub').value;
+  ctx.font = font(35); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = BROWN_D; rr(ctx, 52, 486, sw + 52, 72, 36); ctx.fill();
+  ctx.fillStyle = '#FFF'; ctx.fillText(sub, 78, 534);
+}
+function coverS5() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 56, 46, 1088, 428); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(56, 46, 1088, 428); }
+  ctx.strokeStyle = BROWN_D; ctx.lineWidth = 6; ctx.strokeRect(56, 46, 1088, 428);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 160, 84, 44);
+  centerText(ctx, title, W / 2, 580, s, INK);
+  centerText(ctx, $('f_coverSub').value, W / 2, 638, 38, GRAY, 600);
+}
+function coverS6() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 178);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 112, 96, 48);
+  ctx.font = font(s); ctx.fillStyle = '#FFF';
+  ctx.fillText(title, 56, 120);
+  const sub = $('f_coverSub').value;
+  ctx.font = font(50); const tw = ctx.measureText(sub).width;
+  const bw = tw + 88, bh = 92, bx = (W - bw) / 2, by = H - 148;
+  ctx.fillStyle = '#FBF3E4'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
+  centerText(ctx, sub, W / 2, by + 64, 50, BROWN);
+}
+function coverS7() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
+  const g = ctx.createLinearGradient(0, 250, 0, 675);
+  g.addColorStop(0, 'rgba(20,12,6,0)'); g.addColorStop(1, 'rgba(20,12,6,0.82)');
+  ctx.fillStyle = g; ctx.fillRect(0, 250, W, 425);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(56, 392, 10, 188);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(42, 600); ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.fillText($('f_coverSub').value, 92, 448);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 190, 106, 52);
+  ctx.font = font(s); ctx.fillStyle = '#FFF';
+  ctx.fillText(title, 92, 556);
+}
+function renderCover() { [null, coverS1, coverS2, coverS3, coverS4, coverS5, coverS6, coverS7][coverStyleIdx()](); }
+
 function renderEff() {
   const cv = $('cv_eff'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
   cardBase(ctx, W, H);

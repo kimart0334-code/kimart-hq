@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>모카 공장 — 발행 패키지 생성기</title>
+<title>호야 공장 — 발행 패키지 생성기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: #f4f1ec; color: #2b2118; }
-  header { background: #4a3220; color: #fff; padding: 18px 24px; }
+  header { background: #14524F; color: #fff; padding: 18px 24px; }
   header h1 { font-size: 22px; font-weight: 800; }
   header p { font-size: 13px; opacity: .85; margin-top: 4px; }
   main { display: grid; grid-template-columns: 430px 1fr; gap: 20px; padding: 20px; max-width: 1560px; margin: 0 auto; }
@@ -36,8 +36,8 @@
 </head>
 <body>
 <header>
-  <h1>모카 공장 · 발행 패키지 생성기</h1>
-  <p>소재 정보만 넣으면 정보카드 5종 + 제목·원고 틀·태그 패키지가 나옵니다. (소신있는라이프식 정보카드 템플릿)</p>
+  <h1>호야 공장 · 발행 패키지 생성기</h1>
+  <p>소재 정보만 넣으면 정보카드 5종 + 제목·원고 틀·태그 패키지가 나옵니다. (doctorvee식 수치 인포그래픽 템플릿)</p>
 </header>
 <main>
   <section id="bank" style="grid-column: 1 / -1;">
@@ -72,8 +72,21 @@
       <input type="text" id="f_coverSub" value="수치 높을 때 먹는 법">
       <label>커버 사진 (무료 스톡 등에서 받은 파일)</label>
       <input type="file" id="f_coverImg" accept="image/*">
+      <label>커버 스타일</label>
+      <select id="f_coverStyle">
+        <option value="auto" selected>자동 (소재마다 회전)</option>
+        <option value="1">1 · 하단 패널</option>
+        <option value="2">2 · 타이포 단독 (사진 없이 글자만)</option>
+        <option value="3">3 · 수치 칩 (조건 배지 강조)</option>
+        <option value="4">4 · 좌측 패널</option>
+        <option value="5">5 · 상단 패널</option>
+        <option value="6">6 · 리포트형 (검사표 헤더)</option>
+        <option value="7">7 · 프레임 (민트 액자형)</option>
+      </select>
       <label>글 제목 재료 — 비교 대상 (없으면 비움)</label>
       <input type="text" id="f_compare" value="연어">
+      <label>수치 조건 (수치 칩 커버용)</label>
+      <input type="text" id="f_cond" value="중성지방 높을 때">
       <label>글 제목 재료 — 핵심 질문</label>
       <input type="text" id="f_question" value="고등어, 중성지방 높으면 끊어야 할까?">
     </fieldset>
@@ -332,6 +345,25 @@ function drawCoverPhoto(ctx, img, W, H) {
   const w = img.width * s, h = img.height * s;
   ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
 }
+
+function drawPhotoRect(ctx, img, x, y, w, h) {
+  const s = Math.max(w / img.width, h / img.height);
+  const dw = img.width * s, dh = img.height * s;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); ctx.restore();
+}
+function fitSize(ctx, text, maxW, start, min) {
+  let s = start; ctx.font = font(s);
+  while (ctx.measureText(text).width > maxW && s > min) { s -= 4; ctx.font = font(s); }
+  return s;
+}
+function coverStyleIdx() {
+  const v = $('f_coverStyle').value;
+  if (v !== 'auto') return parseInt(v, 10);
+  const t = $('f_topic').value || ''; let h = 0;
+  for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  return h % 7 + 1;
+}
 function drawCirclePhoto(ctx, img, cx, cy, r) {
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
   const s = Math.max(r * 2 / img.width, r * 2 / img.height);
@@ -340,7 +372,7 @@ function drawCirclePhoto(ctx, img, cx, cy, r) {
 }
 
 /* ---------- card renderers ---------- */
-function renderCover() {
+function coverS1() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H);
   else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 0, W, H); }
@@ -366,6 +398,108 @@ function effData() {
   const icons = [...document.querySelectorAll('.eff-icon')].map(e => e.value);
   return names.map((n, i) => ({ name: n, desc: descs[i], icon: icons[i] })).filter(x => x.name);
 }
+
+function coverS2() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  ctx.fillStyle = '#E9F3EF'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 0, W, 12);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(34); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 168);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 112, 124, 56);
+  ctx.font = font(s); ctx.fillStyle = '#1E2A32';
+  ctx.fillText(title, 56, 168 + s * 1.25);
+  const sub = $('f_coverSub').value;
+  ctx.font = font(46); const sw = ctx.measureText(sub).width;
+  const sy = 168 + s * 1.25 + 56;
+  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(52, sy - 46, sw + 16, 64);
+  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 56, sy);
+}
+function coverS3() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 0, W, H); }
+  const panelY = 428;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, panelY, W, H - panelY);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, panelY, W, 8);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(33); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, panelY + 62);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 500, 84, 44);
+  ctx.font = font(s); ctx.fillStyle = '#1E2A32';
+  ctx.fillText(title, 56, panelY + 152);
+  const cond = $('f_cond').value || $('f_topic').value;
+  ctx.fillStyle = '#0E7C7B'; rr(ctx, W - 56 - 330, panelY + 48, 330, 148, 20); ctx.fill();
+  ctx.font = font(44); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center';
+  wrapLines(ctx, cond, 282).slice(0, 2).forEach((ln, i, a) => ctx.fillText(ln, W - 56 - 165, panelY + 48 + 74 + (i - (a.length - 1) / 2) * 54));
+  ctx.textAlign = 'left';
+  const sub = $('f_coverSub').value;
+  ctx.font = font(40); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(56, panelY + 182, sw + 8, 50);
+  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 60, panelY + 220);
+}
+function coverS4() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawPhotoRect(ctx, coverImg, 500, 0, 700, 675); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(500, 0, 700, 675); }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 500, 675);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(492, 0, 8, 675);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(32); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 48, 148);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  ctx.font = font(70); ctx.fillStyle = '#1E2A32';
+  wrapLines(ctx, title, 404).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 48, 246 + i * 86));
+  const sub = $('f_coverSub').value;
+  ctx.font = font(38); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(44, 500, sw + 14, 58);
+  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 48, 542);
+}
+function coverS5() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawPhotoRect(ctx, coverImg, 0, 260, 1200, 415); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 260, 1200, 415); }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 260);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 252, W, 8);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(32); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 76);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 112, 80, 44);
+  ctx.font = font(s); ctx.fillStyle = '#1E2A32';
+  ctx.fillText(title, 56, 168);
+  ctx.font = font(36, 600); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText($('f_coverSub').value, 56, 226);
+}
+function coverS6() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 0, W, 148);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(28, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 50);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 112, 68, 40);
+  ctx.font = font(s); ctx.fillStyle = '#FFF';
+  ctx.fillText(title, 56, 118);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 56, 184, 1088, 368); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(56, 184, 1088, 368); }
+  ctx.font = font(40); ctx.fillStyle = '#1E2A32';
+  ctx.fillText($('f_coverSub').value, 56, 632);
+}
+function coverS7() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  ctx.fillStyle = '#E9F3EF'; ctx.fillRect(0, 0, W, H);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 44, 44, 1112, 486); else { ctx.fillStyle = '#DCE9E3'; ctx.fillRect(44, 44, 1112, 486); }
+  ctx.strokeStyle = '#0E7C7B'; ctx.lineWidth = 8; ctx.strokeRect(44, 44, 1112, 486);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, 760, 58, 38);
+  ctx.font = font(s); ctx.fillStyle = '#1E2A32';
+  ctx.fillText(title, 56, 636);
+  ctx.font = font(38, 600); ctx.fillStyle = '#0E7C7B'; ctx.textAlign = 'right';
+  ctx.fillText($('f_coverSub').value, W - 56, 636);
+}
+function renderCover() { [null, coverS1, coverS2, coverS3, coverS4, coverS5, coverS6, coverS7][coverStyleIdx()](); }
+
 function renderEff() {
   const cv = $('cv_eff'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
   cardBase(ctx, W, H);
@@ -542,6 +676,7 @@ function renderBank() {
       $('f_coverTitle').value = it.name + '효능';
       $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
       $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
+      $('f_cond').value = it.axis === '수치해석' ? it.name.replace(' 수치', '') + ' 높을 때' : (it.axis === '음식' ? '수치 높을 때' : $('f_cond').value);
       if (window.applyCategorySkin) applyCategorySkin(it.axis);
       renderAll();
     };
