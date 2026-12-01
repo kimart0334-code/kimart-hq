@@ -34,6 +34,15 @@ const HQ_META = {
       '🔥 [1p빈집 8/34] 단백뇨 거품뇨 차이 · sdLDL (호야)'
     ]
   },
+  radar: {
+    updated: '12/2',
+    items: [
+      { blog: '호야', title: '혈당 올리는 의외의 음식 1위, 매일 먹는 이거였어요', why: '위키트리 화제 기사 · 혈당 상수 수요', url: 'https://m.wikitree.co.kr/articles/1175926', src: '위키트리' },
+      { blog: '모카', title: '공복에 먹으면 살찌는 간식, 식후로 바꾸면 달라질까?', why: '전문가 경고 기사 · 다이어트 식습관 결', url: 'https://kormedi.com/2904583/?utm_source=2904669&utm_medium=related_news', src: '코메디닷컴' },
+      { blog: '테디', title: '난방비 아끼는 부분난방템, 수면양말 검색 4.9배 뛴 이유', why: '오늘의집 데이터 · 3일 전 기사, 검색량 72%↑', url: 'https://www.mk.co.kr/news/business/12220761', src: '매일경제' },
+      { blog: '모카', title: '그릭요거트 당류 10배 차이, 다이어트용 고르는 기준은?', why: '소비자원 17개 제품 시험 · 공장 소재와 연결', url: 'https://www.healthcox.com/greek-yogurt-diet-nutrition-guide-2026', src: '헬스콕스' }
+    ]
+  },
   drafts: {
     updated: '2026-12-01 22:00 기준',
     blogs: [

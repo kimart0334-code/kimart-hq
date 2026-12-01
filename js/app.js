@@ -260,6 +260,32 @@
   function renderHot() {
     const el = $('#hotBar');
     if (!el) return;
+    const r = HQ_META.radar;
+    if (r && r.items && r.items.length) {
+      let rhtml =
+        '<span class="hot-label">소재 레이더 · ' + r.updated + ' 갱신</span>' +
+        '<span class="hot-actions">';
+      r.items.slice(0, 4).forEach((it) => {
+        const cmd = '상황실 지시: 소재 레이더 카드로 ' + it.blog + ' 블로그 기획안 만들어줘. 제목 후보: 「' + it.title + '」 근거 기사(' + it.src + '): ' + it.url + ' — 팩트는 공식 출처로 검증하고, 후킹 8점 이상으로 다듬어서 보고해줘.';
+        rhtml += '<span class="hot-chip"><span class="hot-text radar-text" data-url="' + it.url + '">[' + it.blog + '] ' + it.title + '<br><small>' + it.why + ' · ' + it.src + '</small></span>' +
+          '<button type="button" class="hot-run" data-owner="muse" data-wake="' + SOS_WAKE_MUSE + '" data-cmd="' +
+          cmd.replace(/"/g, '&quot;') +
+          '" aria-label="뮤즈 실행 지시 복사">▶ 뮤즈</button></span>';
+      });
+      rhtml += '</span>';
+      el.innerHTML = rhtml;
+      el.onclick = (ev) => {
+        const link = ev.target.closest ? ev.target.closest('.radar-text') : null;
+        if (link) { window.open(link.getAttribute('data-url'), '_blank'); return; }
+        const btn = ev.target.closest ? ev.target.closest('.hot-run') : null;
+        if (btn) {
+          const wake = btn.getAttribute('data-wake');
+          if (wake) window.open(wake, '_blank');
+          sosCopy(btn.getAttribute('data-cmd'), btn);
+        }
+      };
+      return;
+    }
     const h = HQ_META.hotTopics;
     if (!h) return;
     let html =
