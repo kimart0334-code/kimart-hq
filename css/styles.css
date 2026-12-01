@@ -1601,3 +1601,19 @@ body.sheet-open .sheet { transform: translateY(0); }
   .hk-label { font-size: 9px; padding: 3px 7px 3px 6px; gap: 4px; border-radius: 6px; }
   .hk-label::before { width: 5px; height: 5px; }
 }
+
+/* 상황실 핀 라벨 숨김 (2026-12-02) — 그림 속 명패·말풍선과 겹쳐 다 가린다는 원장님 지적.
+   탭 기능은 유지하고 작은 점만 남김 */
+.hotspot .hk-label,
+.hotspot .hk-gauge,
+.hotspot .hk-next,
+.hotspot .hk-zzz { display: none !important; }
+.hotspot { padding: 14px; }
+.hotspot::after {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(36, 48, 68, 0.45);
+  box-shadow: 0 1px 5px rgba(20, 32, 52, 0.45);
+}
