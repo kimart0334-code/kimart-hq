@@ -54,6 +54,7 @@
         <div><label>&nbsp;</label><button id="b_add" style="width:100%;">뱅크에 추가</button></div>
       </div>
       <label>소재 창고예요. 누르면 입력 폼에 채워지고, 발행 로그에 기록하면 출고돼서 다시 나오지 않아요.</label>
+      <div id="b_batch" style="margin-top:8px; font-size:13px; font-weight:700;"></div>
       <div id="b_stock" style="margin-top:6px; font-size:13px; font-weight:700;"></div>
       <div id="b_chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;"></div>
       <div id="b_out" style="margin-top:8px; font-size:12px; opacity:.65; line-height:1.7;"></div>
@@ -747,6 +748,7 @@ renderAll();
 <script>
 /* ---------- 소재 뱅크 · 발행 로그 (localStorage) ---------- */
 const BANK_KEY = 'hoya_bank_v1', LOG_KEY = 'hoya_log_v1';
+const BATCH_KEY = BANK_KEY + '_batch';
 const SEED = [
   ['공복혈당','수치해석'],['당화혈색소','수치해석'],['중성지방','수치해석'],['LDL콜레스테롤','수치해석'],['요산','수치해석'],
   ['AST ALT 간수치','수치해석'],['크레아티닌','수치해석'],['혈압','수치해석'],['비타민D 수치','수치해석'],
@@ -770,28 +772,49 @@ let bank = JSON.parse(localStorage.getItem(BANK_KEY) || 'null') || SEED;
 let logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
 function saveBank() { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
 function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
+let batch = JSON.parse(localStorage.getItem(BATCH_KEY) || '[]');
+function saveBatch() { localStorage.setItem(BATCH_KEY, JSON.stringify(batch)); }
 function renderBank() {
+  batch = batch.filter(n => bank.some(x => x.name === n && !x.done));
   const box = $('b_chips'); box.innerHTML = '';
   const avail = bank.filter(x => !x.done);
   const out = bank.filter(x => x.done);
   const stock = $('b_stock');
   if (stock) stock.textContent = `창고 재고 ${avail.length}개 · 출고 완료 ${out.length}개`;
+  const bBox = $('b_batch');
+  if (bBox) {
+    bBox.innerHTML = '';
+    const span = document.createElement('span');
+    span.textContent = batch.length ? `이번 배치 ${batch.length}/3편: ` + batch.map((n, i) => `${i + 1}. ${n}`).join(' · ') : '이번 배치 0/3편 — 소재를 눌러 3개까지 담으세요.';
+    bBox.appendChild(span);
+    if (batch.length) {
+      const clr = document.createElement('button');
+      clr.className = 'sub'; clr.textContent = '배치 비우기'; clr.style.cssText = 'margin-left:8px; padding:2px 10px;';
+      clr.onclick = () => { batch = []; saveBatch(); renderBank(); };
+      bBox.appendChild(clr);
+    }
+  }
   const outBox = $('b_out');
   if (outBox) outBox.textContent = out.length ? '출고 완료 (다시 나오지 않음): ' + out.map(x => x.name).join(' · ') : '';
   avail.forEach((it, ai) => {
     const b = document.createElement('button');
+    const selIdx = batch.indexOf(it.name);
     b.className = 'sub';
-    b.style.cssText = 'border-radius:999px; padding:7px 13px;';
-    b.textContent = it.name + ' · ' + it.axis;
-    b.title = '누르면 폼에 채워집니다';
+    b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (selIdx >= 0 ? ' background:#1E2A32; color:#fff; font-weight:700;' : '');
+    b.textContent = (selIdx >= 0 ? (selIdx + 1) + '번 · ' : '') + it.name + ' · ' + it.axis;
+    b.title = '누르면 배치에 담기고 폼에 채워집니다. 다시 누르면 배치에서 빠져요.';
     b.onclick = () => {
-      bankSetIdx = ai + 1;
+      const idx = batch.indexOf(it.name);
+      if (idx >= 0) { batch.splice(idx, 1); saveBatch(); renderBank(); return; }
+      if (batch.length >= 3) { $('b_logHint').textContent = '배치는 3편까지예요. 하나를 빼고 담아주세요.'; return; }
+      batch.push(it.name); saveBatch();
+      bankSetIdx = batch.length;
       $('f_topic').value = it.name;
       $('f_coverTitle').value = it.name + '효능';
       $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
       $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
       if (window.applyCategorySkin && $('f_skin').value !== 'set') applyCategorySkin(it.axis);
-      renderAll();
+      renderAll(); renderBank();
     };
     box.appendChild(b);
   });
@@ -811,6 +834,7 @@ $('b_logAdd').addEventListener('click', () => {
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   logs.push({ date, topic, title: titleLine });
   const it = bank.find(x => x.name === topic); if (it) it.done = true;
+  batch = batch.filter(n => n !== topic); saveBatch();
   saveLogs(); saveBank(); renderBank();
   $('b_logHint').textContent = '기록했어요. 이 소재는 창고에서 출고돼서 다시 나오지 않아요.';
 });
