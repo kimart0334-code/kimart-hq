@@ -769,6 +769,33 @@ function renderBank() {
     span.textContent = batch.length ? `이번 배치 ${batch.length}/3편: ` + batch.map((n, i) => { const x = bank.find(y => y.name === n); return `${i + 1}. ${n}(${x ? x.axis : ''})`; }).join(' · ') : '이번 배치 0/3편 — 소재를 눌러 3개까지 담으세요.';
     bBox.appendChild(span);
     if (batch.length) {
+      const ship = document.createElement('button');
+      ship.className = 'sub'; ship.textContent = `배치 ${batch.length}편 발행 로그에 기록`;
+      ship.style.cssText = 'margin-left:8px; padding:2px 10px; font-weight:700;';
+      ship.title = '배치 소재를 한 번에 발행 기록하고 창고에서 출고합니다';
+      ship.onclick = () => {
+        const items = [...batch];
+        items.forEach((name, idx) => {
+          const it = bank.find(x => x.name === name);
+          if (!it) return;
+          bankSetIdx = idx + 1;
+          $('f_topic').value = it.name;
+          $('f_coverTitle').value = it.name + '효능';
+          $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
+          $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
+          if (window.applyCategorySkin && $('f_skin').value !== 'set') applyCategorySkin(it.axis);
+          renderAll();
+          const titleLine = (($('package').value.match(/1\. (.+)/) || [])[1] || '').replace(/^\[\d+점[^\]]*\]\s*/, '');
+          const d = new Date();
+          const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+          if (!logs.some(l => l.topic === name)) logs.push({ date, topic: name, title: titleLine });
+          it.done = true;
+        });
+        batch = [];
+        saveLogs(); saveBank(); saveBatch(); renderBank();
+        $('b_logHint').textContent = `배치 ${items.length}편을 발행 로그에 기록하고 출고했어요.`;
+      };
+      bBox.appendChild(ship);
       const clr = document.createElement('button');
       clr.className = 'sub'; clr.textContent = '배치 비우기'; clr.style.cssText = 'margin-left:8px; padding:2px 10px;';
       clr.onclick = () => { batch = []; saveBatch(); renderBank(); };
