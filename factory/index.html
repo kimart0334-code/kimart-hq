@@ -100,6 +100,7 @@
         <option value="v4">v4 민트</option>
         <option value="v5">v5 옐로우</option>
         <option value="v6">v6 라벤더</option>
+        <option value="set">세트 연동 (커버 스타일과 같은 번호)</option>
         <option value="v7">v7 스카이</option>
       </select>
       <p class="hint">소재를 고르면 카테고리 규칙으로 버전이 자동 적용됩니다 — 음식→v2 코랄 · 차→v4 민트 · 식물→v3 그린 · 보조식품→v1 브라운 · 기타→v5 옐로우. 여기서 직접 바꾸면 수동으로 고정돼요.</p>
@@ -684,7 +685,8 @@ function buildPackage() {
 }
 
 /* ---------- wiring ---------- */
-function renderAll() { renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); if (window.renderCmp) renderCmp(); if (window.renderFaq) renderFaq(); if (window.applyConfig) applyConfig(); if (window.renderIG) renderIG(); buildPackage(); }
+function renderAll() {
+  if ($('f_skin').value === 'set') applySkin(); renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); if (window.renderCmp) renderCmp(); if (window.renderFaq) renderFaq(); if (window.applyConfig) applyConfig(); if (window.renderIG) renderIG(); buildPackage(); }
 document.querySelectorAll('#form input, #form textarea, #form select').forEach(el => el.addEventListener('input', renderAll));
 document.querySelectorAll('[data-dl]').forEach(btn => btn.addEventListener('click', () => {
   const a = document.createElement('a');
@@ -799,7 +801,9 @@ $('f_topic').addEventListener('input', () => {
   renderAll();
 });
 function applySkin() {
-  const s = SKINS[$('f_skin').value] || SKINS.v2;
+  let key = $('f_skin').value;
+  if (key === 'set') key = 'v' + coverStyleIdx();
+  const s = SKINS[key] || SKINS.v2;
   CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = s.IG_ACC; BANDS = s.BANDS;
   localStorage.setItem('moka_skin', $('f_skin').value);
 }
