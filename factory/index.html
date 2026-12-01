@@ -137,6 +137,19 @@
       <p class="hint">원고 틀의 [카드] 표시는 정보카드를 넣을 자리입니다. 수치는 공식 출처로 확인한 값만 넣으세요.</p>
     </div>
   </section>
+  <section id="ig" style="grid-column: 1 / -1;">
+    <fieldset>
+      <legend>인스타 카드뉴스 (1080×1350 · @nutritionschool 결 + 조쉬 규칙 5)</legend>
+      <label>① 제목&gt;설명&gt;상세 위계 ② 4:5 규격·여백 ③ 작은 화면에서도 읽히는 대비 ④ 첫 장 질문 → 다음 장에서 풀이 ⑤ 그림은 설명을 돕게. 납품 전 폰 화면 크기로 확인할 것.</label>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-top:10px;">
+        <div class="cardbox"><h3>인스타 1장 · 커버 <button data-dl="cv_ig1">PNG</button></h3><canvas id="cv_ig1" width="1080" height="1350"></canvas></div>
+        <div class="cardbox"><h3>인스타 2장 · 효능 리스트 <button data-dl="cv_ig2">PNG</button></h3><canvas id="cv_ig2" width="1080" height="1350"></canvas></div>
+        <div class="cardbox"><h3>인스타 3장 · 섭취량 <button data-dl="cv_ig3">PNG</button></h3><canvas id="cv_ig3" width="1080" height="1350"></canvas></div>
+        <div class="cardbox"><h3>인스타 4장 · 주의 <button data-dl="cv_ig4">PNG</button></h3><canvas id="cv_ig4" width="1080" height="1350"></canvas></div>
+        <div class="cardbox"><h3>인스타 5장 · 궁합·마무리 <button data-dl="cv_ig5">PNG</button></h3><canvas id="cv_ig5" width="1080" height="1350"></canvas></div>
+      </div>
+    </fieldset>
+  </section>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -469,7 +482,7 @@ ${tags.join(' ')}`;
 }
 
 /* ---------- wiring ---------- */
-function renderAll() { renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); buildPackage(); }
+function renderAll() { renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); if (window.renderIG) renderIG(); buildPackage(); }
 document.querySelectorAll('#form input, #form textarea, #form select').forEach(el => el.addEventListener('input', renderAll));
 document.querySelectorAll('[data-dl]').forEach(btn => btn.addEventListener('click', () => {
   const a = document.createElement('a');
@@ -535,6 +548,99 @@ $('b_logAdd').addEventListener('click', () => {
   $('b_logHint').textContent = '기록했어요. 소재에 ✓ 표시가 붙습니다.';
 });
 renderBank();
+</script>
+<script>
+/* ---------- 인스타 카드뉴스 1080×1350 (@nutritionschool 결 + 조쉬 규칙) ---------- */
+const IG_BG = '#FBFAF6', IG_INK = '#23201B', IG_SUB = '#6E6257', IG_ACC = '#E14E38', IG_LINE = '#E9E2D6';
+function igBase(ctx, page, label) {
+  ctx.fillStyle = IG_BG; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(30); ctx.fillStyle = IG_ACC;
+  ctx.fillText(label, 90, 120);
+  ctx.fillStyle = IG_LINE; ctx.fillRect(90, 148, 900, 3);
+  for (let i = 0; i < 5; i++) {
+    ctx.fillStyle = i === page ? IG_ACC : '#DAD2C2';
+    ctx.beginPath(); ctx.arc(472 + i * 34, 1272, i === page ? 11 : 8, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.font = font(26, 600); ctx.fillStyle = IG_SUB; ctx.textAlign = 'center';
+  ctx.fillText('모카의 한입노트', 540, 1320); ctx.textAlign = 'left';
+}
+function igTitle(ctx, text, y = 248) {
+  ctx.font = font(60); const lines = wrapLines(ctx, text, 900);
+  ctx.fillStyle = IG_INK;
+  lines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 90, y + i * 78));
+  return y + lines.slice(0, 2).length * 78 + 30;
+}
+function igList(ctx, items, startY) {
+  let y = startY;
+  items.forEach((it, i) => {
+    ctx.fillStyle = IG_ACC; ctx.beginPath(); ctx.arc(122, y - 14, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.font = font(36); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), 122, y - 2); ctx.textAlign = 'left';
+    ctx.font = font(44); ctx.fillStyle = IG_INK; ctx.fillText(it.name, 190, y);
+    if (it.desc) { ctx.font = font(32, 500); ctx.fillStyle = IG_SUB; wrapLines(ctx, it.desc, 800).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 190, y + 50 + j * 44)); }
+    y += 215;
+    if (i < items.length - 1) { ctx.fillStyle = IG_LINE; ctx.fillRect(90, y - 78, 900, 2); }
+  });
+  return y;
+}
+function renderIG() {
+  const topic = $('f_topic').value.trim();
+  const effs = [...document.querySelectorAll('.eff-name')].map((e, i) => ({ name: e.value.trim(), desc: document.querySelectorAll('.eff-desc')[i].value.trim() })).filter(x => x.name);
+  const warns = [...document.querySelectorAll('.warn-name')].map((e, i) => ({ name: e.value.trim(), desc: document.querySelectorAll('.warn-desc')[i].value.trim() })).filter(x => x.name);
+  const pairs = [...document.querySelectorAll('.pair-name')].map((e, i) => ({ name: e.value.trim(), desc: document.querySelectorAll('.pair-eff')[i].value.trim() })).filter(x => x.name);
+  /* 1장 커버 */
+  {
+    const cv = $('cv_ig1'), ctx = cv.getContext('2d');
+    if (coverImg) {
+      const s = Math.max(1080 / coverImg.width, 1350 / coverImg.height);
+      const w = coverImg.width * s, h = coverImg.height * s;
+      ctx.drawImage(coverImg, (1080 - w) / 2, (1350 - h) / 2, w, h);
+    } else { ctx.fillStyle = '#EFE7D8'; ctx.fillRect(0, 0, 1080, 1350); }
+    const g = ctx.createLinearGradient(0, 560, 0, 1350);
+    g.addColorStop(0, 'rgba(20,14,8,0)'); g.addColorStop(1, 'rgba(20,14,8,0.82)');
+    ctx.fillStyle = g; ctx.fillRect(0, 560, 1080, 790);
+    ctx.fillStyle = IG_ACC; rr(ctx, 90, 96, 400, 64, 32); ctx.fill();
+    ctx.font = font(30); ctx.fillStyle = '#FFF'; ctx.fillText('모카의 한입노트 · 건강 정보', 122, 139);
+    ctx.font = font(88); ctx.fillStyle = '#FFF';
+    wrapLines(ctx, $('f_question').value || `${topic}효능, 제대로 알고 먹자`, 900).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 90, 950 + i * 108));
+    ctx.font = font(34, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillText('옆으로 넘겨서 확인하세요 →', 90, 1290);
+  }
+  /* 2장 효능 */
+  { const ctx = $('cv_ig2').getContext('2d'); igBase(ctx, 1, '효능 정리'); const y = igTitle(ctx, `${topic}, 왜 챙겨 먹을까?`); igList(ctx, effs, y + 60); }
+  /* 3장 섭취량 */
+  {
+    const ctx = $('cv_ig3').getContext('2d'); igBase(ctx, 2, '하루 섭취량');
+    let y = igTitle(ctx, $('f_intakeTitle').value || `${topic}, 하루 얼마나?`);
+    [['성인', $('f_intakeAdult').value], ['어린이', $('f_intakeKid').value]].forEach(([lab, val]) => {
+      ctx.fillStyle = '#FFF'; rr(ctx, 90, y, 900, 150, 24); ctx.fill();
+      ctx.strokeStyle = IG_LINE; ctx.lineWidth = 2; rr(ctx, 90, y, 900, 150, 24); ctx.stroke();
+      ctx.fillStyle = BEIGE; rr(ctx, 122, y + 38, 170, 74, 37); ctx.fill();
+      ctx.font = font(38); ctx.fillStyle = BROWN; ctx.textAlign = 'center'; ctx.fillText(lab, 207, y + 89); ctx.textAlign = 'left';
+      ctx.font = font(52); ctx.fillStyle = IG_INK; ctx.fillText(val, 340, y + 97);
+      y += 190;
+    });
+    y += 30;
+    $('f_intakeChecks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3).forEach(chk => {
+      drawIcon(ctx, 'check', 128, y + 6, 52, IG_ACC);
+      ctx.font = font(40, 600); ctx.fillStyle = IG_INK; ctx.fillText(chk, 190, y + 22);
+      y += 92;
+    });
+    ctx.font = font(30, 500); ctx.fillStyle = IG_SUB; ctx.fillText('ⓘ ' + $('f_intakeNote').value, 90, 1180);
+  }
+  /* 4장 주의 */
+  { const ctx = $('cv_ig4').getContext('2d'); igBase(ctx, 3, '주의할 점'); const y = igTitle(ctx, `${topic} 먹을 때, 이것만은 주의`); igList(ctx, warns, y + 60); }
+  /* 5장 궁합·마무리 */
+  {
+    const ctx = $('cv_ig5').getContext('2d'); igBase(ctx, 4, '함께 먹으면 좋아요');
+    const y = igTitle(ctx, `${topic}와 찰떡궁합 음식`);
+    const y2 = igList(ctx, pairs, y + 60);
+    ctx.fillStyle = BROWN; rr(ctx, 90, 1010, 900, 130, 24); ctx.fill();
+    ctx.font = font(38); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center';
+    ctx.fillText('저장해두고, 필요할 때 꺼내 보세요', 540, 1090); ctx.textAlign = 'left';
+  }
+}
+renderIG();
 </script>
 </body>
 </html>
