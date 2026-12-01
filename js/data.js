@@ -19,7 +19,7 @@ const HQ_META = {
     updated: '2026-12-01 공개 글 기준',
     blogs: [
       { name: '모카', count: 31, today: 0, nbToday: 0, nbTotal: 70 },
-      { name: '호야', count: 7, today: 0, nbToday: 0, nbTotal: 38 },
+      { name: '호야', count: 8, today: 1, nbToday: 0, nbTotal: 38 },
       { name: '테디', count: 35, today: 0, nbToday: 0, nbTotal: 39 }
     ]
   },
@@ -59,7 +59,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-9(못산템 0/1) · 블로그 73글(모카31·테디35·호야7) · Flow 8/50종'
+    text: 'D-9(못산템 0/1) · 블로그 74글(모카31·테디35·호야8) · Flow 9/50종'
   },
   todayTodos: {
     note: '오늘(12/1) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
@@ -73,6 +73,10 @@ const HQ_META = {
       { text: '[뮤즈] 성과 추세 장부 완성 · 엔디미온 나레이션 14분 53초 완성 · Gmail 연결 완료', done: true },
       { text: '[뮤즈] 모카 3편 발행(두쫀쿠·감말랭이·돼지불백) · 메가커피·스타벅스 임시저장 · 호야 요산·헌혈 임시저장', done: true },
       { text: '[뮤즈] 테디 트리 점등·빨래 쉰냄새 원고 준비 완료 (2편 묶음 임시저장 대기)', done: true },
+      { text: '[피클] 12/1 오전 공공 설문 4건 완료 (인천항만·인천공항·행정심판·EBS) · Gmail 2계정 연결 완료', done: true },
+      { text: '[피클] 여울음(3,227명) 벤치마킹 해부 & 블로그 절대법칙 v3 확정 · 슬랙 동기화', done: true },
+      { text: '[원장님] Flow 18번 벚나무 9/50종 저장 · K-Zen 오늘(12/1) 패스 (BGM 교체 후 재개)', done: true },
+      '[뮤즈] 호야 LDH · 모카 이디야 대추 수정과 v3 기준 작성 중 (임시저장 후 2차 검수)',
       '[뮤즈] 테디 트리 점등·빨래 쉰냄새 2편 임시저장 — 테디 로그인 선택 대기',
       '[뮤즈] 맥도날드 12월 쿠폰 글 임시저장 대기',
       '[뮤즈] 티스토리 건배사 글 서식 수정 진행 중 (22:51 결과 미수령)',
@@ -129,7 +133,7 @@ const DIVISIONS = [
     name: '블로그작전국',
     pinLabel: '뮤즈 · 블로그',
     avatar: 'assets/agent_muse.png?v=13',
-    agentState: 'sleeping',
+    agentState: 'working',
     en: 'Blog Ops',
     emblem: '✍️',
     status: '가동 중',
@@ -156,7 +160,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
+    progress: { label: '오늘 블로그 목표', value: 1, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
@@ -182,7 +186,7 @@ const DIVISIONS = [
     agents: ['피클부장', '뮤즈요원', '원장님'],
     times: ['07:00 · 11:30 · 20:00 발행', '10:30 Flow 4컷', '21:00 다음날 시안'],
     links: [{ label: '인스타그램 @kzen.note', url: 'https://www.instagram.com/kzen.note/' }],
-    progress: { label: '오늘 3타임 발행', value: 0, max: 3, unit: '편', sub: 'Flow 루프 누적 8/50종' }
+    progress: { label: '오늘 3타임 발행', value: 0, max: 3, unit: '편', sub: 'Flow 루프 누적 9/50종 (12/1 패스)' }
   },
   {
     id: 'div-04',
@@ -259,6 +263,7 @@ const DIVISIONS = [
       '공공 퀴즈 · 기프티콘 이벤트 (주 1회 목요일 · PC Aside)',
       { text: '공공 퀴즈·설문 6건 완료 · 매일 14시 루틴 등록 (피클 보고 22:18)', done: true },
       { text: '의료서비스경험조사 퀴즈 정답 확인 (④ 2017년)', done: true },
+      { text: '12/1 오전 공공 설문 4건 완료 (인천항만·인천공항·행정심판·EBS)', done: true },
       '당첨 발표·리뷰 마감 확인 (포천시 12/01 14:00 · 지진안전 12/04)',
       '1분 웹 퀴즈 · 기프티콘 응모',
       { text: '국내 설문 패널 4종 비교·약관 리스크 보고 완료 (직접 시 엠브레인만)', done: true }
@@ -266,7 +271,7 @@ const DIVISIONS = [
     agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크', '월·수·금 14:00 카카오 체험단'],
     links: [],
-    progress: { label: '오늘 리워드·체험단', value: 0, max: 2, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 4, max: 6, unit: '건' }
   }
 ];
 
@@ -318,7 +323,7 @@ const SCHEDULE = [
   { t: '06:00', title: '아침 통합 브리핑', div: 'div-01', mode: '자동', note: '출시 캘린더 스캔 · 피드 하트 점검 포함' },
   { t: '07:00', title: 'K-Zen 1타임 발행', div: 'div-03', mode: '예약', note: '카드뉴스 · 릴스' },
   { t: '08:00', title: '출석체크 · 1분 웹 퀴즈', div: 'div-05', mode: '자동', note: '앱 전용 조작은 원장님' },
-  { t: '10:30', title: 'Flow 4컷 생성 알람', div: 'div-03', mode: '원장님', note: '50종 중 8/50 확보' },
+  { t: '10:30', title: 'Flow 4컷 생성 알람', div: 'div-03', mode: '원장님', note: '50종 중 9/50 확보' },
   { t: '11:30', title: '상황실 수치 갱신', div: 'div-01', mode: '자동', note: '블로그 글 수 · 서로이웃 실측 반영' },
   { t: '11:30', title: 'K-Zen 2타임 발행', div: 'div-03', mode: '예약', note: '틱톡 한영 병기' },
   { t: '12:30', title: '막내 채널 감시 요약', div: 'div-01', mode: '자동', note: '전 채널 오전 상황 요약 → #일반' },
