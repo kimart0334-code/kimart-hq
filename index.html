@@ -17,7 +17,7 @@
 <meta property="og:title" content="KIMART HQ · CLASSIFIED OPS">
 <meta property="og:description" content="걱정본부 통합 작전 상황실 — 5개 작전 국 · 대기실 · 휴게실 · 자동 스케줄">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="./css/styles.css?v=74">
+<link rel="stylesheet" href="./css/styles.css?v=75">
 </head>
 <body>
 
@@ -127,6 +127,31 @@
   </section>
 </main>
 
+<main class="view" id="view-exp">
+  <section class="panel">
+    <div class="panel-head">
+      <h2 class="hud-label"><span class="wide-only">EXPERIENCE · </span>체험단 · 포인트</h2>
+      <span class="hint" id="expUpdated">한눈 요약</span>
+    </div>
+    <div class="exp-kpi-grid" id="expKpi"></div>
+    <div class="exp-routine" id="expRoutine"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 class="hud-label"><span class="wide-only">TRACKING · </span>당첨 · 리뷰 추적</h2>
+      <span class="hint">진행 중 <b id="expActiveCount">0</b>건</span>
+    </div>
+    <div class="exp-list" id="expList"></div>
+    <div class="exp-done-head">
+      <span class="hud-label">리뷰 완료</span>
+      <span class="exp-done-count" id="expDoneCount">0건</span>
+    </div>
+    <div class="exp-list" id="expDoneList"></div>
+    <div class="exp-note" id="expNote"></div>
+  </section>
+</main>
+
 <footer class="hq-foot">
   <div class="foot-line">KIMART HQ · CLASSIFIED OPS — 걱정본부 통합 작전 상황실</div>
   <div class="foot-line">홈 화면 추가: 크롬 우측 상단 ⋮ → <b>홈 화면에 추가</b></div>
@@ -143,6 +168,9 @@
   <button type="button" class="tab" data-view="lounge" role="tab" aria-selected="false">
     <span class="ic">☕</span><span>휴게실</span>
   </button>
+  <button type="button" class="tab" data-view="exp" role="tab" aria-selected="false">
+    <span class="ic">🎁</span><span>체험단</span>
+  </button>
 </nav>
 
 <div class="sheet-backdrop"></div>
@@ -151,7 +179,7 @@
   <div id="sheetBody"></div>
 </aside>
 
-<script src="./js/data.js?v=74"></script>
-<script src="./js/app.js?v=74"></script>
+<script src="./js/data.js?v=75"></script>
+<script src="./js/app.js?v=75"></script>
 </body>
 </html>

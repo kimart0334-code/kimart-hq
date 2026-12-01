@@ -818,6 +818,84 @@
     }
   }
 
+  /* ---------- 체험단 · 포인트 ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+    }[c]));
+  }
+
+  function renderExperience() {
+    const exp = HQ_EXPERIENCE;
+    if (!exp) return;
+
+    const kpi = $('#expKpi');
+    if (kpi) {
+      kpi.innerHTML = (exp.kpi || []).map((k) =>
+        '<div class="exp-kpi' + (k.tone ? ' tone-' + k.tone : '') + '">' +
+        '<div class="ek-label">' + esc(k.label) + '</div>' +
+        '<div class="ek-value">' + esc(k.value) +
+        (k.unit ? '<small>' + esc(k.unit) + '</small>' : '') + '</div>' +
+        (k.sub ? '<div class="ek-sub">' + esc(k.sub) + '</div>' : '') +
+        '</div>'
+      ).join('');
+    }
+
+    const routine = $('#expRoutine');
+    if (routine) {
+      routine.innerHTML = (exp.routine || []).map((r) =>
+        '<span class="exp-routine-item"><em>' + esc(r.t) + '</em>' +
+        '<span class="chip ' + (r.tone || '') + '">' + esc(r.name) + '</span></span>'
+      ).join('');
+    }
+
+    const items = exp.items || [];
+    const list = $('#expList');
+    if (list) {
+      list.innerHTML = items.length
+        ? items.map((it) =>
+            '<div class="exp-item">' +
+            '<div class="ei-top">' +
+            '<span class="ei-cat">' + esc(it.cat) + '</span>' +
+            '<span class="ei-badge ' + (it.tone || '') + '">' + esc(it.status) + '</span>' +
+            '</div>' +
+            '<div class="ei-title">' + esc(it.title) + '</div>' +
+            '<div class="ei-when">' + esc(it.when) + '</div>' +
+            '</div>'
+          ).join('')
+        : '<div class="exp-empty">진행 중인 체험단이 없습니다</div>';
+    }
+
+    const done = exp.done || [];
+    const doneList = $('#expDoneList');
+    if (doneList) {
+      doneList.innerHTML = done.length
+        ? done.map((it) =>
+            '<div class="exp-item is-done">' +
+            '<div class="ei-top">' +
+            '<span class="ei-cat">' + esc(it.cat) + '</span>' +
+            '<span class="ei-badge ok">리뷰 완료</span>' +
+            '</div>' +
+            '<div class="ei-title">' + esc(it.title) + '</div>' +
+            '<div class="ei-when">' + esc(it.when) + '</div>' +
+            '</div>'
+          ).join('')
+        : '<div class="exp-empty">' + esc(exp.doneEmpty || '리뷰를 완료하면 여기에 기록됩니다') + '</div>';
+    }
+
+    const activeCount = $('#expActiveCount');
+    if (activeCount) activeCount.textContent = String(items.length);
+    const doneCount = $('#expDoneCount');
+    if (doneCount) doneCount.textContent = done.length + '건';
+    const updated = $('#expUpdated');
+    if (updated) updated.textContent = exp.updated || '';
+    const note = $('#expNote');
+    if (note) {
+      note.textContent = exp.note || '';
+      note.hidden = !exp.note;
+    }
+  }
+
   /* ---------- view switching ---------- */
   function switchView(name) {
     document.querySelectorAll('.view').forEach((v) => {
@@ -830,6 +908,7 @@
     });
     if (name === 'schedule') renderSchedule();
     if (name === 'lounge') renderLounge();
+    if (name === 'exp') renderExperience();
   }
 
   /* ---------- PWA ---------- */
@@ -874,6 +953,7 @@
     renderNextOp();
     renderSchedule();
     renderLounge();
+    renderExperience();
 
     document.querySelectorAll('.tab').forEach((t) => {
       t.addEventListener('click', () => switchView(t.dataset.view));
@@ -893,9 +973,9 @@
     // keep "next operation" fresh
     setInterval(renderNextOp, 60000);
 
-    // manifest shortcuts (#schedule / #lounge)
+    // manifest shortcuts (#schedule / #lounge / #exp)
     const hash = (location.hash || '').replace('#', '');
-    if (hash === 'schedule' || hash === 'lounge') switchView(hash);
+    if (hash === 'schedule' || hash === 'lounge' || hash === 'exp') switchView(hash);
 
     const todoBtn = $('#todayTodoBtn');
     if (todoBtn) {
