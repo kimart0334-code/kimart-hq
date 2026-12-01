@@ -583,7 +583,7 @@ function applyCategorySkin(cat) {
 }
 function applySkin() {
   const s = SKINS[$('f_skin').value] || SKINS.v2;
-  CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = '#57D9B8';
+  CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = '#0E7C7B';
   localStorage.setItem('hoya_skin', $('f_skin').value);
 }
 $('f_skin').value = localStorage.getItem('hoya_skin') || 'v2';
@@ -663,8 +663,8 @@ applyConfig();
 </script>
 <script>
 /* ---------- 인스타 카드뉴스 1080×1350 (@nutritionschool 결 + 조쉬 규칙) ---------- */
-const IG_BG = '#16202B', IG_INK = '#F4F7F5', IG_SUB = '#A9B8B2', IG_LINE = '#2E3D4A';
-let IG_ACC = '#57D9B8';
+const IG_BG = '#FAF9F4', IG_INK = '#1E2A32', IG_SUB = '#5F6E66', IG_LINE = '#E0DACB';
+let IG_ACC = '#0E7C7B';
 function igBase(ctx, page, label) {
   ctx.fillStyle = IG_BG; ctx.fillRect(0, 0, 1080, 1350);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -688,12 +688,12 @@ function igTitle(ctx, text, y = 248) {
 function igList(ctx, items, startY) {
   let y = startY;
   items.forEach((it, i) => {
-    ctx.fillStyle = '#1F2D3B'; rr(ctx, 90, y - 62, 900, 168, 22); ctx.fill();
-    ctx.fillStyle = IG_ACC; ctx.beginPath(); ctx.arc(158, y + 22, 32, 0, Math.PI * 2); ctx.fill();
-    ctx.font = font(36); ctx.fillStyle = '#16202B'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), 158, y + 34); ctx.textAlign = 'left';
-    ctx.font = font(44); ctx.fillStyle = IG_INK; ctx.fillText(it.name, 226, y + 6);
-    if (it.desc) { ctx.font = font(32, 500); ctx.fillStyle = IG_SUB; wrapLines(ctx, it.desc, 720).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 226, y + 56 + j * 44)); }
-    y += 205;
+    ctx.fillStyle = IG_ACC; ctx.beginPath(); ctx.arc(122, y - 8, 30, 0, Math.PI * 2); ctx.fill();
+    ctx.font = font(34); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), 122, y + 3); ctx.textAlign = 'left';
+    ctx.font = font(45); ctx.fillStyle = IG_INK; ctx.fillText(it.name, 186, y);
+    if (it.desc) { ctx.font = font(32, 500); ctx.fillStyle = IG_SUB; wrapLines(ctx, it.desc, 800).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 186, y + 50 + j * 44)); }
+    y += 196;
+    ctx.fillStyle = IG_LINE; ctx.fillRect(90, y - 58, 900, 2);
   });
   return y;
 }
@@ -741,15 +741,15 @@ function renderIG() {
       igBase(ctx, idx, '주의할 점'); const y = igTitle(ctx, `${topic} 먹을 때, 이것만은 주의`); igList(ctx, warns, y + 60);
     } else if (m === 'pair') {
       igBase(ctx, idx, '함께 먹으면 좋아요'); const y = igTitle(ctx, `${topic}와 찰떡궁합 음식`); igList(ctx, pairs, y + 60);
-      if (last) { ctx.fillStyle = IG_ACC; rr(ctx, 90, 1010, 900, 130, 24); ctx.fill(); ctx.font = font(38); ctx.fillStyle = '#16202B'; ctx.textAlign = 'center'; ctx.fillText('저장해두고, 필요할 때 꺼내 보세요', 540, 1090); ctx.textAlign = 'left'; }
+      if (last) { ctx.fillStyle = IG_ACC; rr(ctx, 90, 1010, 900, 130, 24); ctx.fill(); ctx.font = font(38); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText('저장해두고, 필요할 때 꺼내 보세요', 540, 1090); ctx.textAlign = 'left'; }
     } else if (m === 'intake') {
       igBase(ctx, idx, '하루 섭취량');
       let y = igTitle(ctx, $('f_intakeTitle').value || `${topic}, 하루 얼마나?`);
       [[$('f_intakeAdultLabel').value || '성인', $('f_intakeAdult').value], [$('f_intakeKidLabel').value || '어린이', $('f_intakeKid').value]].forEach(([lab, val]) => {
-        ctx.fillStyle = '#1F2D3B'; rr(ctx, 90, y, 900, 150, 24); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; rr(ctx, 90, y, 900, 150, 24); ctx.fill();
         ctx.strokeStyle = IG_LINE; ctx.lineWidth = 2; rr(ctx, 90, y, 900, 150, 24); ctx.stroke();
-        ctx.fillStyle = '#2E3D4A'; ctx.font = font(38); const pw = Math.max(170, ctx.measureText(lab).width + 52); rr(ctx, 122, y + 38, pw, 74, 37); ctx.fill();
-        ctx.font = font(38); ctx.fillStyle = IG_ACC; ctx.textAlign = 'center'; ctx.fillText(lab, 122 + pw / 2, y + 89); ctx.textAlign = 'left';
+        ctx.fillStyle = '#E3F0EE'; ctx.font = font(38); const pw = Math.max(170, ctx.measureText(lab).width + 52); rr(ctx, 122, y + 38, pw, 74, 37); ctx.fill();
+        ctx.font = font(38); ctx.fillStyle = '#0E7C7B'; ctx.textAlign = 'center'; ctx.fillText(lab, 122 + pw / 2, y + 89); ctx.textAlign = 'left';
         ctx.font = font(52); ctx.fillStyle = IG_INK; ctx.fillText(val, 122 + pw + 48, y + 97);
         y += 190;
       });
