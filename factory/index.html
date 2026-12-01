@@ -92,8 +92,12 @@
       <label>카드 제목</label>
       <input type="text" id="f_intakeTitle" value="은행열매, 하루 몇 개까지?">
       <div class="row2">
-        <div><label>성인 기준</label><input type="text" id="f_intakeAdult" value="하루 10개 이하"></div>
-        <div><label>어린이 기준</label><input type="text" id="f_intakeKid" value="하루 2~3개 이하"></div>
+        <div><label>기준 1 이름</label><input type="text" id="f_intakeAdultLabel" value="성인"></div>
+        <div><label>기준 2 이름</label><input type="text" id="f_intakeKidLabel" value="어린이"></div>
+      </div>
+      <div class="row2">
+        <div><label>기준 1</label><input type="text" id="f_intakeAdult" value="하루 10개 이하"></div>
+        <div><label>기준 2</label><input type="text" id="f_intakeKid" value="하루 2~3개 이하"></div>
       </div>
       <label>체크리스트 (한 줄에 하나, 최대 3줄)</label>
       <textarea id="f_intakeChecks">반드시 익혀서 섭취하기
@@ -370,15 +374,15 @@ function renderIntake() {
   const cv = $('cv_intake'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
   cardBase(ctx, W, H);
   const bottom = headerBanner(ctx, $('f_intakeTitle').value, W);
-  const rows = [['성인', $('f_intakeAdult').value], ['어린이', $('f_intakeKid').value]];
+  const rows = [[$('f_intakeAdultLabel').value || '성인', $('f_intakeAdult').value], [$('f_intakeKidLabel').value || '어린이', $('f_intakeKid').value]];
   let y = bottom + 78;
   rows.forEach(([who, val]) => {
     ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, 148, 28); ctx.fill();
     ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, 148, 28); ctx.stroke();
-    ctx.fillStyle = BEIGE; rr(ctx, 96, y + 26, 216, 96, 48); ctx.fill();
-    centerText(ctx, who, 204, y + 94, 44, BROWN);
+    ctx.fillStyle = BEIGE; ctx.font = font(44); const pw = Math.max(216, ctx.measureText(who).width + 64); rr(ctx, 96, y + 26, pw, 96, 48); ctx.fill();
+    centerText(ctx, who, 96 + pw / 2, y + 94, 44, BROWN);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(58);
-    ctx.fillText(val, 356, y + 96);
+    ctx.fillText(val, 96 + pw + 44, y + 96);
     y += 178;
   });
   const checks = $('f_intakeChecks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
@@ -428,8 +432,8 @@ function buildPackage() {
   const faq = $('f_faq').value.split('\n').map(s => s.trim()).filter(Boolean)
     .map(s => { const [a, b] = s.split('|'); return { q: (a || '').trim(), a: (b || '').trim() }; }).filter(x => x.q);
   const titles = [
-    `${t} 효능 ${q}`,
-    cmp ? `${t} 효능 ${cmp}랑 뭐가 다를까 ${t} 챙기는 법` : `${t} 효능 왜 좋을까요? 챙기는 법까지`,
+    q || `${t} 효능, 제대로 알고 먹자`,
+    cmp ? `${t} 효능, ${cmp}랑 뭐가 다를까` : `${t} 효능, 왜 좋을까요? 챙기는 법까지`,
     `${t} 효능 ${effs.length}가지, ${$('f_intakeTitle').value}`
   ];
   const effBlock = effs.map((e, i) => `${i + 1}. ${e.name}\n${e.desc} — 근거는 공식 출처로 확인해 채우세요.`).join('\n\n');
@@ -464,7 +468,7 @@ ${warns.map(w => `- ${w.name}: ${w.desc}`).join('\n')}
 [카드 ④ 섭취량 카드]
 
 4. ${$('f_intakeTitle').value}
-성인 ${$('f_intakeAdult').value} / 어린이 ${$('f_intakeKid').value}
+${$('f_intakeAdultLabel').value || '성인'} ${$('f_intakeAdult').value} / ${$('f_intakeKidLabel').value || '어린이'} ${$('f_intakeKid').value}
 ${$('f_howto').value}
 
 5. 자주 묻는 질문
@@ -478,7 +482,23 @@ ${pairs.map(p => `- ${p.name}: ${p.eff}`).join('\n')}
 마무리: ${t}, 무리하지 않고 꾸준히 챙기는 게 중요해요. 몸 상태에 따라 개인차가 있을 수 있으니 참고로만 봐주세요.
 
 [태그]
-${tags.join(' ')}`;
+${tags.join(' ')}
+
+[인스타 카드뉴스 패키지]
+카드 5장 (1080×1350, 위 미리보기에서 PNG로 저장)
+1장 커버 — ${$('f_question').value}
+2장 효능 리스트 — ${effs.map(e => e.name).join(' · ')}
+3장 섭취량 — ${$('f_intakeAdultLabel').value || '성인'} ${$('f_intakeAdult').value} / ${$('f_intakeKidLabel').value || '어린이'} ${$('f_intakeKid').value}
+4장 주의 — ${warns.map(w => w.name).join(' · ')}
+5장 궁합 — ${pairs.map(p => p.name).join(' · ')} + 저장 유도
+
+[인스타 캡션]
+${$('f_question').value}
+${t} 효능, 하루 섭취량, 주의할 점까지 카드 5장에 정리했어요.
+필요할 때 꺼내 보게 저장해두세요.
+자세한 내용은 블로그에서 확인하세요. (프로필 링크)
+
+${[...tags, '#카드뉴스', '#건강꿀팁', '#식재료효능', '#저장각'].join(' ')}`;
 }
 
 /* ---------- wiring ---------- */
@@ -523,6 +543,7 @@ function renderBank() {
       $('f_topic').value = it.name;
       $('f_coverTitle').value = it.name + '효능';
       $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
+      $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
       renderAll();
     };
     b.ondblclick = () => { it.done = !it.done; saveBank(); renderBank(); };
@@ -612,12 +633,12 @@ function renderIG() {
   {
     const ctx = $('cv_ig3').getContext('2d'); igBase(ctx, 2, '하루 섭취량');
     let y = igTitle(ctx, $('f_intakeTitle').value || `${topic}, 하루 얼마나?`);
-    [['성인', $('f_intakeAdult').value], ['어린이', $('f_intakeKid').value]].forEach(([lab, val]) => {
+    [[$('f_intakeAdultLabel').value || '성인', $('f_intakeAdult').value], [$('f_intakeKidLabel').value || '어린이', $('f_intakeKid').value]].forEach(([lab, val]) => {
       ctx.fillStyle = '#FFF'; rr(ctx, 90, y, 900, 150, 24); ctx.fill();
       ctx.strokeStyle = IG_LINE; ctx.lineWidth = 2; rr(ctx, 90, y, 900, 150, 24); ctx.stroke();
-      ctx.fillStyle = BEIGE; rr(ctx, 122, y + 38, 170, 74, 37); ctx.fill();
-      ctx.font = font(38); ctx.fillStyle = BROWN; ctx.textAlign = 'center'; ctx.fillText(lab, 207, y + 89); ctx.textAlign = 'left';
-      ctx.font = font(52); ctx.fillStyle = IG_INK; ctx.fillText(val, 340, y + 97);
+      ctx.fillStyle = BEIGE; ctx.font = font(38); const pw = Math.max(170, ctx.measureText(lab).width + 52); rr(ctx, 122, y + 38, pw, 74, 37); ctx.fill();
+      ctx.font = font(38); ctx.fillStyle = BROWN; ctx.textAlign = 'center'; ctx.fillText(lab, 122 + pw / 2, y + 89); ctx.textAlign = 'left';
+      ctx.font = font(52); ctx.fillStyle = IG_INK; ctx.fillText(val, 122 + pw + 48, y + 97);
       y += 190;
     });
     y += 30;
