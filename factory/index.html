@@ -354,8 +354,9 @@ function renderCover() {
   const sub = $('f_coverSub').value;
   ctx.font = font(54); const tw = ctx.measureText(sub).width;
   const bw = tw + 96, bh = 96, bx = (W - bw) / 2, by = 92 + size * 0.92 + 34;
-  ctx.fillStyle = '#FBF3E4'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-  centerText(ctx, sub, W / 2, by + 66, 54, BROWN);
+  ctx.fillStyle = BROWN_D; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
+  centerText(ctx, sub, W / 2, by + 66, 54, '#FFFFFF');
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 14);
 }
 function effData() {
   const names = [...document.querySelectorAll('.eff-name')].map(e => e.value.trim());
