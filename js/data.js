@@ -18,9 +18,9 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-01 공개 글 기준',
     blogs: [
-      { name: '모카', count: 31, today: 0, nbToday: 0, nbTotal: 70 },
-      { name: '호야', count: 8, today: 1, nbToday: 0, nbTotal: 38 },
-      { name: '테디', count: 35, today: 0, nbToday: 0, nbTotal: 39 }
+      { name: '모카', count: 32, today: 0, nbToday: 0, nbTotal: 68 },
+      { name: '호야', count: 7, today: 1, nbToday: 1, nbTotal: 39 },
+      { name: '테디', count: 35, today: 0, nbToday: 3, nbTotal: 42 }
     ]
   },
   hotTopics: {
@@ -59,7 +59,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-9(못산템 0/1) · 블로그 74글(모카31·테디35·호야8) · Flow 9/50종'
+    text: 'D-9(못산템 0/1) · 블로그 74글(모카32·테디35·호야7) · Flow 9/50종'
   },
   todayTodos: {
     note: '오늘(12/1) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
