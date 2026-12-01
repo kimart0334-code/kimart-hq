@@ -1606,8 +1606,8 @@ body.sheet-open .sheet { transform: translateY(0); }
    탭 기능은 유지하고 작은 점만 남김 */
 .hotspot .hk-label,
 .hotspot .hk-gauge,
-.hotspot .hk-next,
 .hotspot .hk-zzz { display: none !important; }
+/* 브리핑·감시 시간 칩(.hk-next)은 기존처럼 표시 (2026-12-02 원장님 지시) */
 .hotspot { padding: 14px; }
 .hotspot::after {
   content: '';
