@@ -681,7 +681,7 @@ function hookScore(title) {
   const numIdx = title.search(/\d/);
   if (numIdx >= 0 && numIdx <= 15) { s += 3; notes.push('숫자 앞배치'); }
   else if (numIdx > 15) { s += 2; notes.push('숫자'); }
-  if (/일까|될까|할까|걸까|라고\?|대신|정상인데|이유|몰랐|왜|뭐가|진짜/.test(title)) { s += 2; notes.push('궁금증·반전'); }
+  if (/일까|될까|할까|걸까|질까|라고\?|대신|정상인데|이유|몰랐|왜|뭐가|진짜/.test(title)) { s += 2; notes.push('궁금증·반전'); }
   if (/라면|분께|이런 분|사람은|직장인|주부|엄마|아빠/.test(title)) { s += 1; notes.push('독자 지목'); }
   if (/딱|하나만|제일|1등|아끼|챙기세요|바꿔|부터/.test(title)) { s += 2; notes.push('판정·결론 암시'); }
   s += 2;
@@ -698,8 +698,20 @@ function buildPackage() {
   const faq = $('f_faq').value.split('\n').map(s => s.trim()).filter(Boolean)
     .map(s => { const [a, b] = s.split('|'); return { q: (a || '').trim(), a: (b || '').trim() }; }).filter(x => x.q);
   const cond = ($('f_cond') && $('f_cond').value.trim()) || '';
+  let bankItem = null; try { bankItem = bank.find(x => x.name === t); } catch (e) {}
+  const axis = (bankItem && bankItem.axis) || (typeof guessCategory === 'function' ? guessCategory(t) : '');
+  const STD = { '공복혈당': ['100', '넘으면'], '당화혈색소': ['5.7', '넘으면'], '중성지방': ['150', '넘으면'], 'LDL콜레스테롤': ['130', '넘으면'], '총콜레스테롤': ['200', '넘으면'], '요산': ['7', '넘으면'], '혈압': ['120', '넘으면'], 'AST ALT 간수치': ['40', '넘으면'], 'HDL콜레스테롤': ['40', '아래면'], '비타민D 수치': ['20', '아래면'] };
+  const EXAM = { '국가건강검진': '2년마다', '위내시경': '40세부터', '대장내시경': '50세부터', '대상포진 예방접종': '50세부터', '폐렴구균 예방접종': '65세부터', '독감 예방접종': '매년 1회' };
+  let lead;
+  if (/\d/.test(cond)) lead = `${cond}, ${t}부터 바꿔야 할까?`;
+  else if (axis === '수치해석' && STD[t]) lead = `${t} ${STD[t][0]} ${STD[t][1]}, 왜 그럴까? 딱 하나만 확인해요`;
+  else if (axis === '음식') lead = `${effs.length}가지 효능 딱 정리, ${t} 수치에 왜 좋을까?`;
+  else if (axis === '생활습관') lead = `${t}, 7일만 바꿔도 수치가 달라질까?`;
+  else if (axis === '검사예방' && EXAM[t]) lead = `${t}, ${EXAM[t]} 딱 챙겨야 할까?`;
+  else if (axis === '증상') lead = `딱 3가지 신호, ${t} 언제 병원 가야 할까?`;
+  else lead = `${t}, 정상인데도 왜 그럴까? 딱 하나만 확인해요`;
   const titles = [
-    /\d/.test(cond) ? `${cond}, ${t}부터 바꿔야 할까?` : `${t}, 정상인데도 왜 그럴까? 딱 하나만 확인해요`,
+    lead,
     q || `${t}, 알고 보니 이게 문제였어요`,
     cmp ? `${t} vs ${cmp}, 뭐가 다를까? 딱 골라드려요` : `${effs.length}가지로 딱 정리, ${t} 왜 챙겨야 할까?`
   ];
@@ -775,10 +787,11 @@ function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
 let batch = JSON.parse(localStorage.getItem(BATCH_KEY) || '[]');
 function saveBatch() { localStorage.setItem(BATCH_KEY, JSON.stringify(batch)); }
 function renderBank() {
-  batch = batch.filter(n => bank.some(x => x.name === n && !x.done));
+  const loggedNames = new Set(logs.map(l => l.topic));
+  batch = batch.filter(n => { const x = bank.find(y => y.name === n); return x && !x.done && !loggedNames.has(n); });
   const box = $('b_chips'); box.innerHTML = '';
-  const avail = bank.filter(x => !x.done);
-  const out = bank.filter(x => x.done);
+  const avail = bank.filter(x => !x.done && !loggedNames.has(x.name));
+  const out = bank.filter(x => x.done || loggedNames.has(x.name));
   const stock = $('b_stock');
   if (stock) stock.textContent = `창고 재고 ${avail.length}개 · 출고 완료 ${out.length}개`;
   const bBox = $('b_batch');
@@ -807,7 +820,7 @@ function renderBank() {
         rb.style.cssText = 'padding:1px 9px; margin:0 2px; font-size:12px; text-decoration:line-through;';
         rb.textContent = it.name;
         rb.title = '누르면 창고 재고로 복원됩니다';
-        rb.onclick = () => { it.done = false; saveBank(); renderBank(); $('b_logHint').textContent = `'${it.name}' 소재를 창고로 복원했어요.`; };
+        rb.onclick = () => { it.done = false; logs = logs.filter(l => l.topic !== it.name); saveLogs(); saveBank(); renderBank(); $('b_logHint').textContent = `'${it.name}' 소재를 창고로 복원했어요. 발행 로그에서도 뺐어요.`; };
         outBox.appendChild(rb);
       });
     }
@@ -856,7 +869,7 @@ $('b_add').addEventListener('click', () => {
 $('b_logAdd').addEventListener('click', () => {
   const topic = $('f_topic').value.trim(); if (!topic) return;
   if (logs.some(l => l.topic === topic)) { $('b_logHint').textContent = `'${topic}'은 이미 발행 로그에 있어요. 중복 기록은 막아뒀어요.`; return; }
-  const titleLine = ($('package').value.match(/1\. (.+)/) || [])[1] || '';
+  const titleLine = (($('package').value.match(/1\. (.+)/) || [])[1] || '').replace(/^\[\d+점[^\]]*\]\s*/, '');
   const d = new Date();
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   logs.push({ date, topic, title: titleLine });
