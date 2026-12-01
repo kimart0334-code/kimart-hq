@@ -40,6 +40,26 @@
   <p>소재 정보만 넣으면 정보카드 5종 + 제목·원고 틀·태그 패키지가 나옵니다. (소신있는라이프식 정보카드 템플릿)</p>
 </header>
 <main>
+  <section id="bank" style="grid-column: 1 / -1;">
+    <fieldset>
+      <legend>소재 뱅크 · 발행 로그</legend>
+      <div class="row3">
+        <div><label>소재 추가</label><input type="text" id="b_new" placeholder="예: 도라지"></div>
+        <div><label>축</label><select id="b_axis">
+          <option value="효능">식재료 효능</option><option value="증상">증상·원인</option>
+          <option value="영양제">영양제</option><option value="검사">검사·백신</option>
+        </select></div>
+        <div><label>&nbsp;</label><button id="b_add" style="width:100%;">뱅크에 추가</button></div>
+      </div>
+      <label>소재를 누르면 입력 폼에 채워집니다. ✓ 표시는 발행 완료 소재예요.</label>
+      <div id="b_chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;"></div>
+      <div style="margin-top:14px; display:flex; gap:8px; align-items:center;">
+        <button class="sub" id="b_logAdd">현재 소재를 발행 로그에 기록</button>
+        <span class="hint" id="b_logHint"></span>
+      </div>
+      <div id="b_log" style="margin-top:8px; font-size:13px; line-height:1.7;"></div>
+    </fieldset>
+  </section>
   <section id="form">
     <fieldset>
       <legend>기본 · 커버</legend>
@@ -462,6 +482,58 @@ $('btnCopy').addEventListener('click', async () => {
 });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
 renderAll();
+</script>
+<script>
+/* ---------- 소재 뱅크 · 발행 로그 (localStorage) ---------- */
+const BANK_KEY = 'moka_bank_v1', LOG_KEY = 'moka_log_v1';
+const SEED = [
+  ['은행','효능'],['자색양파','효능'],['돼지감자','효능'],['산수유','효능'],['그릭요거트','효능'],
+  ['바나나','효능'],['침향환','효능'],['양파껍질','효능'],['대추','효능'],['생강','효능'],
+  ['도라지','효능'],['귀리','효능'],['양배추','효능'],['브로콜리','효능'],['콤부차','효능'],
+  ['멜라토닌','영양제'],['비타민B12','영양제'],['국가건강검진','검사'],['가다실','검사'],
+  ['발등통증','증상'],['구내염','증상'],['마른기침','증상'],['지방간','증상'],['당뇨초기증상','증상']
+].map(([name, axis]) => ({ name, axis, done: false }));
+let bank = JSON.parse(localStorage.getItem(BANK_KEY) || 'null') || SEED;
+let logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+function saveBank() { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
+function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
+function renderBank() {
+  const box = $('b_chips'); box.innerHTML = '';
+  bank.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.className = 'sub';
+    b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (it.done ? ' opacity:.45; text-decoration:line-through;' : '');
+    b.textContent = (it.done ? '✓ ' : '') + it.name + ' · ' + it.axis;
+    b.title = '누르면 폼에 채워지고, 다시 누르면 완료 토글';
+    b.onclick = () => {
+      $('f_topic').value = it.name;
+      $('f_coverTitle').value = it.name + '효능';
+      $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
+      renderAll();
+    };
+    b.ondblclick = () => { it.done = !it.done; saveBank(); renderBank(); };
+    box.appendChild(b);
+  });
+  $('b_log').innerHTML = logs.length
+    ? logs.slice().reverse().map(l => `${l.date} · ${l.topic} · ${l.title}`).join('<br>')
+    : '<span class="hint">아직 발행 로그가 없습니다.</span>';
+}
+$('b_add').addEventListener('click', () => {
+  const name = $('b_new').value.trim(); if (!name) return;
+  bank.push({ name, axis: $('b_axis').value, done: false });
+  $('b_new').value = ''; saveBank(); renderBank();
+});
+$('b_logAdd').addEventListener('click', () => {
+  const topic = $('f_topic').value.trim(); if (!topic) return;
+  const titleLine = ($('package').value.match(/1\. (.+)/) || [])[1] || '';
+  const d = new Date();
+  const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  logs.push({ date, topic, title: titleLine });
+  const it = bank.find(x => x.name === topic); if (it) it.done = true;
+  saveLogs(); saveBank(); renderBank();
+  $('b_logHint').textContent = '기록했어요. 소재에 ✓ 표시가 붙습니다.';
+});
+renderBank();
 </script>
 </body>
 </html>
