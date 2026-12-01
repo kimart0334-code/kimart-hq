@@ -760,7 +760,7 @@ function renderBank() {
   if (bBox) {
     bBox.innerHTML = '';
     const span = document.createElement('span');
-    span.textContent = batch.length ? `이번 배치 ${batch.length}/3편: ` + batch.map((n, i) => `${i + 1}. ${n}`).join(' · ') : '이번 배치 0/3편 — 소재를 눌러 3개까지 담으세요.';
+    span.textContent = batch.length ? `이번 배치 ${batch.length}/3편: ` + batch.map((n, i) => { const x = bank.find(y => y.name === n); return `${i + 1}. ${n}(${x ? x.axis : ''})`; }).join(' · ') : '이번 배치 0/3편 — 소재를 눌러 3개까지 담으세요.';
     bBox.appendChild(span);
     if (batch.length) {
       const clr = document.createElement('button');
@@ -771,27 +771,37 @@ function renderBank() {
   }
   const outBox = $('b_out');
   if (outBox) outBox.textContent = out.length ? '출고 완료 (다시 나오지 않음): ' + out.map(x => x.name).join(' · ') : '';
-  avail.forEach((it, ai) => {
-    const b = document.createElement('button');
-    const selIdx = batch.indexOf(it.name);
-    b.className = 'sub';
-    b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (selIdx >= 0 ? ' background:#1E2A32; color:#fff; font-weight:700;' : '');
-    b.textContent = (selIdx >= 0 ? (selIdx + 1) + '번 · ' : '') + it.name + ' · ' + it.axis;
-    b.title = '누르면 배치에 담기고 폼에 채워집니다. 다시 누르면 배치에서 빠져요.';
-    b.onclick = () => {
-      const idx = batch.indexOf(it.name);
-      if (idx >= 0) { batch.splice(idx, 1); saveBatch(); renderBank(); return; }
-      if (batch.length >= 3) { $('b_logHint').textContent = '배치는 3편까지예요. 하나를 빼고 담아주세요.'; return; }
-      batch.push(it.name); saveBatch();
-      bankSetIdx = batch.length;
-      $('f_topic').value = it.name;
-      $('f_coverTitle').value = it.name + '효능';
-      $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
-      $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
-      if (window.applyCategorySkin && $('f_skin').value !== 'set') applyCategorySkin(it.axis);
-      renderAll(); renderBank();
-    };
-    box.appendChild(b);
+  const axisOrder = [];
+  avail.forEach(it => { if (!axisOrder.includes(it.axis)) axisOrder.push(it.axis); });
+  axisOrder.forEach(axis => {
+    const head = document.createElement('div');
+    head.style.cssText = 'flex-basis:100%; font-size:12px; font-weight:700; opacity:.55; margin-top:8px;';
+    head.textContent = '— ' + axis + ' —';
+    box.appendChild(head);
+    avail.filter(it => it.axis === axis).forEach(it => {
+      const b = document.createElement('button');
+      const selIdx = batch.indexOf(it.name);
+      b.className = 'sub';
+      b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (selIdx >= 0 ? ' background:#1E2A32; color:#fff; font-weight:700;' : '');
+      b.textContent = (selIdx >= 0 ? (selIdx + 1) + '번 · ' : '') + it.name;
+      b.title = '누르면 배치에 담기고 폼에 채워집니다. 다시 누르면 배치에서 빠져요.';
+      b.onclick = () => {
+        const idx = batch.indexOf(it.name);
+        if (idx >= 0) { batch.splice(idx, 1); saveBatch(); renderBank(); return; }
+        if (batch.length >= 3) { $('b_logHint').textContent = '배치는 3편까지예요. 하나를 빼고 담아주세요.'; return; }
+        const dupAxis = batch.some(n => { const x = bank.find(y => y.name === n); return x && x.axis === it.axis; });
+        if (dupAxis) { $('b_logHint').textContent = `같은 카테고리(${it.axis})가 배치에 이미 있어요. 소재가 한 종류로 쏠리지 않게 막아뒀어요.`; return; }
+        batch.push(it.name); saveBatch();
+        bankSetIdx = batch.length;
+        $('f_topic').value = it.name;
+        $('f_coverTitle').value = it.name + '효능';
+        $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
+        $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
+        if (window.applyCategorySkin && $('f_skin').value !== 'set') applyCategorySkin(it.axis);
+        renderAll(); renderBank();
+      };
+      box.appendChild(b);
+    });
   });
   $('b_log').innerHTML = logs.length
     ? logs.slice().reverse().map(l => `${l.date} · ${l.topic} · ${l.title}`).join('<br>')
