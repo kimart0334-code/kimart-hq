@@ -957,7 +957,7 @@ function applySkin() {
   if (key === 'set') key = 'v' + coverStyleIdx();
   const s = SKINS[key] || SKINS.v2;
   CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = s.IG_ACC; BANDS = s.BANDS;
-  localStorage.setItem('moka_skin', $('f_skin').value);
+  if ($('f_skin').value === 'set') localStorage.removeItem('moka_skin'); else localStorage.setItem('moka_skin', $('f_skin').value); // 기본값은 카테고리 연동 — 세트 연동은 세션 한정 (2026-12-02 확정)
 }
 $('f_skin').value = localStorage.getItem('moka_skin') || 'v2';
 $('f_skin').addEventListener('change', () => { applySkin(); renderAll(); });
