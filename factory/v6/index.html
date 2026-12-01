@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모카 공장 — 발행 패키지 생성기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: #f4f1ec; color: #2b2118; }
+  header { background: #4a3220; color: #fff; padding: 18px 24px; }
+  header h1 { font-size: 22px; font-weight: 800; }
+  header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+  main { display: grid; grid-template-columns: 430px 1fr; gap: 20px; padding: 20px; max-width: 1560px; margin: 0 auto; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  fieldset { border: 1px solid #ddd3c4; border-radius: 12px; padding: 14px; margin-bottom: 14px; background: #fff; }
+  legend { font-weight: 800; font-size: 14px; padding: 0 6px; color: #4a3220; }
+  label { display: block; font-size: 12px; font-weight: 700; color: #7a6a58; margin: 10px 0 4px; }
+  label:first-of-type { margin-top: 2px; }
+  input[type=text], textarea, select { width: 100%; padding: 8px 10px; border: 1px solid #d8cfc0; border-radius: 8px; font: inherit; font-size: 14px; background: #fffdf9; }
+  textarea { resize: vertical; min-height: 54px; }
+  input[type=file] { font-size: 13px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .item { border-top: 1px dashed #e3dacb; padding-top: 8px; margin-top: 8px; }
+  .item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .cardbox { background: #fff; border: 1px solid #ddd3c4; border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+  .cardbox h3 { font-size: 15px; font-weight: 800; color: #4a3220; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  canvas { width: 100%; height: auto; border-radius: 8px; display: block; background: #faf6ef; }
+  button { font: inherit; font-weight: 700; font-size: 13px; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: #4a3220; color: #fff; }
+  button.sub { background: #e9e0cf; color: #4a3220; }
+  button:hover { opacity: .88; }
+  #package { width: 100%; min-height: 340px; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; }
+  .hint { font-size: 12px; color: #97866f; margin-top: 6px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>모카 공장 · 발행 패키지 생성기</h1>
+  <p>소재 정보만 넣으면 정보카드 5종 + 제목·원고 틀·태그 패키지가 나옵니다. (소신있는라이프식 정보카드 템플릿)</p>
+</header>
+<main>
+  <section id="bank" style="grid-column: 1 / -1;">
+    <fieldset>
+      <legend>소재 뱅크 · 발행 로그</legend>
+      <div class="row3">
+        <div><label>소재 추가</label><input type="text" id="b_new" placeholder="예: 도라지"></div>
+        <div><label>카테고리</label><select id="b_axis">
+          <option value="음식">음식 → v2</option><option value="차">차 → v4</option>
+          <option value="식물">식물 → v3</option><option value="보조식품">보조식품 → v1</option>
+          <option value="기타">기타 → v5</option>
+        </select></div>
+        <div><label>&nbsp;</label><button id="b_add" style="width:100%;">뱅크에 추가</button></div>
+      </div>
+      <label>소재를 누르면 입력 폼에 채워집니다. ✓ 표시는 발행 완료 소재예요.</label>
+      <div id="b_chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;"></div>
+      <div style="margin-top:14px; display:flex; gap:8px; align-items:center;">
+        <button class="sub" id="b_logAdd">현재 소재를 발행 로그에 기록</button>
+        <span class="hint" id="b_logHint"></span>
+      </div>
+      <div id="b_log" style="margin-top:8px; font-size:13px; line-height:1.7;"></div>
+    </fieldset>
+  </section>
+  <section id="form">
+    <fieldset>
+      <legend>기본 · 커버</legend>
+      <label>소재명</label>
+      <input type="text" id="f_topic" value="은행">
+      <label>커버 제목 (큰 글자)</label>
+      <input type="text" id="f_coverTitle" value="은행효능">
+      <label>커버 서브 문구 (알약 배지)</label>
+      <input type="text" id="f_coverSub" value="이렇게 먹으면 좋아요">
+      <label>커버 사진 (무료 스톡 등에서 받은 파일)</label>
+      <input type="file" id="f_coverImg" accept="image/*">
+      <label>글 제목 재료 — 비교 대상 (없으면 비움)</label>
+      <input type="text" id="f_compare" value="">
+      <label>글 제목 재료 — 핵심 질문</label>
+      <input type="text" id="f_question" value="은행열매 하루 몇 개까지 먹어도 될까?">
+    </fieldset>
+
+    <fieldset>
+      <legend>카드 디자인 버전</legend>
+      <label>버전 선택</label>
+      <select id="f_skin">
+        <option value="v1">v1 브라운 클래식</option>
+        <option value="v2" selected>v2 코랄</option>
+        <option value="v3">v3 그린</option>
+        <option value="v4">v4 민트</option>
+        <option value="v5">v5 옐로우</option>
+      </select>
+      <p class="hint">소재를 고르면 카테고리 규칙으로 버전이 자동 적용됩니다 — 음식→v2 코랄 · 차→v4 민트 · 식물→v3 그린 · 보조식품→v1 브라운 · 기타→v5 옐로우. 여기서 직접 바꾸면 수동으로 고정돼요.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>카드 구성 (소재에 맞게 고르기)</legend>
+      <label style="display:inline-block; margin-right:14px;"><input type="checkbox" class="cfg" id="cfg_eff" checked> 효능</label>
+      <label style="display:inline-block; margin-right:14px;"><input type="checkbox" class="cfg" id="cfg_intake" checked> 섭취량</label>
+      <label style="display:inline-block; margin-right:14px;"><input type="checkbox" class="cfg" id="cfg_warn" checked> 주의</label>
+      <label style="display:inline-block; margin-right:14px;"><input type="checkbox" class="cfg" id="cfg_pair" checked> 궁합</label>
+      <label style="display:inline-block; margin-right:14px;"><input type="checkbox" class="cfg" id="cfg_cmp"> 비교</label>
+      <label style="display:inline-block;"><input type="checkbox" class="cfg" id="cfg_faq"> FAQ</label>
+      <p class="hint">체크한 카드만 만들어지고, 발행 패키지에도 그 구성만 들어갑니다. 인스타 슬라이드도 같은 순서로 구성돼요.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>효능 카드 (최대 4개)</legend>
+      <div id="effList"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>주의 카드 (최대 3개)</legend>
+      <div id="warnList"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>섭취량 카드</legend>
+      <label>카드 제목</label>
+      <input type="text" id="f_intakeTitle" value="은행열매, 하루 몇 개까지?">
+      <div class="row2">
+        <div><label>기준 1 이름</label><input type="text" id="f_intakeAdultLabel" value="성인"></div>
+        <div><label>기준 2 이름</label><input type="text" id="f_intakeKidLabel" value="어린이"></div>
+      </div>
+      <div class="row2">
+        <div><label>기준 1</label><input type="text" id="f_intakeAdult" value="하루 10개 이하"></div>
+        <div><label>기준 2</label><input type="text" id="f_intakeKid" value="하루 2~3개 이하"></div>
+      </div>
+      <label>체크리스트 (한 줄에 하나, 최대 3줄)</label>
+      <textarea id="f_intakeChecks">반드시 익혀서 섭취하기
+생은행은 먹지 않기
+과다 섭취하지 않기</textarea>
+      <label>하단 안내 문구</label>
+      <input type="text" id="f_intakeNote" value="효과는 개인차가 있을 수 있습니다">
+    </fieldset>
+
+    <fieldset>
+      <legend>궁합 카드 (3개)</legend>
+      <div id="pairList"></div>
+      <label>궁합 카드용 사진 (선택, 3장까지)</label>
+      <input type="file" id="f_pairImgs" accept="image/*" multiple>
+    </fieldset>
+
+    <fieldset id="cmpField" style="display:none;">
+      <legend>비교 카드 (3행)</legend>
+      <div id="cmpList"></div>
+      <p class="hint">비교 대상 이름은 위 '비교 대상' 칸에 넣으세요. 예: 단백질 | 그릭요거트 8~10g | 일반 요거트 4~5g</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>원고 재료</legend>
+      <label>도입 상황 (독자가 처한 장면 한 줄)</label>
+      <input type="text" id="f_intro" value="날씨가 추워지면 프라이팬에 노릇하게 구운 은행열매가 생각나는데요.">
+      <label>핵심 성분 한 줄</label>
+      <input type="text" id="f_ingredient" value="은행에는 칼륨과 비타민 B군, 항산화 성분이 들어 있어요.">
+      <label>섭취법 한 줄</label>
+      <input type="text" id="f_howto" value="프라이팬에 충분히 익혀 먹거나 영양밥, 계란찜 등에 소량씩 넣어 먹는 것이 좋아요.">
+      <label>FAQ (질문|답 형식, 한 줄에 하나, 최대 3줄)</label>
+      <textarea id="f_faq">익혀 먹으면 독성이 사라질까?|가열해도 독성이 완전히 제거되지는 않아요. 적정량을 지키는 것이 중요해요.
+매일 먹어도 될까?|권장량이 아니라 상한 안내예요. 매일 챙겨 먹기보다 가끔 소량씩이 좋아요.
+껍질째 먹어도 될까?|껍질은 벗기고 속열매만 충분히 익혀서 드세요.</textarea>
+    </fieldset>
+  </section>
+
+  <section id="preview">
+    <div class="cardbox"><h3>① 커버 (1200×675) <button data-dl="cv_cover">PNG 다운로드</button></h3><canvas id="cv_cover" width="1200" height="675"></canvas></div>
+    <div class="cardbox" id="box_eff"><h3>② 효능 카드 (1080×1080) <button data-dl="cv_eff">PNG 다운로드</button></h3><canvas id="cv_eff" width="1080" height="1080"></canvas></div>
+    <div class="cardbox" id="box_warn"><h3>③ 주의 카드 (1080×1080) <button data-dl="cv_warn">PNG 다운로드</button></h3><canvas id="cv_warn" width="1080" height="1080"></canvas></div>
+    <div class="cardbox" id="box_intake"><h3>④ 섭취량 카드 (1080×1080) <button data-dl="cv_intake">PNG 다운로드</button></h3><canvas id="cv_intake" width="1080" height="1080"></canvas></div>
+    <div class="cardbox" id="box_pair"><h3>⑤ 궁합 카드 (1080×1080) <button data-dl="cv_pair">PNG 다운로드</button></h3><canvas id="cv_pair" width="1080" height="1080"></canvas></div>
+    <div class="cardbox" id="box_cmp" style="display:none;"><h3>⑥ 비교 카드 (1080×1080) <button data-dl="cv_cmp">PNG 다운로드</button></h3><canvas id="cv_cmp" width="1080" height="1080"></canvas></div>
+    <div class="cardbox" id="box_faq" style="display:none;"><h3>⑦ FAQ 카드 (1080×1080) <button data-dl="cv_faq">PNG 다운로드</button></h3><canvas id="cv_faq" width="1080" height="1080"></canvas></div>
+    <div class="cardbox">
+      <h3>발행 패키지 (제목·원고 틀·태그) <button class="sub" id="btnCopy">전체 복사</button></h3>
+      <textarea id="package" readonly></textarea>
+      <p class="hint">원고 틀의 [카드] 표시는 정보카드를 넣을 자리입니다. 수치는 공식 출처로 확인한 값만 넣으세요.</p>
+    </div>
+  </section>
+  <section id="ig" style="grid-column: 1 / -1;">
+    <fieldset>
+      <legend>인스타 카드뉴스 (1080×1350 · @nutritionschool 결 + 조쉬 규칙 5)</legend>
+      <label>① 제목&gt;설명&gt;상세 위계 ② 4:5 규격·여백 ③ 작은 화면에서도 읽히는 대비 ④ 첫 장 질문 → 다음 장에서 풀이 ⑤ 그림은 설명을 돕게. 납품 전 폰 화면 크기로 확인할 것.</label>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-top:10px;">
+        <div class="cardbox" id="igbox1"><h3><span id="igtitle1">인스타 1장</span> <button data-dl="cv_ig1">PNG</button></h3><canvas id="cv_ig1" width="1080" height="1350"></canvas></div>
+        <div class="cardbox" id="igbox2"><h3><span id="igtitle2">인스타 2장</span> <button data-dl="cv_ig2">PNG</button></h3><canvas id="cv_ig2" width="1080" height="1350"></canvas></div>
+        <div class="cardbox" id="igbox3"><h3><span id="igtitle3">인스타 3장</span> <button data-dl="cv_ig3">PNG</button></h3><canvas id="cv_ig3" width="1080" height="1350"></canvas></div>
+        <div class="cardbox" id="igbox4"><h3><span id="igtitle4">인스타 4장</span> <button data-dl="cv_ig4">PNG</button></h3><canvas id="cv_ig4" width="1080" height="1350"></canvas></div>
+        <div class="cardbox" id="igbox5"><h3><span id="igtitle5">인스타 5장</span> <button data-dl="cv_ig5">PNG</button></h3><canvas id="cv_ig5" width="1080" height="1350"></canvas></div>
+        <div class="cardbox" id="igbox6"><h3><span id="igtitle6">인스타 6장</span> <button data-dl="cv_ig6">PNG</button></h3><canvas id="cv_ig6" width="1080" height="1350"></canvas></div>
+      </div>
+    </fieldset>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let CREAM = '#FFF8F1', BROWN = '#5A3428', BROWN_D = '#E14E38', BEIGE = '#FFE1D4',
+      INK = '#26211C', GRAY = '#6E6257', LINE = '#F3DAD0', GREEN = '#5C7351';
+
+/* ---------- dynamic form rows ---------- */
+const ICONS = [['heart','심장·혈관'],['shield','보호·면역'],['bolt','에너지'],['drop','혈액·수분'],['leaf','항산화·자연'],['lung','호흡기'],['check','체크']];
+function effRow(i, name, desc, icon) {
+  return `<div class="item"><div class="row2">
+    <div><label>항목명 ${i+1}</label><input type="text" class="eff-name" value="${name}"></div>
+    <div><label>아이콘</label><select class="eff-icon">${ICONS.map(([v,t]) => `<option value="${v}" ${v===icon?'selected':''}>${t}</option>`).join('')}</select></div>
+  </div><label>설명 한 줄</label><input type="text" class="eff-desc" value="${desc}"></div>`;
+}
+$('effList').innerHTML = [
+  effRow(0, '기관지 건강', '기침·가래 등 호흡기 건강에 도움', 'lung'),
+  effRow(1, '항산화 작용', '활성산소를 줄여 세포 건강에 도움', 'leaf'),
+  effRow(2, '혈압 관리', '칼륨이 나트륨 배출을 도와 혈압 조절에 도움', 'heart'),
+  effRow(3, '에너지 대사', '비타민 B군 등으로 활력과 에너지 생성에 도움', 'bolt')
+].join('');
+function warnRow(i, name, desc) {
+  return `<div class="item"><label>주의 제목 ${i+1}</label><input type="text" class="warn-name" value="${name}">
+  <label>설명 (두 줄까지)</label><input type="text" class="warn-desc" value="${desc}"></div>`;
+}
+$('warnList').innerHTML = [
+  warnRow(0, '과다 섭취 시', '메스꺼움, 구토, 복통, 경련 등이 나타날 수 있어요.'),
+  warnRow(1, '특히 주의', '어린이, 임산부, 특정 질환자는 섭취 전 전문가와 상담하세요.'),
+  warnRow(2, '맛있게 먹는 법', '구이, 찜, 영양밥, 계란찜 등에 소량씩 활용해 보세요.')
+].join('');
+function pairRow(i, name, eff) {
+  return `<div class="item"><div class="row2">
+    <div><label>궁합 음식 ${i+1}</label><input type="text" class="pair-name" value="${name}"></div>
+    <div><label>효과 (두 줄)</label><input type="text" class="pair-eff" value="${eff}"></div>
+  </div></div>`;
+}
+$('pairList').innerHTML = [
+  pairRow(0, '양배추', '위 건강 · 장 건강 보완'),
+  pairRow(1, '브로콜리', '항산화 시너지 · 면역력 관리'),
+  pairRow(2, '귀리·오트밀', '혈당 관리 · 포만감 유지')
+].join('');
+
+/* ---------- canvas helpers ---------- */
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function font(size, weight = 800) { return `${weight} ${size}px 'Pretendard Variable', Pretendard, sans-serif`; }
+function centerText(ctx, text, cx, y, size, color, weight = 800) {
+  ctx.font = font(size, weight); ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(text, cx, y);
+}
+function wrapLines(ctx, text, maxW) {
+  const words = String(text).split(''); const lines = []; let cur = '';
+  for (const ch of words) {
+    if (ctx.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawIcon(ctx, kind, cx, cy, s, color) {
+  ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = s * 0.11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const u = s / 2;
+  ctx.beginPath();
+  if (kind === 'heart') {
+    ctx.moveTo(cx, cy + u * 0.75);
+    ctx.bezierCurveTo(cx - u * 1.15, cy - u * 0.05, cx - u * 0.62, cy - u * 0.95, cx, cy - u * 0.35);
+    ctx.bezierCurveTo(cx + u * 0.62, cy - u * 0.95, cx + u * 1.15, cy - u * 0.05, cx, cy + u * 0.75);
+    ctx.stroke();
+  } else if (kind === 'shield') {
+    ctx.moveTo(cx, cy - u * 0.85);
+    ctx.quadraticCurveTo(cx + u * 0.8, cy - u * 0.6, cx + u * 0.8, cy - u * 0.1);
+    ctx.quadraticCurveTo(cx + u * 0.8, cy + u * 0.6, cx, cy + u * 0.9);
+    ctx.quadraticCurveTo(cx - u * 0.8, cy + u * 0.6, cx - u * 0.8, cy - u * 0.1);
+    ctx.quadraticCurveTo(cx - u * 0.8, cy - u * 0.6, cx, cy - u * 0.85);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - u * 0.3, cy); ctx.lineTo(cx + u * 0.3, cy); ctx.moveTo(cx, cy - u * 0.3); ctx.lineTo(cx, cy + u * 0.3); ctx.stroke();
+  } else if (kind === 'bolt') {
+    ctx.moveTo(cx + u * 0.25, cy - u * 0.9); ctx.lineTo(cx - u * 0.45, cy + u * 0.15); ctx.lineTo(cx + u * 0.02, cy + u * 0.15);
+    ctx.lineTo(cx - u * 0.25, cy + u * 0.9); ctx.lineTo(cx + u * 0.45, cy - u * 0.15); ctx.lineTo(cx - u * 0.02, cy - u * 0.15);
+    ctx.closePath(); ctx.fill();
+  } else if (kind === 'drop') {
+    ctx.moveTo(cx, cy - u * 0.9);
+    ctx.bezierCurveTo(cx + u * 0.62, cy - u * 0.05, cx + u * 0.55, cy + u * 0.28, cx + u * 0.55, cy + u * 0.38);
+    ctx.bezierCurveTo(cx + u * 0.55, cy + u * 0.75, cx - u * 0.55, cy + u * 0.75, cx - u * 0.55, cy + u * 0.38);
+    ctx.bezierCurveTo(cx - u * 0.55, cy + u * 0.28, cx - u * 0.62, cy - u * 0.05, cx, cy - u * 0.9);
+    ctx.stroke();
+  } else if (kind === 'leaf') {
+    ctx.moveTo(cx - u * 0.7, cy + u * 0.7);
+    ctx.bezierCurveTo(cx - u * 0.75, cy - u * 0.45, cx + u * 0.3, cy - u * 0.8, cx + u * 0.75, cy - u * 0.75);
+    ctx.bezierCurveTo(cx + u * 0.8, cy + u * 0.3, cx + u * 0.45, cy + u * 0.75, cx - u * 0.7, cy + u * 0.7);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - u * 0.55, cy + u * 0.55); ctx.quadraticCurveTo(cx, cy, cx + u * 0.5, cy - u * 0.5); ctx.stroke();
+  } else if (kind === 'lung') { /* wind / breath */
+    [-0.52, 0, 0.52].forEach((o, i) => {
+      const yy = cy + o * u, len = [0.95, 1.25, 0.95][i];
+      ctx.beginPath();
+      ctx.moveTo(cx - u * 0.75, yy);
+      ctx.lineTo(cx - u * 0.75 + u * len, yy);
+      ctx.arc(cx - u * 0.75 + u * len, yy - u * 0.18, u * 0.18, Math.PI * 0.5, Math.PI * 1.6);
+      ctx.stroke();
+    });
+  } else { /* check */
+    ctx.moveTo(cx - u * 0.6, cy); ctx.lineTo(cx - u * 0.15, cy + u * 0.5); ctx.lineTo(cx + u * 0.65, cy - u * 0.5); ctx.stroke();
+  }
+  ctx.restore();
+}
+function headerBanner(ctx, text, W, y = 64) {
+  ctx.font = font(64); const tw = ctx.measureText(text).width;
+  const bw = tw + 130, bh = 118, bx = (W - bw) / 2;
+  ctx.fillStyle = BROWN; rr(ctx, bx, y + 12, bw, bh, bh / 2); ctx.fill();
+  ctx.fillStyle = BROWN_D; rr(ctx, bx, y, bw, bh, bh / 2); ctx.fill();
+  centerText(ctx, text, W / 2, y + 82, 64, '#FFFFFF');
+  return y + bh + 12;
+}
+function cardBase(ctx, W, H) {
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = LINE; ctx.lineWidth = 3; rr(ctx, 14, 14, W - 28, H - 28, 36); ctx.stroke();
+}
+
+/* ---------- state: images ---------- */
+let coverImg = null, pairImgs = [null, null, null];
+function loadInto(file, cb) {
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => { cb(img); renderAll(); };
+  img.src = URL.createObjectURL(file);
+}
+$('f_coverImg').addEventListener('change', e => loadInto(e.target.files[0], img => coverImg = img));
+$('f_pairImgs').addEventListener('change', e => {
+  [...e.target.files].slice(0, 3).forEach((f, i) => loadInto(f, img => pairImgs[i] = img));
+});
+function drawCoverPhoto(ctx, img, W, H) {
+  const s = Math.max(W / img.width, H / img.height);
+  const w = img.width * s, h = img.height * s;
+  ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+}
+function drawCirclePhoto(ctx, img, cx, cy, r) {
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+  const s = Math.max(r * 2 / img.width, r * 2 / img.height);
+  ctx.drawImage(img, cx - img.width * s / 2, cy - img.height * s / 2, img.width * s, img.height * s);
+  ctx.restore();
+}
+
+/* ---------- card renderers ---------- */
+function renderCover() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  if (coverImg) drawCoverPhoto(ctx, coverImg, W, H);
+  else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
+  const g = ctx.createLinearGradient(0, 0, 0, 360);
+  g.addColorStop(0, 'rgba(35,25,15,0.55)'); g.addColorStop(1, 'rgba(35,25,15,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 360);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  let size = 118; ctx.font = font(size);
+  while (ctx.measureText(title).width > W - 120 && size > 40) { size -= 6; ctx.font = font(size); }
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+  centerText(ctx, title, W / 2, 92 + size * 0.92, size, '#FFFFFF');
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  const sub = $('f_coverSub').value;
+  ctx.font = font(54); const tw = ctx.measureText(sub).width;
+  const bw = tw + 96, bh = 96, bx = (W - bw) / 2, by = 92 + size * 0.92 + 34;
+  ctx.fillStyle = '#FBF3E4'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
+  centerText(ctx, sub, W / 2, by + 66, 54, BROWN);
+}
+function effData() {
+  const names = [...document.querySelectorAll('.eff-name')].map(e => e.value.trim());
+  const descs = [...document.querySelectorAll('.eff-desc')].map(e => e.value.trim());
+  const icons = [...document.querySelectorAll('.eff-icon')].map(e => e.value);
+  return names.map((n, i) => ({ name: n, desc: descs[i], icon: icons[i] })).filter(x => x.name);
+}
+function renderEff() {
+  const cv = $('cv_eff'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  cardBase(ctx, W, H);
+  const items = effData();
+  const bottom = headerBanner(ctx, `${$('f_topic').value} 효능 ${items.length}가지`, W);
+  let y = bottom + 92;
+  items.forEach((it, idx) => {
+    ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(150, y + 8, 62, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, it.icon, 150, y + 8, 74, BROWN);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(56);
+    ctx.fillText(it.name, 252, y + 2);
+    ctx.font = font(37, 600); ctx.fillStyle = GRAY;
+    wrapLines(ctx, it.desc, W - 252 - 70).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 56 + j * 48));
+    if (idx < items.length - 1) { ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(70, y + 118); ctx.lineTo(W - 70, y + 118); ctx.stroke(); }
+    y += 208;
+  });
+}
+function warnData() {
+  const names = [...document.querySelectorAll('.warn-name')].map(e => e.value.trim());
+  const descs = [...document.querySelectorAll('.warn-desc')].map(e => e.value.trim());
+  return names.map((n, i) => ({ name: n, desc: descs[i] })).filter(x => x.name);
+}
+const WARN_ICONS = ['drop', 'shield', 'heart'];
+function renderWarn() {
+  const cv = $('cv_warn'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  cardBase(ctx, W, H);
+  const items = warnData();
+  const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
+  let y = bottom + 108;
+  items.forEach((it, idx) => {
+    ctx.fillStyle = '#FFE1D4'; ctx.beginPath(); ctx.arc(150, y + 8, 62, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, WARN_ICONS[idx % 3], 150, y + 8, 70, '#9A4A2F');
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(54);
+    ctx.fillText(it.name, 252, y + 2);
+    ctx.font = font(37, 600); ctx.fillStyle = GRAY;
+    wrapLines(ctx, it.desc, W - 252 - 70).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 56 + j * 48));
+    y += 252;
+  });
+}
+</script>
+<script>
+function renderIntake() {
+  const cv = $('cv_intake'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  cardBase(ctx, W, H);
+  const bottom = headerBanner(ctx, $('f_intakeTitle').value, W);
+  const rows = [[$('f_intakeAdultLabel').value || '성인', $('f_intakeAdult').value], [$('f_intakeKidLabel').value || '어린이', $('f_intakeKid').value]];
+  let y = bottom + 78;
+  rows.forEach(([who, val]) => {
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, 148, 28); ctx.fill();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, 148, 28); ctx.stroke();
+    ctx.fillStyle = BEIGE; ctx.font = font(44); const pw = Math.max(216, ctx.measureText(who).width + 64); rr(ctx, 96, y + 26, pw, 96, 48); ctx.fill();
+    centerText(ctx, who, 96 + pw / 2, y + 94, 44, BROWN);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(58);
+    ctx.fillText(val, 96 + pw + 44, y + 96);
+    y += 178;
+  });
+  const checks = $('f_intakeChecks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  y += 18;
+  ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, checks.length * 84 + 44, 28); ctx.fill();
+  ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, checks.length * 84 + 44, 28); ctx.stroke();
+  checks.forEach((c, i) => {
+    const cy = y + 64 + i * 84;
+    ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(140, cy - 14, 30, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, 'check', 140, cy - 14, 36, BROWN);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(44);
+    ctx.fillText(c, 200, cy);
+  });
+  centerText(ctx, 'ⓘ ' + $('f_intakeNote').value, W / 2, H - 56, 33, GRAY, 600);
+}
+function pairData() {
+  const names = [...document.querySelectorAll('.pair-name')].map(e => e.value.trim());
+  const effs = [...document.querySelectorAll('.pair-eff')].map(e => e.value.trim());
+  return names.map((n, i) => ({ name: n, eff: effs[i] })).filter(x => x.name);
+}
+function renderPair() {
+  const cv = $('cv_pair'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  cardBase(ctx, W, H);
+  const bottom = headerBanner(ctx, '함께 먹으면 좋은 궁합', W);
+  const items = pairData();
+  const cy = bottom + 300, xs = [200, 540, 880];
+  items.forEach((it, i) => {
+    const x = xs[i];
+    if (pairImgs[i]) drawCirclePhoto(ctx, pairImgs[i], x, cy, 148);
+    else {
+      ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(x, cy, 148, 0, Math.PI * 2); ctx.fill();
+      drawIcon(ctx, 'leaf', x, cy, 130, BROWN);
+    }
+    centerText(ctx, it.name, x, cy + 248, 56, INK);
+    ctx.font = font(35, 600); ctx.fillStyle = GRAY;
+    it.eff.split('·').map(s => s.trim()).filter(Boolean).slice(0, 2).forEach((ln, j) => centerText(ctx, ln, x, cy + 308 + j * 48, 35, GRAY, 600));
+  });
+  centerText(ctx, `${$('f_topic').value}와 함께 챙기면 좋아요`, W / 2, H - 70, 36, GRAY, 600);
+}
+
+/* ---------- package (제목·원고 틀·태그) ---------- */
+function buildPackage() {
+  const t = $('f_topic').value.trim();
+  const cmp = $('f_compare').value.trim();
+  const q = $('f_question').value.trim();
+  const effs = effData(), warns = warnData(), pairs = pairData();
+  const cmps = window.cmpData ? cmpData() : [];
+  const sel = window.cfgSel ? cfgSel() : { eff: 1, intake: 1, warn: 1, pair: 1, cmp: 0, faq: 1 };
+  const faq = $('f_faq').value.split('\n').map(s => s.trim()).filter(Boolean)
+    .map(s => { const [a, b] = s.split('|'); return { q: (a || '').trim(), a: (b || '').trim() }; }).filter(x => x.q);
+  const titles = [
+    q || `${t} 효능, 제대로 알고 먹자`,
+    cmp ? `${t} 효능, ${cmp}랑 뭐가 다를까` : `${t} 효능, 왜 좋을까요? 챙기는 법까지`,
+    `${t} 효능 ${effs.length}가지, ${$('f_intakeTitle').value}`
+  ];
+  const tags = [`#${t}효능`, `#${t}`, `#${t}먹는법`, `#${t}주의사항`, ...effs.slice(0, 3).map(e => `#${e.name.replace(/\s/g, '')}`), ...pairs.slice(0, 2).map(p => `#${p.name.replace(/·/g, '')}`), '#건강정보', '#다이어트식단'].slice(0, 11);
+  const L = [];
+  L.push('[제목 후보]', `1. ${titles[0]}`, `2. ${titles[1]}`, `3. ${titles[2]}`, '');
+  L.push('[원고 틀]', $('f_intro').value, $('f_ingredient').value, `오늘은 ${t} 효능부터 주의할 점, 챙기는 법까지 정리해볼게요.`, '');
+  L.push('[카드 ① 커버]', '', `1. ${t}, 왜 주목받을까?`, '(배경·특징 2~3문장 — 공식 출처 확인 후 작성)', '');
+  let n = 2;
+  if (sel.eff) { L.push('[카드 ② 효능 카드]', '', `${n++}. ${t} 효능 ${effs.length}가지`, effs.map((e, i) => `${i + 1}. ${e.name}\n${e.desc} — 근거는 공식 출처로 확인해 채우세요.`).join('\n\n'), ''); }
+  if (sel.cmp) { L.push('[카드 ⑥ 비교 카드]', '', `${n++}. ${t} vs ${cmp}, 뭐가 다를까?`, cmps.map(c => `- ${c.label}: ${t} ${c.a} / ${cmp} ${c.b}`).join('\n'), ''); }
+  if (sel.warn) { L.push('[카드 ③ 주의 카드]', '', `${n++}. 이런 점은 주의하세요`, warns.map(w => `- ${w.name}: ${w.desc}`).join('\n'), ''); }
+  if (sel.intake) { L.push('[카드 ④ 섭취량 카드]', '', `${n++}. ${$('f_intakeTitle').value}`, `${$('f_intakeAdultLabel').value || '성인'} ${$('f_intakeAdult').value} / ${$('f_intakeKidLabel').value || '어린이'} ${$('f_intakeKid').value}`, $('f_howto').value, ''); }
+  if (sel.faq) { L.push('[카드 ⑦ FAQ 카드]', '', `${n++}. 자주 묻는 질문`, faq.map((f, i) => `Q${i + 1}. ${f.q}\nA. ${f.a}`).join('\n\n'), ''); }
+  if (sel.pair) { L.push('[카드 ⑤ 궁합 카드]', '', `${n++}. 함께 먹으면 좋은 궁합`, pairs.map(p => `- ${p.name}: ${p.eff}`).join('\n'), ''); }
+  L.push(`마무리: ${t}, 무리하지 않고 꾸준히 챙기는 게 중요해요. 몸 상태에 따라 개인차가 있을 수 있으니 참고로만 봐주세요.`, '');
+  L.push('[태그]', tags.join(' '), '');
+  const plan = window.igPlan ? igPlan() : ['cover', 'eff', 'intake', 'warn', 'pair'];
+  const igNames = { cover: `커버 — ${q}`, eff: `효능 리스트 — ${effs.map(e => e.name).join(' · ')}`, intake: `섭취량 — ${$('f_intakeAdultLabel').value || '성인'} ${$('f_intakeAdult').value} / ${$('f_intakeKidLabel').value || '어린이'} ${$('f_intakeKid').value}`, warn: `주의 — ${warns.map(w => w.name).join(' · ')}`, cmp: `비교 — ${t} vs ${cmp}`, faq: 'FAQ — 자주 묻는 질문', pair: `궁합 — ${pairs.map(p => p.name).join(' · ')}` };
+  L.push('[인스타 카드뉴스 패키지]', `카드 ${plan.length}장 (1080×1350, 위 미리보기에서 PNG로 저장)`);
+  plan.forEach((m, i) => L.push(`${i + 1}장 ${igNames[m]}${i === plan.length - 1 && m !== 'cover' ? ' + 저장 유도' : ''}`));
+  L.push('', '[인스타 캡션]', q, `${t} 효능, 하루 섭취량, 주의할 점까지 카드 ${plan.length}장에 정리했어요.`, '필요할 때 꺼내 보게 저장해두세요.', '자세한 내용은 블로그에서 확인하세요. (프로필 링크)', '', [...tags, '#카드뉴스', '#건강꿀팁', '#식재료효능', '#저장각'].join(' '));
+  $('package').value = L.join('\n');
+}
+
+/* ---------- wiring ---------- */
+function renderAll() { renderCover(); renderEff(); renderWarn(); renderIntake(); renderPair(); if (window.renderCmp) renderCmp(); if (window.renderFaq) renderFaq(); if (window.applyConfig) applyConfig(); if (window.renderIG) renderIG(); buildPackage(); }
+document.querySelectorAll('#form input, #form textarea, #form select').forEach(el => el.addEventListener('input', renderAll));
+document.querySelectorAll('[data-dl]').forEach(btn => btn.addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = btn.dataset.dl + '.png';
+  a.href = $(btn.dataset.dl).toDataURL('image/png');
+  a.click();
+}));
+$('btnCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('package').value); $('btnCopy').textContent = '복사됨'; setTimeout(() => $('btnCopy').textContent = '전체 복사', 1200); }
+  catch { $('package').select(); document.execCommand('copy'); }
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
+renderAll();
+</script>
+<script>
+/* ---------- 소재 뱅크 · 발행 로그 (localStorage) ---------- */
+const BANK_KEY = 'moka_bank_v2', LOG_KEY = 'moka_log_v1';
+const SEED = [
+  ['그릭요거트','음식'],['자색양파','음식'],['바나나','음식'],['귀리','음식'],['양배추','음식'],['브로콜리','음식'],
+  ['콤부차','차'],['양파껍질차','차'],['대추차','차'],['생강차','차'],['돼지감자차','차'],
+  ['은행','식물'],['돼지감자','식물'],['산수유','식물'],['도라지','식물'],
+  ['침향환','보조식품'],['멜라토닌','보조식품'],['비타민B12','보조식품'],
+  ['국가건강검진','기타'],['가다실','기타'],['발등통증','기타'],['구내염','기타'],['마른기침','기타'],['지방간','기타']
+].map(([name, axis]) => ({ name, axis, done: false }));
+let bank = JSON.parse(localStorage.getItem(BANK_KEY) || 'null') || SEED;
+let logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+function saveBank() { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
+function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
+function renderBank() {
+  const box = $('b_chips'); box.innerHTML = '';
+  bank.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.className = 'sub';
+    b.style.cssText = 'border-radius:999px; padding:7px 13px;' + (it.done ? ' opacity:.45; text-decoration:line-through;' : '');
+    b.textContent = (it.done ? '✓ ' : '') + it.name + ' · ' + it.axis;
+    b.title = '누르면 폼에 채워지고, 다시 누르면 완료 토글';
+    b.onclick = () => {
+      $('f_topic').value = it.name;
+      $('f_coverTitle').value = it.name + '효능';
+      $('f_intakeTitle').value = it.name + ', 하루 얼마나?';
+      $('f_question').value = it.name + ', 제대로 알고 먹으면 뭐가 다를까?';
+      if (window.applyCategorySkin) applyCategorySkin(it.axis);
+      renderAll();
+    };
+    b.ondblclick = () => { it.done = !it.done; saveBank(); renderBank(); };
+    box.appendChild(b);
+  });
+  $('b_log').innerHTML = logs.length
+    ? logs.slice().reverse().map(l => `${l.date} · ${l.topic} · ${l.title}`).join('<br>')
+    : '<span class="hint">아직 발행 로그가 없습니다.</span>';
+}
+$('b_add').addEventListener('click', () => {
+  const name = $('b_new').value.trim(); if (!name) return;
+  bank.push({ name, axis: $('b_axis').value, done: false });
+  $('b_new').value = ''; saveBank(); renderBank();
+});
+$('b_logAdd').addEventListener('click', () => {
+  const topic = $('f_topic').value.trim(); if (!topic) return;
+  const titleLine = ($('package').value.match(/1\. (.+)/) || [])[1] || '';
+  const d = new Date();
+  const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  logs.push({ date, topic, title: titleLine });
+  const it = bank.find(x => x.name === topic); if (it) it.done = true;
+  saveLogs(); saveBank(); renderBank();
+  $('b_logHint').textContent = '기록했어요. 소재에 ✓ 표시가 붙습니다.';
+});
+renderBank();
+</script>
+<script>
+/* ---------- 카드 구성 · 디자인 버전(스킨) · 비교/FAQ 카드 ---------- */
+const SKINS = {
+  v1: { CREAM: '#FAF6EF', BROWN: '#4A3220', BROWN_D: '#54382A', BEIGE: '#F3E3C8', LINE: '#E7DCC9', IG_ACC: '#54382A' },
+  v2: { CREAM: '#FFF8F1', BROWN: '#5A3428', BROWN_D: '#E14E38', BEIGE: '#FFE1D4', LINE: '#F3DAD0', IG_ACC: '#E14E38' },
+  v3: { CREAM: '#F7F9F1', BROWN: '#3E4A34', BROWN_D: '#5C7351', BEIGE: '#E3EAD3', LINE: '#DCE3CC', IG_ACC: '#5C7351' },
+  v4: { CREAM: '#F4F9F8', BROWN: '#2F4A4A', BROWN_D: '#2E7D74', BEIGE: '#D9ECE7', LINE: '#CFE3DD', IG_ACC: '#2E7D74' },
+  v5: { CREAM: '#FFFBF0', BROWN: '#5A4020', BROWN_D: '#D98E04', BEIGE: '#FBEBC8', LINE: '#F3E3BC', IG_ACC: '#D98E04' }
+};
+const CAT_RULE = { '음식': 'v2', '차': 'v4', '식물': 'v3', '보조식품': 'v1', '기타': 'v5' };
+const VER_NAME = { v1: 'v1 브라운', v2: 'v2 코랄', v3: 'v3 그린', v4: 'v4 민트', v5: 'v5 옐로우' };
+function applyCategorySkin(cat) {
+  const v = CAT_RULE[cat]; if (!v) return;
+  $('f_skin').value = v; applySkin();
+  const hint = $('b_logHint'); if (hint) hint.textContent = `${cat} 카테고리 → ${VER_NAME[v]} 자동 적용`;
+}
+function applySkin() {
+  const s = SKINS[$('f_skin').value] || SKINS.v2;
+  CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = s.IG_ACC;
+  localStorage.setItem('moka_skin', $('f_skin').value);
+}
+$('f_skin').value = localStorage.getItem('moka_skin') || 'v2';
+$('f_skin').addEventListener('change', () => { applySkin(); renderAll(); });
+applySkin();
+
+function cmpRow(i, label, a, b) {
+  return `<div class="item"><div class="row3">
+    <div><label>항목 ${i + 1}</label><input type="text" class="cmp-label" value="${label}"></div>
+    <div><label>소재 값</label><input type="text" class="cmp-a" value="${a}"></div>
+    <div><label>비교 대상 값</label><input type="text" class="cmp-b" value="${b}"></div>
+  </div></div>`;
+}
+$('cmpList').innerHTML = [
+  cmpRow(0, '단백질 (100g)', '8~10g', '4~5g'),
+  cmpRow(1, '당류 (100g)', '1~4g', '7~12g'),
+  cmpRow(2, '질감', '꾸덕함', '묽음')
+].join('');
+document.querySelectorAll('#cmpList input').forEach(el => el.addEventListener('input', renderAll));
+function cmpData() {
+  const L = [...document.querySelectorAll('.cmp-label')].map(e => e.value.trim());
+  const A = [...document.querySelectorAll('.cmp-a')].map(e => e.value.trim());
+  const B = [...document.querySelectorAll('.cmp-b')].map(e => e.value.trim());
+  return L.map((label, i) => ({ label, a: A[i], b: B[i] })).filter(x => x.label);
+}
+function cfgSel() {
+  return { eff: $('cfg_eff').checked, intake: $('cfg_intake').checked, warn: $('cfg_warn').checked, pair: $('cfg_pair').checked, cmp: $('cfg_cmp').checked, faq: $('cfg_faq').checked };
+}
+function igPlan() {
+  const sel = cfgSel();
+  return ['cover', ...['eff', 'intake', 'warn', 'cmp', 'faq', 'pair'].filter(k => sel[k])].slice(0, 6);
+}
+function applyConfig() {
+  const sel = cfgSel();
+  const map = { box_eff: sel.eff, box_warn: sel.warn, box_intake: sel.intake, box_pair: sel.pair, box_cmp: sel.cmp, box_faq: sel.faq };
+  Object.entries(map).forEach(([id, on]) => { const el = $(id); if (el) el.style.display = on ? '' : 'none'; });
+  $('cmpField').style.display = sel.cmp ? '' : 'none';
+}
+document.querySelectorAll('.cfg').forEach(el => el.addEventListener('change', renderAll));
+
+function renderCmp() {
+  const cv = $('cv_cmp'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  cardBase(ctx, W, H);
+  const t = $('f_topic').value.trim(), cmp = $('f_compare').value.trim() || '비교 대상';
+  const bottom = headerBanner(ctx, `${t} vs ${cmp}`, W);
+  let y = bottom + 110;
+  cmpData().forEach(c => {
+    ctx.font = font(38, 600); ctx.fillStyle = GRAY; ctx.textAlign = 'left'; ctx.fillText(c.label, 90, y);
+    ctx.font = font(54); ctx.fillStyle = INK; ctx.fillText(`${t} ${c.a}`, 90, y + 78);
+    ctx.font = font(46, 600); ctx.fillStyle = GRAY; ctx.fillText(`${cmp} ${c.b}`, 90, y + 140);
+    y += 268;
+    ctx.fillStyle = LINE; ctx.fillRect(90, y - 66, W - 180, 2);
+  });
+}
+function renderFaq() {
+  const cv = $('cv_faq'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  cardBase(ctx, W, H);
+  const bottom = headerBanner(ctx, '자주 묻는 질문', W);
+  const faqs = $('f_faq').value.split('\n').map(s => s.trim()).filter(Boolean)
+    .map(s => { const [a, b] = s.split('|'); return { q: (a || '').trim(), a: (b || '').trim() }; }).filter(x => x.q).slice(0, 3);
+  let y = bottom + 96;
+  faqs.forEach(f => {
+    ctx.font = font(46); ctx.fillStyle = BROWN_D; ctx.textAlign = 'left';
+    const ql = wrapLines(ctx, f.q, 800).slice(0, 2);
+    ctx.fillText('Q.', 90, y);
+    ctx.fillStyle = INK; ql.forEach((ln, j) => ctx.fillText(ln, 168, y + j * 58));
+    y += ql.length * 58 + 18;
+    ctx.font = font(37, 500); ctx.fillStyle = GRAY;
+    const al = wrapLines(ctx, f.a, 822).slice(0, 3);
+    al.forEach((ln, j) => ctx.fillText(ln, 168, y + j * 50));
+    y += al.length * 50 + 56;
+  });
+}
+applyConfig();
+</script>
+<script>
+/* ---------- 인스타 카드뉴스 1080×1350 (@nutritionschool 결 + 조쉬 규칙) ---------- */
+const IG_BG = '#FBFAF6', IG_INK = '#23201B', IG_SUB = '#6E6257', IG_LINE = '#E9E2D6';
+let IG_ACC = '#E14E38';
+function igBase(ctx, page, label) {
+  ctx.fillStyle = IG_BG; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(30); ctx.fillStyle = IG_ACC;
+  ctx.fillText(label, 90, 120);
+  ctx.fillStyle = IG_LINE; ctx.fillRect(90, 148, 900, 3);
+  const total = igBase.total || 5, x0 = 540 - (total - 1) * 17;
+  for (let i = 0; i < total; i++) {
+    ctx.fillStyle = i === page ? IG_ACC : '#DAD2C2';
+    ctx.beginPath(); ctx.arc(x0 + i * 34, 1272, i === page ? 11 : 8, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.font = font(26, 600); ctx.fillStyle = IG_SUB; ctx.textAlign = 'center';
+  ctx.fillText('모카의 한입노트', 540, 1320); ctx.textAlign = 'left';
+}
+function igTitle(ctx, text, y = 248) {
+  ctx.font = font(60); const lines = wrapLines(ctx, text, 900);
+  ctx.fillStyle = IG_INK;
+  lines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 90, y + i * 78));
+  return y + lines.slice(0, 2).length * 78 + 30;
+}
+function igList(ctx, items, startY) {
+  let y = startY;
+  items.forEach((it, i) => {
+    ctx.fillStyle = IG_ACC; ctx.beginPath(); ctx.arc(122, y - 14, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.font = font(36); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), 122, y - 2); ctx.textAlign = 'left';
+    ctx.font = font(44); ctx.fillStyle = IG_INK; ctx.fillText(it.name, 190, y);
+    if (it.desc) { ctx.font = font(32, 500); ctx.fillStyle = IG_SUB; wrapLines(ctx, it.desc, 800).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 190, y + 50 + j * 44)); }
+    y += 215;
+    if (i < items.length - 1) { ctx.fillStyle = IG_LINE; ctx.fillRect(90, y - 78, 900, 2); }
+  });
+  return y;
+}
+function igParseFaq() {
+  return $('f_faq').value.split('\n').map(s => s.trim()).filter(Boolean)
+    .map(s => { const [a, b] = s.split('|'); return { q: (a || '').trim(), a: (b || '').trim() }; }).filter(x => x.q).slice(0, 3);
+}
+function renderIG() {
+  const plan = window.igPlan ? igPlan() : ['cover', 'eff', 'intake', 'warn', 'pair'];
+  const total = plan.length; igBase.total = total;
+  const topic = $('f_topic').value.trim();
+  const cmp = $('f_compare').value.trim();
+  const effs = [...document.querySelectorAll('.eff-name')].map((e, i) => ({ name: e.value.trim(), desc: document.querySelectorAll('.eff-desc')[i].value.trim() })).filter(x => x.name);
+  const warns = [...document.querySelectorAll('.warn-name')].map((e, i) => ({ name: e.value.trim(), desc: document.querySelectorAll('.warn-desc')[i].value.trim() })).filter(x => x.name);
+  const pairs = [...document.querySelectorAll('.pair-name')].map((e, i) => ({ name: e.value.trim(), desc: document.querySelectorAll('.pair-eff')[i].value.trim() })).filter(x => x.name);
+  const cmps = window.cmpData ? cmpData() : [];
+  const faqs = igParseFaq();
+  const labels = { cover: '커버', eff: '효능 리스트', intake: '섭취량', warn: '주의', cmp: '비교', faq: 'FAQ', pair: '궁합·마무리' };
+  for (let i = 0; i < 6; i++) {
+    const box = $('igbox' + (i + 1)); if (!box) continue;
+    box.style.display = i < total ? '' : 'none';
+    if (i < total) $('igtitle' + (i + 1)).textContent = `인스타 ${i + 1}장 · ${labels[plan[i]]}`;
+  }
+  plan.forEach((m, idx) => {
+    const ctx = $('cv_ig' + (idx + 1)).getContext('2d');
+    const last = idx === total - 1;
+    if (m === 'cover') {
+      if (coverImg) {
+        const s = Math.max(1080 / coverImg.width, 1350 / coverImg.height);
+        const w = coverImg.width * s, h = coverImg.height * s;
+        ctx.drawImage(coverImg, (1080 - w) / 2, (1350 - h) / 2, w, h);
+      } else { ctx.fillStyle = '#EFE7D8'; ctx.fillRect(0, 0, 1080, 1350); }
+      const g = ctx.createLinearGradient(0, 560, 0, 1350);
+      g.addColorStop(0, 'rgba(20,14,8,0)'); g.addColorStop(1, 'rgba(20,14,8,0.82)');
+      ctx.fillStyle = g; ctx.fillRect(0, 560, 1080, 790);
+      ctx.fillStyle = IG_ACC; rr(ctx, 90, 96, 400, 64, 32); ctx.fill();
+      ctx.font = font(30); ctx.fillStyle = '#FFF'; ctx.fillText('모카의 한입노트 · 건강 정보', 122, 139);
+      ctx.font = font(88); ctx.fillStyle = '#FFF';
+      wrapLines(ctx, $('f_question').value || `${topic}효능, 제대로 알고 먹자`, 900).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 90, 950 + i * 108));
+      ctx.font = font(34, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText('옆으로 넘겨서 확인하세요 →', 90, 1290);
+    } else if (m === 'eff') {
+      igBase(ctx, idx, '효능 정리'); const y = igTitle(ctx, `${topic}, 왜 챙겨 먹을까?`); igList(ctx, effs, y + 60);
+    } else if (m === 'warn') {
+      igBase(ctx, idx, '주의할 점'); const y = igTitle(ctx, `${topic} 먹을 때, 이것만은 주의`); igList(ctx, warns, y + 60);
+    } else if (m === 'pair') {
+      igBase(ctx, idx, '함께 먹으면 좋아요'); const y = igTitle(ctx, `${topic}와 찰떡궁합 음식`); igList(ctx, pairs, y + 60);
+      if (last) { ctx.fillStyle = BROWN; rr(ctx, 90, 1010, 900, 130, 24); ctx.fill(); ctx.font = font(38); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.fillText('저장해두고, 필요할 때 꺼내 보세요', 540, 1090); ctx.textAlign = 'left'; }
+    } else if (m === 'intake') {
+      igBase(ctx, idx, '하루 섭취량');
+      let y = igTitle(ctx, $('f_intakeTitle').value || `${topic}, 하루 얼마나?`);
+      [[$('f_intakeAdultLabel').value || '성인', $('f_intakeAdult').value], [$('f_intakeKidLabel').value || '어린이', $('f_intakeKid').value]].forEach(([lab, val]) => {
+        ctx.fillStyle = '#FFF'; rr(ctx, 90, y, 900, 150, 24); ctx.fill();
+        ctx.strokeStyle = IG_LINE; ctx.lineWidth = 2; rr(ctx, 90, y, 900, 150, 24); ctx.stroke();
+        ctx.fillStyle = BEIGE; ctx.font = font(38); const pw = Math.max(170, ctx.measureText(lab).width + 52); rr(ctx, 122, y + 38, pw, 74, 37); ctx.fill();
+        ctx.font = font(38); ctx.fillStyle = BROWN; ctx.textAlign = 'center'; ctx.fillText(lab, 122 + pw / 2, y + 89); ctx.textAlign = 'left';
+        ctx.font = font(52); ctx.fillStyle = IG_INK; ctx.fillText(val, 122 + pw + 48, y + 97);
+        y += 190;
+      });
+      y += 30;
+      $('f_intakeChecks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3).forEach(chk => {
+        drawIcon(ctx, 'check', 128, y + 6, 52, IG_ACC);
+        ctx.font = font(40, 600); ctx.fillStyle = IG_INK; ctx.fillText(chk, 190, y + 22);
+        y += 92;
+      });
+      ctx.font = font(30, 500); ctx.fillStyle = IG_SUB; ctx.fillText('ⓘ ' + $('f_intakeNote').value, 90, 1180);
+    } else if (m === 'cmp') {
+      igBase(ctx, idx, '비교해보기');
+      let y = igTitle(ctx, `${topic} vs ${cmp}, 뭐가 다를까?`);
+      cmps.forEach(c => {
+        ctx.font = font(36, 600); ctx.fillStyle = IG_SUB; ctx.fillText(c.label, 90, y);
+        ctx.font = font(46); ctx.fillStyle = IG_INK; ctx.fillText(`${topic} ${c.a}`, 90, y + 66);
+        ctx.font = font(40, 600); ctx.fillStyle = IG_SUB; ctx.fillText(`${cmp} ${c.b}`, 90, y + 122);
+        y += 230; ctx.fillStyle = IG_LINE; ctx.fillRect(90, y - 62, 900, 2);
+      });
+    } else if (m === 'faq') {
+      igBase(ctx, idx, '자주 묻는 질문');
+      let y = igTitle(ctx, `${topic}, 궁금한 것만 모았어요`);
+      faqs.forEach(f => {
+        ctx.font = font(42); ctx.fillStyle = IG_ACC; ctx.fillText('Q.', 90, y);
+        ctx.fillStyle = IG_INK; wrapLines(ctx, f.q, 800).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 160, y + j * 54));
+        y += 108;
+        ctx.font = font(34, 500); ctx.fillStyle = IG_SUB;
+        wrapLines(ctx, f.a, 830).slice(0, 3).forEach((ln, j) => ctx.fillText(ln, 160, y + j * 48));
+        y += 190;
+      });
+    }
+  });
+}
+renderIG();
+</script>
+</body>
+</html>
