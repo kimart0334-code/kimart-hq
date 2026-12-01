@@ -478,23 +478,33 @@ function coverS7() {
 
 function coverS8() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
-  ctx.fillStyle = '#F3EAD8'; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = 0.5;
-  drawIcon(ctx, 'leaf', 128, 118, 108, '#8A9B6E');
-  drawIcon(ctx, 'leaf', 1052, 128, 128, '#8A9B6E');
-  drawIcon(ctx, 'leaf', 1082, 566, 98, BROWN_D);
-  drawIcon(ctx, 'leaf', 108, 574, 88, '#8A9B6E');
-  drawIcon(ctx, 'leaf', 600, 84, 64, BROWN_D);
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#FFF9F1'); g.addColorStop(1, '#FFEDE3');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.35;
+  ctx.fillStyle = '#FFD9A8'; ctx.beginPath(); ctx.arc(1080, 90, 150, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFC4B2'; ctx.beginPath(); ctx.arc(90, 600, 120, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#BFE3C8'; ctx.beginPath(); ctx.arc(1120, 580, 70, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = 1;
-  centerText(ctx, '모카의 한입노트', W / 2, 208, 38, BROWN_D);
+  ctx.font = font(44); ctx.fillStyle = BROWN_D;
+  ctx.fillText('✦', 150, 150); ctx.fillText('✦', 1010, 480); ctx.fillText('✦', 210, 520);
+  ctx.font = font(30); const lw = ctx.measureText('모카의 한입노트').width;
+  ctx.shadowColor = 'rgba(120,70,30,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+  ctx.fillStyle = '#FFFFFF'; rr(ctx, (W - lw - 64) / 2, 128, lw + 64, 62, 31); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  centerText(ctx, '모카의 한입노트', W / 2, 170, 30, BROWN_D);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 200, 142, 60);
-  centerText(ctx, title, W / 2, 208 + s * 1.15, s, INK);
+  const s = fitSize(ctx, title, W - 200, 148, 60);
+  ctx.font = font(s); const twd = ctx.measureText(title).width;
+  ctx.fillStyle = 'rgba(255,196,150,0.75)'; ctx.fillRect((W - twd) / 2 - 8, 218 + s * 1.02, twd + 16, s * 0.34);
+  centerText(ctx, title, W / 2, 218 + s * 1.02, s, '#23201B');
   const sub = $('f_coverSub').value;
   ctx.font = font(42); const tw = ctx.measureText(sub).width;
-  const bw = tw + 76, bh = 84, bx = (W - bw) / 2, by = 208 + s * 1.15 + 52;
-  ctx.fillStyle = BROWN_D; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-  centerText(ctx, sub, W / 2, by + 58, 42, '#FFF');
+  const bw = tw + 76, bh = 84, bx = (W - bw) / 2, by = 218 + s * 1.02 + 66;
+  ctx.shadowColor = 'rgba(120,70,30,0.20)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+  ctx.fillStyle = '#FFFFFF'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  centerText(ctx, sub, W / 2, by + 58, 42, '#23201B');
 }
 function renderCover() { [null, coverS1, coverS3, coverS4, coverS5, coverS6, coverS7, coverS8][coverStyleIdx()](); }
 
