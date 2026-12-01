@@ -693,6 +693,25 @@ function applyCategorySkin(cat) {
   $('f_skin').value = v; applySkin();
   const hint = $('b_logHint'); if (hint) hint.textContent = `${cat} 카테고리 → ${VER_NAME[v]} 자동 적용`;
 }
+
+const KW_RULES = [
+  ['보조식품', ['비타민', '오메가', '유산균', '콜라겐', '영양제', '보충제', '마그네슘', '철분', '칼슘', '아연', '글루타치온', '프로바이오틱스', '밀크씨슬', '루테인', '코엔자임', '효소', '프로틴']],
+  ['차', ['차', '티', '말차', '녹차', '홍차', '우롱', '보이', '루이보스', '히비스커스', '캐모마일', '페퍼민트', '콤부']],
+  ['식물', ['인삼', '홍삼', '산삼', '헛개', '도라지', '칡', '더덕', '오미자', '구기자', '산수유', '겨우살이']]
+];
+function guessCategory(topic) {
+  for (const [cat, kws] of KW_RULES) if (kws.some(k => topic.includes(k))) return cat;
+  return '음식';
+}
+let lastGuessedTopic = '';
+$('f_topic').addEventListener('input', () => {
+  const t = $('f_topic').value.trim();
+  if (!t || t === lastGuessedTopic) return;
+  lastGuessedTopic = t;
+  const hit = (typeof bank !== 'undefined') ? bank.find(b => b.name === t) : null;
+  applyCategorySkin(hit ? hit.axis : guessCategory(t));
+  renderAll();
+});
 function applySkin() {
   const s = SKINS[$('f_skin').value] || SKINS.v2;
   CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = s.IG_ACC;

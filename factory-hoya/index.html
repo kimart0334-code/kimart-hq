@@ -719,6 +719,26 @@ function applyCategorySkin(cat) {
   $('f_skin').value = v; applySkin();
   const hint = $('b_logHint'); if (hint) hint.textContent = `${cat} 카테고리 → ${VER_NAME[v]} 자동 적용`;
 }
+
+const KW_RULES = [
+  ['검사예방', ['내시경', '검진', '예방접종', '접종', '백신', '헌혈', '검사']],
+  ['증상', ['저혈압', '기침', '냉증', '어지럼', '두통', '가래', '콧물', '변비', '설사', '속쓰림', '소화불량', '붓기', '손발']],
+  ['수치해석', ['혈당', '당화혈색소', '중성지방', '콜레스테롤', '요산', '간수치', '크레아티닌', '혈압', '비타민D', '수치', '혈색소', '빈혈', 'AST', 'ALT', 'LDL', 'HDL', 'ESR', 'CRP', '갑상선']],
+  ['생활습관', ['커피', '술', '음주', '야식', '수면', '잠', '흡연', '금연', '공복', '야근']]
+];
+function guessCategory(topic) {
+  for (const [cat, kws] of KW_RULES) if (kws.some(k => topic.includes(k))) return cat;
+  return '음식';
+}
+let lastGuessedTopic = '';
+$('f_topic').addEventListener('input', () => {
+  const t = $('f_topic').value.trim();
+  if (!t || t === lastGuessedTopic) return;
+  lastGuessedTopic = t;
+  const hit = (typeof bank !== 'undefined') ? bank.find(b => b.name === t) : null;
+  applyCategorySkin(hit ? hit.axis : guessCategory(t));
+  renderAll();
+});
 function applySkin() {
   const s = SKINS[$('f_skin').value] || SKINS.v2;
   CREAM = s.CREAM; BROWN = s.BROWN; BROWN_D = s.BROWN_D; BEIGE = s.BEIGE; LINE = s.LINE; IG_ACC = '#0E7C7B';
