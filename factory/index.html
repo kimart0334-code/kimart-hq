@@ -140,8 +140,8 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const CREAM = '#FAF6EF', BROWN = '#4A3220', BROWN_D = '#54382A', BEIGE = '#F3E3C8',
-      INK = '#26211C', GRAY = '#6E6257', LINE = '#E7DCC9', GREEN = '#5C7351';
+const CREAM = '#FFF8F1', BROWN = '#5A3428', BROWN_D = '#E14E38', BEIGE = '#FFE1D4',
+      INK = '#26211C', GRAY = '#6E6257', LINE = '#F3DAD0', GREEN = '#5C7351';
 
 /* ---------- dynamic form rows ---------- */
 const ICONS = [['heart','심장·혈관'],['shield','보호·면역'],['bolt','에너지'],['drop','혈액·수분'],['leaf','항산화·자연'],['lung','호흡기'],['check','체크']];
@@ -252,9 +252,10 @@ function drawIcon(ctx, kind, cx, cy, s, color) {
 function headerBanner(ctx, text, W, y = 64) {
   ctx.font = font(64); const tw = ctx.measureText(text).width;
   const bw = tw + 130, bh = 118, bx = (W - bw) / 2;
+  ctx.fillStyle = BROWN; rr(ctx, bx, y + 12, bw, bh, bh / 2); ctx.fill();
   ctx.fillStyle = BROWN_D; rr(ctx, bx, y, bw, bh, bh / 2); ctx.fill();
   centerText(ctx, text, W / 2, y + 82, 64, '#FFFFFF');
-  return y + bh;
+  return y + bh + 12;
 }
 function cardBase(ctx, W, H) {
   ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
@@ -341,7 +342,7 @@ function renderWarn() {
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
   let y = bottom + 108;
   items.forEach((it, idx) => {
-    ctx.fillStyle = '#F6E3D3'; ctx.beginPath(); ctx.arc(150, y + 8, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFE1D4'; ctx.beginPath(); ctx.arc(150, y + 8, 62, 0, Math.PI * 2); ctx.fill();
     drawIcon(ctx, WARN_ICONS[idx % 3], 150, y + 8, 70, '#9A4A2F');
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(54);
     ctx.fillText(it.name, 252, y + 2);
