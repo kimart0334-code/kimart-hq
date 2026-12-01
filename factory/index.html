@@ -81,6 +81,7 @@
         <option value="4">4 · 프레임 (사진 액자형)</option>
         <option value="5">5 · 상단 바</option>
         <option value="6">6 · 좌하단 그라데이션</option>
+        <option value="7">7 · 일러스트 타이포 (베이지+잎사귀)</option>
       </select>
       <label>글 제목 재료 — 비교 대상 (없으면 비움)</label>
       <input type="text" id="f_compare" value="">
@@ -357,7 +358,7 @@ function coverStyleIdx() {
   if (v !== 'auto') return parseInt(v, 10);
   const t = $('f_topic').value || ''; let h = 0;
   for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 997;
-  return h % 6 + 1;
+  return h % 7 + 1;
 }
 function drawCirclePhoto(ctx, img, cx, cy, r) {
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
@@ -474,7 +475,28 @@ function coverS7() {
   ctx.font = font(s); ctx.fillStyle = '#FFF';
   ctx.fillText(title, 92, 556);
 }
-function renderCover() { [null, coverS1, coverS3, coverS4, coverS5, coverS6, coverS7][coverStyleIdx()](); }
+
+function coverS8() {
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  ctx.fillStyle = '#F3EAD8'; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.5;
+  drawIcon(ctx, 'leaf', 128, 118, 108, '#8A9B6E');
+  drawIcon(ctx, 'leaf', 1052, 128, 128, '#8A9B6E');
+  drawIcon(ctx, 'leaf', 1082, 566, 98, BROWN_D);
+  drawIcon(ctx, 'leaf', 108, 574, 88, '#8A9B6E');
+  drawIcon(ctx, 'leaf', 600, 84, 64, BROWN_D);
+  ctx.globalAlpha = 1;
+  centerText(ctx, '모카의 한입노트', W / 2, 208, 38, BROWN_D);
+  const title = $('f_coverTitle').value || $('f_topic').value;
+  const s = fitSize(ctx, title, W - 200, 142, 60);
+  centerText(ctx, title, W / 2, 208 + s * 1.15, s, INK);
+  const sub = $('f_coverSub').value;
+  ctx.font = font(42); const tw = ctx.measureText(sub).width;
+  const bw = tw + 76, bh = 84, bx = (W - bw) / 2, by = 208 + s * 1.15 + 52;
+  ctx.fillStyle = BROWN_D; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
+  centerText(ctx, sub, W / 2, by + 58, 42, '#FFF');
+}
+function renderCover() { [null, coverS1, coverS3, coverS4, coverS5, coverS6, coverS7, coverS8][coverStyleIdx()](); }
 
 function renderEff() {
   const cv = $('cv_eff'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
