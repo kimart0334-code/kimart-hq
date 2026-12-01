@@ -771,7 +771,7 @@ function renderBank() {
     if (batch.length) {
       const ship = document.createElement('button');
       ship.className = 'sub'; ship.textContent = `배치 ${batch.length}편 발행 로그에 기록`;
-      ship.style.cssText = 'margin-left:10px; padding:11px 24px; font-size:15px; font-weight:800; border-radius:10px; background:#54382A; color:#fff; border:none; cursor:pointer;';
+      ship.style.cssText = 'margin-left:10px; padding:11px 24px; font-size:15px; font-weight:800; border-radius:10px; background:#FCE9A8; color:#54382A; border:2px solid #54382A; cursor:pointer;';
       ship.title = '배치 소재를 한 번에 발행 기록하고 창고에서 출고합니다';
       ship.onclick = () => {
         const items = [...batch];
