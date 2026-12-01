@@ -788,6 +788,7 @@ function saveLogs() { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }
 let batch = JSON.parse(localStorage.getItem(BATCH_KEY) || '[]');
 function saveBatch() { localStorage.setItem(BATCH_KEY, JSON.stringify(batch)); }
 const SIG_KEY = BANK_KEY + '_signal';
+const SIGNAL_WEBHOOK = ''; // 웹훅 URL이 채워지면 발행 신호가 슬랙으로 자동 전송돼요
 function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => {}); }
 function saveSignal(list, factory) {
   const d = new Date();
@@ -796,6 +797,11 @@ function saveSignal(list, factory) {
   const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.`;
   localStorage.setItem(SIG_KEY, text);
   copyText(text);
+  if (SIGNAL_WEBHOOK) {
+    fetch(SIGNAL_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+      .then(() => { const h = $('b_logHint'); if (h) h.textContent = '발행 신호를 슬랙으로 보냈어요.'; })
+      .catch(() => {});
+  }
   return text;
 }
 
