@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-01 공개 글 기준',
+    updated: '2026-12-02 공개 글 기준',
     blogs: [
-      { name: '모카', count: 33, today: 1, nbToday: 11, nbTotal: 81 },
-      { name: '호야', count: 10, today: 2, nbToday: 1, nbTotal: 39 },
-      { name: '테디', count: 36, today: 1, nbToday: 11, nbTotal: 50 }
+      { name: '모카', count: 33, today: 0, nbToday: 0, nbTotal: 81 },
+      { name: '호야', count: 10, today: 0, nbToday: 0, nbTotal: 39 },
+      { name: '테디', count: 36, today: 0, nbToday: 0, nbTotal: 50 }
     ]
   },
   hotTopics: {
@@ -59,7 +59,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-9(못산템 0/1) · 블로그 79글(모카33·테디36·호야10) · 오늘 직접 발행 4편 · 모카 다이어트 전환 확정'
+    text: 'D-8(못산템 0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/1) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
@@ -179,7 +179,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 4, max: 3, unit: '편' }
+    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
@@ -293,7 +293,7 @@ const DIVISIONS = [
     agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크', '월·수·금 14:00 카카오 체험단'],
     links: [],
-    progress: { label: '오늘 리워드·체험단', value: 14, max: 6, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 0, max: 6, unit: '건' }
   }
 ];
 
