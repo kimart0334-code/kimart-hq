@@ -499,35 +499,54 @@ function coverS7() {
   ctx.fillText($('f_coverSub').value, W - 56, 636);
 }
 
+function drawVirus(ctx, cx, cy, r, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineCap = 'round';
+  for (let i = 0; i < 10; i++) {
+    const a = (Math.PI * 2 / 10) * i + 0.3;
+    ctx.lineWidth = r * 0.16;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r * 0.85, cy + Math.sin(a) * r * 0.85);
+    ctx.lineTo(cx + Math.cos(a) * r * 1.16, cy + Math.sin(a) * r * 1.16);
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * 1.23, cy + Math.sin(a) * r * 1.23, r * 0.13, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.beginPath(); ctx.arc(cx - r * 0.3, cy - r * 0.28, r * 0.16, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + r * 0.38, cy + r * 0.32, r * 0.11, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFF';
+  ctx.beginPath(); ctx.arc(cx - r * 0.32, cy - r * 0.05, r * 0.17, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + r * 0.32, cy - r * 0.05, r * 0.17, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#22303A';
+  ctx.beginPath(); ctx.arc(cx - r * 0.30, cy - r * 0.03, r * 0.085, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + r * 0.34, cy - r * 0.03, r * 0.085, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#22303A'; ctx.lineWidth = r * 0.07;
+  ctx.beginPath(); ctx.arc(cx, cy + r * 0.16, r * 0.3, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.restore();
+}
 function coverS8() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
-  const g = ctx.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, '#F4FBF8'); g.addColorStop(1, '#E2F2EC');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = 0.35;
-  ctx.fillStyle = '#A8D8CE'; ctx.beginPath(); ctx.arc(1080, 90, 150, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#BFE3DF'; ctx.beginPath(); ctx.arc(90, 600, 120, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#FFE1A8'; ctx.beginPath(); ctx.arc(1120, 580, 70, 0, Math.PI * 2); ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.font = font(44); ctx.fillStyle = '#0E7C7B';
-  ctx.fillText('✦', 150, 150); ctx.fillText('✦', 1010, 480); ctx.fillText('✦', 210, 520);
-  ctx.font = font(30); const lw = ctx.measureText('호야 · 검진 수치 쉽게 읽기').width;
-  ctx.shadowColor = 'rgba(20,80,75,0.16)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
-  ctx.fillStyle = '#FFFFFF'; rr(ctx, (W - lw - 64) / 2, 128, lw + 64, 62, 31); ctx.fill();
-  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  centerText(ctx, '호야 · 검진 수치 쉽게 읽기', W / 2, 170, 30, '#0E7C7B');
+  ctx.fillStyle = '#FFFBF0'; ctx.fillRect(0, 0, W, H);
+  drawVirus(ctx, 138, 138, 62, '#2A9D8F');
+  drawVirus(ctx, 1066, 132, 56, '#F4845F');
+  drawVirus(ctx, 1096, 556, 30, '#2A9D8F');
+  ctx.font = font(40); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('✦', 236, 108); ctx.fillText('✦', 936, 236); ctx.fillText('✦', 150, 470);
+  centerText(ctx, '호야 · 검진 수치 쉽게 읽기', W / 2, 108, 34, '#0E7C7B');
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 200, 148, 60);
-  ctx.font = font(s); const twd = ctx.measureText(title).width;
-  ctx.fillStyle = 'rgba(140,220,205,0.65)'; ctx.fillRect((W - twd) / 2 - 8, 218 + s * 1.02, twd + 16, s * 0.34);
-  centerText(ctx, title, W / 2, 218 + s * 1.02, s, '#1E2A32');
+  const s = fitSize(ctx, title, W - 260, 148, 60);
+  ctx.save(); ctx.translate(W / 2, 330); ctx.rotate(-0.025);
+  ctx.font = font(s); ctx.fillStyle = '#173F35'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(title, 0, s * 0.36); ctx.restore();
   const sub = $('f_coverSub').value;
-  ctx.font = font(42); const tw = ctx.measureText(sub).width;
-  const bw = tw + 76, bh = 84, bx = (W - bw) / 2, by = 218 + s * 1.02 + 66;
-  ctx.shadowColor = 'rgba(20,80,75,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
-  ctx.fillStyle = '#FFFFFF'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  centerText(ctx, sub, W / 2, by + 58, 42, '#1E2A32');
+  ctx.font = font(48); const tw = ctx.measureText(sub).width;
+  ctx.strokeStyle = '#BFE3DF'; ctx.lineCap = 'round'; ctx.lineWidth = 56;
+  ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 18, 452); ctx.lineTo(W / 2 + tw / 2 + 18, 440); ctx.stroke();
+  centerText(ctx, sub, W / 2, 458, 48, '#173F35');
+  ctx.font = font(30, 600); ctx.fillStyle = '#0E7C7B';
+  ctx.textAlign = 'center'; ctx.fillText('· · ·', W / 2, 580);
 }
 function renderCover() { [null, coverS1, coverS3, coverS4, coverS5, coverS6, coverS7, coverS8][coverStyleIdx()](); }
 
