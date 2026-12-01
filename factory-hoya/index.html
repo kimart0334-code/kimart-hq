@@ -313,6 +313,10 @@ function drawIcon(ctx, kind, cx, cy, s, color) {
   }
   ctx.restore();
 }
+const ROW_PALETTE = [
+  ['#E3F0E9', '#1F7A5C'], ['#FDE8E4', '#C0452F'], ['#E8E4F5', '#5B4B9E'],
+  ['#FFF1DC', '#B26A1B'], ['#E2EEFB', '#2F5D9E'], ['#FCE7F1', '#A83A6B']
+];
 function headerBanner(ctx, text, W, y = 56) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(29); ctx.fillStyle = '#0E7C7B';
@@ -555,16 +559,17 @@ function renderEff() {
   cardBase(ctx, W, H);
   const items = effData();
   const bottom = headerBanner(ctx, `${$('f_topic').value} 효능 ${items.length}가지`, W);
-  let y = bottom + 92;
+  let y = bottom + 96;
   items.forEach((it, idx) => {
-    ctx.fillStyle = '#0E7C7B'; rr(ctx, 90, y - 46, 76, 76, 16); ctx.fill();
-    ctx.font = font(42); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.fillText(String(idx + 1), 128, y + 8); ctx.textAlign = 'left';
-    ctx.fillStyle = INK; ctx.font = font(54);
-    ctx.fillText(it.name, 206, y + 2);
-    ctx.font = font(37, 600); ctx.fillStyle = GRAY;
-    wrapLines(ctx, it.desc, W - 206 - 80).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 206, y + 58 + j * 48));
-    if (idx < items.length - 1) { ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(90, y + 122); ctx.lineTo(W - 90, y + 122); ctx.stroke(); }
-    y += 208;
+    const [bg, deep] = ROW_PALETTE[idx % ROW_PALETTE.length];
+    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 186, 28); ctx.fill();
+    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(152, y + 24, 52, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, it.icon, 152, y + 24, 58, '#FFFFFF');
+    ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = font(47);
+    ctx.fillText(it.name, 238, y + 8);
+    ctx.font = font(36, 600); ctx.fillStyle = '#43534B';
+    wrapLines(ctx, it.desc, W - 238 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 238, y + 62 + j * 46));
+    y += 202;
   });
 }
 function warnData() {
@@ -579,14 +584,16 @@ function renderWarn() {
   const items = warnData();
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
   let y = bottom + 108;
+  const WARN_PALETTE = [['#FDE8E4', '#C0452F'], ['#FFF1DC', '#B26A1B'], ['#FCE7F1', '#A83A6B']];
   items.forEach((it, idx) => {
-    ctx.fillStyle = '#B3402A'; rr(ctx, 90, y - 46, 76, 76, 16); ctx.fill();
-    ctx.font = font(46); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.fillText('!', 128, y + 10); ctx.textAlign = 'left';
-    ctx.fillStyle = INK; ctx.font = font(52);
-    ctx.fillText(it.name, 206, y + 2);
-    ctx.font = font(37, 600); ctx.fillStyle = GRAY;
-    wrapLines(ctx, it.desc, W - 206 - 80).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 206, y + 58 + j * 48));
-    if (idx < items.length - 1) { ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(90, y + 140); ctx.lineTo(W - 90, y + 140); ctx.stroke(); }
+    const [bg, deep] = WARN_PALETTE[idx % WARN_PALETTE.length];
+    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 28); ctx.fill();
+    ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(152, y + 36, 52, 0, Math.PI * 2); ctx.fill();
+    drawIcon(ctx, WARN_ICONS[idx % 3], 152, y + 36, 56, '#FFFFFF');
+    ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = font(47);
+    ctx.fillText(it.name, 238, y + 16);
+    ctx.font = font(36, 600); ctx.fillStyle = '#43534B';
+    wrapLines(ctx, it.desc, W - 238 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 238, y + 70 + j * 46));
     y += 252;
   });
 }
