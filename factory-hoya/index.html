@@ -58,6 +58,11 @@
       <div id="b_stock" style="margin-top:6px; font-size:13px; font-weight:700;"></div>
       <div id="b_chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;"></div>
       <div id="b_out" style="margin-top:8px; font-size:12px; opacity:.65; line-height:1.7;"></div>
+      <div id="styleBox" style="margin-top:14px; border:2px solid #2E7D74; border-radius:12px; padding:12px 14px; background:#F2FAF7;">
+        <div style="font-weight:800; font-size:14px;">✍️ 글쓰기 스타일 <span style="font-weight:400; font-size:12px; opacity:.7;">하나만 골라요. 고른 스타일이 발행 패키지와 신호에 실려 글쓴이 스타일을 바꿔요. 선택은 이 기기에 저장돼요.</span></div>
+        <div id="styleList" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:9px;"></div>
+        <div id="styleDesc" style="margin-top:8px; font-size:12.5px; line-height:1.7;"></div>
+      </div>
       <div id="rulesBox" style="margin-top:14px; border:2px solid #C0392B; border-radius:12px; padding:12px 14px; background:#FFF8F0;">
         <div style="font-weight:800; font-size:14px;">📏 블로그 절대규칙 v3 — 발행 전 체크 <span style="font-weight:400; font-size:12px; opacity:.7;">전부 체크해야 발행 로그에 기록돼요. 자동 항목은 공장이 직접 확인해요.</span></div>
         <div id="rulesList" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:4px 14px; margin-top:8px; font-size:13px; line-height:1.5;"></div>
@@ -758,6 +763,8 @@ function buildPackage() {
   L.push('[인스타 카드뉴스 패키지]', `카드 ${plan.length}장 (1080×1350, 위 미리보기에서 PNG로 저장)`);
   plan.forEach((m, i) => L.push(`${i + 1}장 ${igNames[m]}${i === plan.length - 1 && m !== 'cover' ? ' + 저장 유도' : ''}`));
   L.push('', '[인스타 캡션]', q, `${t} 효능, 하루 섭취량, 주의할 점까지 카드 ${plan.length}장에 정리했어요.`, '필요할 때 꺼내 보게 저장해두세요.', '자세한 내용은 블로그에서 확인하세요. (프로필 링크)', '', [...tags, '#카드뉴스', '#건강꿀팁', '#식재료효능', '#저장각'].join(' '));
+  const __st = window.curStyle ? curStyle() : null;
+  if (__st) L.push(`[글쓰기 스타일: ${__st.name}]`, ...__st.guide, '');
   window.__bestHook = best; window.__tagCount = tags.length;
   $('package').value = L.join('\n');
   if (window.refreshRuleGate) refreshRuleGate();
@@ -812,6 +819,37 @@ function saveBatch() { localStorage.setItem(BATCH_KEY, JSON.stringify(batch)); }
 const SIG_KEY = BANK_KEY + '_signal';
 const SIGNAL_WEBHOOK = ''; // 웹훅 URL이 채워지면 발행 신호가 슬랙으로 자동 전송돼요
 function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => {}); }
+/* ---------- 글쓰기 스타일 ---------- */
+const WRITE_STYLES = [
+  { id:'info', name:'정보풍', desc:'여울음식 오해 깨기 정보형이에요. (기본값)', guide:['- 도입: 독자의 행동·오해로 시작해요', '- 구조: 오해 → 수치 근거 → 대안 제시 → 검진 수치 연결 순서예요', '- 제목: 행동 헤드라인에 수치 조건을 붙여요', '- 효능: "도움이 될 수 있다" 수준으로만 써요'] },
+  { id:'murim', name:'무협풍', desc:'무협 소설 문체로 풀어내는 건강 정보 글이에요. 몸 상태를 강호의 내공·기혈에 비유해요.', guide:['- 도입: "강호의 의원이 말하길…" 같은 장면으로 열어요', '- 몸 상태와 수치를 내공·기혈·경맥에 비유하되, 수치와 기준은 정확히 밝혀요', '- 소제목: 질문형 규칙은 지키면서 무협 어휘를 섞어요', '- 말투: 사극 어미를 가볍게 섞어요. 시니어 독자가 읽기 어려우면 안 돼요', '- 효능 단정 금지는 그대로예요. 비유로 효능을 부풀리지 않아요'] },
+  { id:'promo', name:'홍보풍', desc:'체험단·브랜드 커넥트 리뷰용 홍보형이에요.', guide:['- 구조: 쓰게 된 계기 → 사용 경험 → 좋은 점 → 아쉬운 점 1줄 → 추천 대상 순서예요', '- 제공·협찬 글: 첫머리에 제공 고지 문구를 반드시 넣어요', '- 건강 효능 단정은 건강 글 기준 그대로 금지예요', '- 과장·최상급 단정 표현은 쓰지 않아요'] },
+];
+const STYLE_KEY = BANK_KEY + '_style';
+function curStyle() {
+  let id = 'info'; try { id = localStorage.getItem(STYLE_KEY) || 'info'; } catch (e) {}
+  return WRITE_STYLES.find(s => s.id === id) || WRITE_STYLES[0];
+}
+function renderStyles() {
+  const box = $('styleList'); if (!box) return;
+  const cur = curStyle();
+  box.innerHTML = '';
+  WRITE_STYLES.forEach(s => {
+    const lab = document.createElement('label');
+    lab.style.cssText = 'display:inline-flex; gap:7px; align-items:center; cursor:pointer; padding:8px 14px; border-radius:999px; border:1.5px solid #2E7D74; font-size:13.5px; font-weight:700;' + (s.id === cur.id ? 'background:#2E7D74; color:#fff;' : 'background:#fff;');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.dataset.style = s.id; cb.checked = s.id === cur.id;
+    cb.style.cssText = 'width:15px; height:15px;';
+    cb.addEventListener('change', () => {
+      try { localStorage.setItem(STYLE_KEY, s.id); } catch (e) {}
+      renderStyles(); buildPackage();
+    });
+    const sp = document.createElement('span'); sp.textContent = s.name;
+    lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
+  });
+  const d = $('styleDesc'); if (d) d.textContent = cur.desc;
+}
+
 /* ---------- 블로그 절대규칙 v3 게이트 ---------- */
 const RULES_V3 = [
   { id:'hook', label:'제목 후킹 8점 이상', auto:true },
@@ -874,7 +912,7 @@ function saveSignal(list, factory) {
   const d = new Date();
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const lines = list.map(x => `· ${x.topic} — ${x.title}`).join('\n');
-  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}`;
+  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '정보풍')}`;
   localStorage.setItem(SIG_KEY, text);
   copyText(text);
   const hookUrl = (() => { try { return localStorage.getItem('factory_signal_webhook') || SIGNAL_WEBHOOK; } catch (e) { return SIGNAL_WEBHOOK; } })();
@@ -1014,6 +1052,7 @@ $('b_logAdd').addEventListener('click', () => {
   resetRules();
   $('b_logHint').textContent = '기록했어요. 발행 신호도 복사해뒀어요 — 뮤즈 호출 버튼을 누르면 바로 보낼 수 있어요.';
 });
+renderStyles();
 renderRules();
 $('b_call').addEventListener('click', () => {
   const sig = localStorage.getItem(SIG_KEY);
