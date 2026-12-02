@@ -225,7 +225,6 @@ const HQ_EXPERIENCE = {
     note: '외부 체험단 계정을 연결하면 사이트별 잔액을 합산해 이 카드에 반영합니다.'
   },
   routine: [
-    { t: '08:00', name: '출석체크 적립', tone: 'ok' },
     { t: '월·수·금 14:00', name: '카카오 체험단 신청', tone: 'gold' },
     { t: '매일 14:00', name: '공공 설문·퀴즈', tone: 'cyan' }
   ],
