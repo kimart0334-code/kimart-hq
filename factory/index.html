@@ -739,6 +739,7 @@ function buildPackage() {
   L.push(`마무리: ${t}, 무리하지 않고 꾸준히 챙기는 게 중요해요. 몸 상태에 따라 개인차가 있을 수 있으니 참고로만 봐주세요.`, '');
   L.push('[태그]', tags.join(' '), '');
   L.push('[v3 절대규칙 체크]', '- 분량: 공백 포함 1,600자 이내', '- 도입 5단(+출처), 도입 핵심 문장 연두 형광 1곳', '- 소제목: 100% 질문형 3개, 소제목 위 빈 줄 4줄·아래 사진 바로 배치', '- 한 줄 18~20자 수동 개행, 생각 단위 1~3줄, 빈 줄은 단위 사이 1줄·새 아이디어 3~4줄', '- 큰 빈 줄 뒤 볼드 리드 1줄 필수', '- 순서: 썸네일→도입→[소제목→사진→본문]×3→꿀팁 말풍선→본문→내부링크 3→여백 4줄→참고자료→태그', '- 썸네일: 1200×900(4:3) 밝은 실사, 사진 비중 75% 안팎·제목 작게·패널 얇게, 안전영역 90~100px, 윗줄 흰색 훅+아랫줄 노랑 핵심+검정 외곽선', '- 참고자료: 밑줄 인용구 + 불릿 4줄', '- 태그 7~11개, 내부링크는 OG 카드만', '- 이미지: 실사·공식 출처만, AI티 나면 폐기', '- 효능 단정 금지, 공식 출처로 팩트 확인', '');
+  L.push('[조립 지시 — 저장 단위 분할 조립]', '조립은 저장 단위로 분할 진행 — ① 도입+인용박스+도입카드 ② 소제목 1~2(사진·카드 포함) ③ 소제목 3~4 ④ 소제목 5+마무리+내부링크+참고자료. 각 단위 입력이 끝나면 반드시 임시저장/저장 버튼을 눌러 저장한 뒤 다음 단위로 넘어갈 것. 한 번에 몰아서 입력하다 세션이 끊기면 전량 소실되므로 분할 저장이 필수.', '');
   const plan = window.igPlan ? igPlan() : ['cover', 'eff', 'intake', 'warn', 'pair'];
   const igNames = { cover: `커버 — ${q}`, eff: `효능 리스트 — ${effs.map(e => e.name).join(' · ')}`, intake: `섭취량 — ${$('f_intakeAdultLabel').value || '성인'} ${$('f_intakeAdult').value} / ${$('f_intakeKidLabel').value || '어린이'} ${$('f_intakeKid').value}`, warn: `주의 — ${warns.map(w => w.name).join(' · ')}`, cmp: `비교 — ${t} vs ${cmp}`, faq: 'FAQ — 자주 묻는 질문', pair: `궁합 — ${pairs.map(p => p.name).join(' · ')}` };
   L.push('[인스타 카드뉴스 패키지]', `카드 ${plan.length}장 (1080×1350, 위 미리보기에서 PNG로 저장)`);
@@ -849,6 +850,7 @@ const RULES_V3 = [
   { id:'cardSpec', label:'정보카드(1080×1440): 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
   { id:'thumbRep', label:'대표 이미지를 정보카드가 아닌 사진 커버로 지정했는가' },
   { id:'imgSrc', label:'이미지 출처 확인 — 공식·실사 수집이 기본이고, AI 생성 이미지를 썼다면 그 사유가 있다' },
+  { id:'splitSave', label:'저장 단위 분할 저장 — 단위마다 임시저장/저장을 눌러 박은 뒤 다음 단위로 넘어갔는가' },
 ];
 function ruleChecked(r) {
   const el = document.querySelector(`input[data-rule="${r.id}"]`);
@@ -896,7 +898,7 @@ function saveSignal(list, factory) {
   const d = new Date();
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const lines = list.map(x => `· ${x.topic} — ${x.title}`).join('\n');
-  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '정보 정리풍')}`;
+  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n조립 방식: 저장 단위 분할 조립\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '정보 정리풍')}`;
   localStorage.setItem(SIG_KEY, text);
   copyText(text);
   const hookUrl = (() => { try { return localStorage.getItem('factory_signal_webhook') || SIGNAL_WEBHOOK; } catch (e) { return SIGNAL_WEBHOOK; } })();
