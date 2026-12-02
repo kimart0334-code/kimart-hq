@@ -689,7 +689,7 @@ function renderPair() {
   cardBase(ctx, W, H);
   const bottom = headerBanner(ctx, '함께 먹으면 좋은 궁합', W);
   const items = pairData();
-  const cy = bottom + Math.round((H - bottom) * 0.46), xs = [200, 540, 880];
+  const cy = bottom + Math.round((H - bottom) * 0.40), xs = [200, 540, 880];
   items.forEach((it, i) => {
     const x = xs[i];
     if (pairImgs[i]) drawCirclePhoto(ctx, pairImgs[i], x, cy, 160);
