@@ -789,9 +789,9 @@ const SIGNAL_WEBHOOK = ''; // 웹훅 URL이 채워지면 발행 신호가 슬랙
 function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => {}); }
 /* ---------- 글쓰기 스타일 ---------- */
 const WRITE_STYLES = [
-  { id:'info', name:'정보풍', desc:'소신있는라이프식 담백한 정보 정리형이에요. (기본값)', guide:['- 도입: 공감 상황 한 줄로 열고 바로 핵심을 요약해요', '- 구조: 효능 → 근거 수치 → 주의 → 활용 순서로 담백하게 정리해요', '- 제목: 정보형 뼈대에 후킹 한 스푼만 얹어요', '- 말투: 담백한 ~요체, 감탄과 과장을 최소로 줄여요'] },
-  { id:'murim', name:'무협풍', desc:'무협 소설 문체로 풀어내는 정보 글이에요. 소재를 비급·무공·문파에 비유해요.', guide:['- 도입: "강호에 소문이 퍼지니…" 같은 장면으로 열어요', '- 소재를 비급·무공·내공·문파에 비유하되, 수치와 출처는 비유 속에서도 정확히 밝혀요', '- 소제목: 질문형 규칙은 지키면서 무협 어휘를 섞어요', '- 말투: 사극 어미(~하니, ~인고)를 가볍게 섞어요. 읽기 어려울 만큼 과하게 쓰지 않아요', '- 효능 단정 금지는 그대로예요. 비유는 재미까지만, 효능을 부풀리지 않아요'] },
-  { id:'promo', name:'홍보풍', desc:'구매 욕구를 자극하는 홍보형이에요. 크리에이터샵 연계 글용이에요.', guide:['- 구조: 문제 제기 → 해결(제품) → 스펙·가격·혜택 → 실사용 포인트 → 구매 유도 순서예요', '- 글 끝: 크리에이터샵 못산템 링크를 OG 카드로 붙여요', '- 균형: 단점 1줄은 남겨서 신뢰를 지켜요', '- 과장·최상급 단정 표현(최고, 무조건 등)은 쓰지 않아요'] },
+  { id:'info', name:'정보 정리풍', desc:'소신있는라이프식 담백한 정보 정리형이에요. 모카 기본값이에요.', guide:['- 도입: 공감 상황 한 줄로 열고 바로 핵심을 요약해요', '- 구조: 효능 → 근거 수치 → 주의 → 활용 순서로 담백하게 정리해요', '- 제목: 정보형 뼈대에 후킹 한 스푼만 얹어요', '- 말투: 담백한 ~요체, 감탄과 과장을 최소로 줄여요'] },
+  { id:'hook', name:'공감 후킹풍', desc:'다이어트 실패 공감을 강하게 걸고 반전으로 풀어가는 결이에요. 그릭요거트 글이 이 결이에요.', guide:['- 도입: "좋다는데 왜 안 빠지지?" 같은 실패·의문 공감으로 강하게 열고 반전을 줘요', '- 제목: 질문형 훅을 전면에 세워요 (후킹 8점은 필수예요)', '- 본문: 감성이 아니라 수치·성분표 근거로 설득해요', '- 마무리: 오늘 바꿀 행동 한 가지를 제안하고 끝내요'] },
+  { id:'compare', name:'비교 선택풍', desc:'두 가지를 견줘서 골라주는 비교·총정리 결이에요.', guide:['- 도입: 결론부터 먼저 말하고 3줄로 요약해요', '- 구조: 성분·수치 표로 대조 → 상황별 추천으로 갈라줘요', '- 제목: "A vs B, 뭐가 나을까?" 형식을 써요', '- 표 아래: 볼드 빨강 해석 1줄을 꼭 붙여요'] },
 ];
 const STYLE_KEY = BANK_KEY + '_style';
 function curStyle() {
@@ -878,7 +878,7 @@ function saveSignal(list, factory) {
   const d = new Date();
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const lines = list.map(x => `· ${x.topic} — ${x.title}`).join('\n');
-  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '정보풍')}`;
+  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '정보 정리풍')}`;
   localStorage.setItem(SIG_KEY, text);
   copyText(text);
   const hookUrl = (() => { try { return localStorage.getItem('factory_signal_webhook') || SIGNAL_WEBHOOK; } catch (e) { return SIGNAL_WEBHOOK; } })();

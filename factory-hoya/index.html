@@ -821,9 +821,9 @@ const SIGNAL_WEBHOOK = ''; // 웹훅 URL이 채워지면 발행 신호가 슬랙
 function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => {}); }
 /* ---------- 글쓰기 스타일 ---------- */
 const WRITE_STYLES = [
-  { id:'info', name:'정보풍', desc:'여울음식 오해 깨기 정보형이에요. (기본값)', guide:['- 도입: 독자의 행동·오해로 시작해요', '- 구조: 오해 → 수치 근거 → 대안 제시 → 검진 수치 연결 순서예요', '- 제목: 행동 헤드라인에 수치 조건을 붙여요', '- 효능: "도움이 될 수 있다" 수준으로만 써요'] },
-  { id:'murim', name:'무협풍', desc:'무협 소설 문체로 풀어내는 건강 정보 글이에요. 몸 상태를 강호의 내공·기혈에 비유해요.', guide:['- 도입: "강호의 의원이 말하길…" 같은 장면으로 열어요', '- 몸 상태와 수치를 내공·기혈·경맥에 비유하되, 수치와 기준은 정확히 밝혀요', '- 소제목: 질문형 규칙은 지키면서 무협 어휘를 섞어요', '- 말투: 사극 어미를 가볍게 섞어요. 시니어 독자가 읽기 어려우면 안 돼요', '- 효능 단정 금지는 그대로예요. 비유로 효능을 부풀리지 않아요'] },
-  { id:'promo', name:'홍보풍', desc:'체험단·브랜드 커넥트 리뷰용 홍보형이에요.', guide:['- 구조: 쓰게 된 계기 → 사용 경험 → 좋은 점 → 아쉬운 점 1줄 → 추천 대상 순서예요', '- 제공·협찬 글: 첫머리에 제공 고지 문구를 반드시 넣어요', '- 건강 효능 단정은 건강 글 기준 그대로 금지예요', '- 과장·최상급 단정 표현은 쓰지 않아요'] },
+  { id:'myth', name:'오해 깨기풍', desc:'여울음식 오해 깨기 정보형이에요. 호야 기본값이에요.', guide:['- 도입: 독자의 행동·오해로 시작해요', '- 구조: 오해 → 수치 근거 → 대안 제시 → 검진 수치 연결 순서예요', '- 제목: 행동 헤드라인에 수치 조건을 붙여요', '- 효능: "도움이 될 수 있다" 수준으로만 써요'] },
+  { id:'number', name:'수치 해석풍', desc:'검진표 수치 하나를 잡아 기준 구간을 풀어주는 결이에요.', guide:['- 도입: 검진표에서 그 수치를 본 상황으로 열어요', '- 구조: 기준 구간 → 내 수치가 있는 자리 → 생활에서 바꿀 것 → 재검 시점 순서예요', '- 연결 필수: 수치만으로 끝내지 말고 음식·생활 행동 소재와 반드시 이어요', '- 제목: 수치·기준을 제목에 넣어 검색을 잡아요'] },
+  { id:'news', name:'뉴스 전환풍', desc:'화제 된 건강·응급 뉴스를 정보 글로 바꾸는 결이에요. (루나의 그린그린 방식)', guide:['- 도입: 요즘 화제인 건강 소식 한 줄로 열어요', '- 구조: 사실 확인 → 내 생활과 연결 → 행동 지침 순서예요', '- 팩트: 공식 출처로 검증하고, 기사 문장은 베끼지 않아요', '- 제목: 뉴스 후킹에 정보 약속을 붙여요'] },
 ];
 const STYLE_KEY = BANK_KEY + '_style';
 function curStyle() {
@@ -912,7 +912,7 @@ function saveSignal(list, factory) {
   const d = new Date();
   const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const lines = list.map(x => `· ${x.topic} — ${x.title}`).join('\n');
-  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '정보풍')}`;
+  const text = `[공장 발행 신호] ${factory} · ${date}\n${lines}\n위 소재를 발행했어요. 이어서 작업해주세요.\n적용 규칙: 블로그 절대규칙 v3 체크 완료 — ${(window.__rulesSummary || []).join(' · ')}\n글쓰기 스타일: ${(window.curStyle ? curStyle().name : '오해 깨기풍')}`;
   localStorage.setItem(SIG_KEY, text);
   copyText(text);
   const hookUrl = (() => { try { return localStorage.getItem('factory_signal_webhook') || SIGNAL_WEBHOOK; } catch (e) { return SIGNAL_WEBHOOK; } })();
