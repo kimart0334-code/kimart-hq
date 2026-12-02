@@ -235,6 +235,11 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
+/* ---------- 이미지 라벨 문구 — 단일 설정값 (공개 표기만 사용) ---------- */
+const IMAGE_LABELS = {
+  blog: '모카의 한입노트',
+  igChip: '모카의 한입노트 · 건강 정보',
+};
 let CREAM = '#FFF8F1', BROWN = '#5A3428', BROWN_D = '#E14E38', BEIGE = '#FFE1D4',
       INK = '#26211C', GRAY = '#6E6257', LINE = '#F3DAD0', GREEN = '#5C7351';
 
@@ -441,7 +446,7 @@ function coverS2() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 16);
-  centerText(ctx, '모카의 한입노트', W / 2, 300, 40, BROWN_D);
+  centerText(ctx, IMAGE_LABELS.blog, W / 2, 300, 40, BROWN_D);
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 140, 118, 48);
   centerText(ctx, title, W / 2, 300 + s * 1.35, s, INK);
@@ -468,7 +473,7 @@ function coverS4() {
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, 14, 900);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(30); ctx.fillStyle = BROWN_D;
-  ctx.fillText('모카의 한입노트', 52, 200);
+  ctx.fillText(IMAGE_LABELS.blog, 52, 200);
   const title = $('f_coverTitle').value || $('f_topic').value;
   ctx.font = font(58); ctx.fillStyle = INK;
   wrapLines(ctx, title, 276).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 52, 300 + i * 76));
@@ -553,7 +558,7 @@ function coverS8() {
   drawVirus(ctx, 1096, 770, 30, '#43AA8B');
   ctx.font = font(40); ctx.fillStyle = '#E14E38';
   ctx.fillText('✦', 236, 108); ctx.fillText('✦', 936, 236); ctx.fillText('✦', 150, 650);
-  centerText(ctx, '모카의 한입노트', W / 2, 108, 34, '#E14E38');
+  centerText(ctx, IMAGE_LABELS.blog, W / 2, 108, 34, '#E14E38');
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 260, 118, 48);
   ctx.save(); ctx.translate(W / 2, 450); ctx.rotate(-0.025);
@@ -841,6 +846,7 @@ const RULES_V3 = [
   { id:'coverSpec', label:'커버(1200×900): 사진 비중 75% 안팎, 제목 글자 작게, 하단 패널 얇게 했는가' },
   { id:'cardSpec', label:'정보카드(1080×1440): 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
   { id:'thumbRep', label:'대표 이미지를 정보카드가 아닌 사진 커버로 지정했는가' },
+  { id:'imgSrc', label:'이미지 출처 확인 — 공식·실사 수집이 기본이고, AI 생성 이미지를 썼다면 그 사유가 있다' },
 ];
 function ruleChecked(r) {
   const el = document.querySelector(`input[data-rule="${r.id}"]`);
@@ -1206,7 +1212,7 @@ function igBase(ctx, page, label) {
     ctx.beginPath(); ctx.arc(x0 + i * 34, 1272, i === page ? 11 : 8, 0, Math.PI * 2); ctx.fill();
   }
   ctx.font = font(26, 600); ctx.fillStyle = IG_SUB; ctx.textAlign = 'center';
-  ctx.fillText('모카의 한입노트', 540, 1320); ctx.textAlign = 'left';
+  ctx.fillText(IMAGE_LABELS.blog, 540, 1320); ctx.textAlign = 'left';
 }
 function igTitle(ctx, text, y = 248) {
   ctx.font = font(60); const lines = wrapLines(ctx, text, 900);
@@ -1259,7 +1265,7 @@ function renderIG() {
       g.addColorStop(0, 'rgba(20,14,8,0)'); g.addColorStop(1, 'rgba(20,14,8,0.82)');
       ctx.fillStyle = g; ctx.fillRect(0, 560, 1080, 790);
       ctx.fillStyle = IG_ACC; rr(ctx, 90, 96, 400, 64, 32); ctx.fill();
-      ctx.font = font(30); ctx.fillStyle = '#FFF'; ctx.fillText('모카의 한입노트 · 건강 정보', 122, 139);
+      ctx.font = font(30); ctx.fillStyle = '#FFF'; ctx.fillText(IMAGE_LABELS.igChip, 122, 139);
       ctx.font = font(88); ctx.fillStyle = '#FFF';
       wrapLines(ctx, $('f_question').value || `${topic}효능, 제대로 알고 먹자`, 900).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 90, 950 + i * 108));
       ctx.font = font(34, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
