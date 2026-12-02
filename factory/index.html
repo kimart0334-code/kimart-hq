@@ -74,7 +74,7 @@
           · 순서: 썸네일→도입 5단(+출처)→[소제목→사진 바로→본문]×3→꿀팁 말풍선→본문→내부링크 3→여백 4줄→참고자료→태그<br>
           · 본문 마루부리 15px·줄간격 2.1 / 소제목 마루부리 24px 볼드+노란 형광, 100% 질문형<br>
           · 강조: 도입 연두 형광 1곳 + 섹션별 3색 볼드 / 참고자료: 밑줄 인용구+불릿 4줄<br>
-          · 썸네일: 1200×675 밝은 실사, 안전영역 90~100px, 윗줄 흰색 훅+아랫줄 노랑 핵심+검정 외곽선<br>
+          · 썸네일: 1200×900(4:3) 밝은 실사, 사진 비중 75% 안팎·제목 작게·패널 얇게, 안전영역 90~100px, 윗줄 흰색 훅+아랫줄 노랑 핵심+검정 외곽선<br>
           · 이미지: 브랜드·제품 글은 공식·실사만, AI티 나면 폐기 / 태그 7~11개 / 내부링크 OG 카드만
         </details>
       </div>
@@ -205,7 +205,7 @@
   </section>
 
   <section id="preview">
-    <div class="cardbox"><h3>① 커버 (1200×675) <button data-dl="cv_cover">PNG 다운로드</button></h3><canvas id="cv_cover" width="1200" height="675"></canvas></div>
+    <div class="cardbox"><h3>① 커버 (1200×900) <button data-dl="cv_cover">PNG 다운로드</button></h3><canvas id="cv_cover" width="1200" height="900"></canvas></div>
     <div class="cardbox" id="box_eff"><h3>② 효능 카드 (1080×1440) <button data-dl="cv_eff">PNG 다운로드</button></h3><canvas id="cv_eff" width="1080" height="1440"></canvas></div>
     <div class="cardbox" id="box_warn"><h3>③ 주의 카드 (1080×1440) <button data-dl="cv_warn">PNG 다운로드</button></h3><canvas id="cv_warn" width="1080" height="1440"></canvas></div>
     <div class="cardbox" id="box_intake"><h3>④ 섭취량 카드 (1080×1440) <button data-dl="cv_intake">PNG 다운로드</button></h3><canvas id="cv_intake" width="1080" height="1440"></canvas></div>
@@ -411,21 +411,21 @@ function drawCirclePhoto(ctx, img, cx, cy, r) {
 
 /* ---------- card renderers ---------- */
 function coverS1() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H);
   else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
-  const g = ctx.createLinearGradient(0, 0, 0, 360);
+  const g = ctx.createLinearGradient(0, 0, 0, 470);
   g.addColorStop(0, 'rgba(35,25,15,0.55)'); g.addColorStop(1, 'rgba(35,25,15,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 360);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 470);
   const title = $('f_coverTitle').value || $('f_topic').value;
   let size = 92; ctx.font = font(size);
   while (ctx.measureText(title).width > W - 120 && size > 34) { size -= 6; ctx.font = font(size); }
   ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
-  centerText(ctx, title, W / 2, 92 + size * 0.92, size, '#FFFFFF');
+  centerText(ctx, title, W / 2, 130 + size * 0.92, size, '#FFFFFF');
   ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
   const sub = $('f_coverSub').value;
   ctx.font = font(42); const tw = ctx.measureText(sub).width;
-  const bw = tw + 80, bh = 76, bx = (W - bw) / 2, by = 92 + size * 0.92 + 30;
+  const bw = tw + 80, bh = 76, bx = (W - bw) / 2, by = 130 + size * 0.92 + 34;
   ctx.fillStyle = BROWN_D; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
   centerText(ctx, sub, W / 2, by + 52, 42, '#FFFFFF');
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 14);
@@ -438,57 +438,57 @@ function effData() {
 }
 
 function coverS2() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 16);
-  centerText(ctx, '모카의 한입노트', W / 2, 172, 40, BROWN_D);
+  centerText(ctx, '모카의 한입노트', W / 2, 300, 40, BROWN_D);
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 140, 118, 48);
-  centerText(ctx, title, W / 2, 172 + s * 1.3, s, INK);
+  centerText(ctx, title, W / 2, 300 + s * 1.35, s, INK);
   const tw = Math.min(ctx.measureText(title).width, 340);
-  ctx.fillStyle = BROWN_D; ctx.fillRect((W - tw) / 2, 172 + s * 1.3 + 36, tw, 10);
-  centerText(ctx, $('f_coverSub').value, W / 2, 172 + s * 1.3 + 122, 38, GRAY, 600);
+  ctx.fillStyle = BROWN_D; ctx.fillRect((W - tw) / 2, 300 + s * 1.35 + 44, tw, 10);
+  centerText(ctx, $('f_coverSub').value, W / 2, 300 + s * 1.35 + 150, 38, GRAY, 600);
 }
 function coverS3() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
-  ctx.fillStyle = BROWN_D; ctx.fillRect(0, H - 150, W, 150);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, H - 190, W, 190);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(32, 600); ctx.fillStyle = 'rgba(255,255,255,0.88)';
-  ctx.fillText($('f_coverSub').value, 56, H - 102);
+  ctx.fillText($('f_coverSub').value, 56, H - 132);
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 112, 64, 38);
   ctx.font = font(s); ctx.fillStyle = '#FFF';
-  ctx.fillText(title, 56, H - 38);
+  ctx.fillText(title, 56, H - 52);
 }
 function coverS4() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
-  if (coverImg) drawPhotoRect(ctx, coverImg, 380, 0, 820, 675); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(380, 0, 820, 675); }
-  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 380, 675);
-  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, 14, 675);
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
+  if (coverImg) drawPhotoRect(ctx, coverImg, 380, 0, 820, 900); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(380, 0, 820, 900); }
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 380, 900);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, 14, 900);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(30); ctx.fillStyle = BROWN_D;
-  ctx.fillText('모카의 한입노트', 52, 148);
+  ctx.fillText('모카의 한입노트', 52, 200);
   const title = $('f_coverTitle').value || $('f_topic').value;
   ctx.font = font(58); ctx.fillStyle = INK;
-  wrapLines(ctx, title, 276).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 52, 240 + i * 72));
+  wrapLines(ctx, title, 276).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 52, 300 + i * 76));
   const sub = $('f_coverSub').value;
   ctx.font = font(30); const sw = ctx.measureText(sub).width;
-  ctx.fillStyle = BROWN_D; rr(ctx, 52, 486, sw + 44, 62, 31); ctx.fill();
-  ctx.fillStyle = '#FFF'; ctx.fillText(sub, 74, 528);
+  ctx.fillStyle = BROWN_D; rr(ctx, 52, 716, sw + 44, 62, 31); ctx.fill();
+  ctx.fillStyle = '#FFF'; ctx.fillText(sub, 74, 758);
 }
 function coverS5() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
-  if (coverImg) drawPhotoRect(ctx, coverImg, 48, 36, 1104, 492); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(48, 36, 1104, 492); }
-  ctx.strokeStyle = BROWN_D; ctx.lineWidth = 6; ctx.strokeRect(48, 36, 1104, 492);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 48, 36, 1104, 668); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(48, 36, 1104, 668); }
+  ctx.strokeStyle = BROWN_D; ctx.lineWidth = 6; ctx.strokeRect(48, 36, 1104, 668);
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 160, 66, 36);
-  centerText(ctx, title, W / 2, 606, s, INK);
-  centerText(ctx, $('f_coverSub').value, W / 2, 650, 32, GRAY, 600);
+  centerText(ctx, title, W / 2, 790, s, INK);
+  centerText(ctx, $('f_coverSub').value, W / 2, 838, 32, GRAY, 600);
 }
 function coverS6() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 140);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -503,19 +503,19 @@ function coverS6() {
   centerText(ctx, sub, W / 2, by + 52, 40, BROWN);
 }
 function coverS7() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
-  const g = ctx.createLinearGradient(0, 250, 0, 675);
+  const g = ctx.createLinearGradient(0, 400, 0, 900);
   g.addColorStop(0, 'rgba(20,12,6,0)'); g.addColorStop(1, 'rgba(20,12,6,0.82)');
-  ctx.fillStyle = g; ctx.fillRect(0, 250, W, 425);
-  ctx.fillStyle = BROWN_D; ctx.fillRect(56, 400, 10, 172);
+  ctx.fillStyle = g; ctx.fillRect(0, 400, W, 500);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(56, 596, 10, 204);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(34, 600); ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.fillText($('f_coverSub').value, 92, 442);
+  ctx.fillText($('f_coverSub').value, 92, 644);
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 190, 84, 42);
   ctx.font = font(s); ctx.fillStyle = '#FFF';
-  ctx.fillText(title, 92, 556);
+  ctx.fillText(title, 92, 788);
 }
 
 function drawVirus(ctx, cx, cy, r, color) {
@@ -546,26 +546,26 @@ function drawVirus(ctx, cx, cy, r, color) {
   ctx.restore();
 }
 function coverS8() {
-  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
+  const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 900;
   ctx.fillStyle = '#FFFBF0'; ctx.fillRect(0, 0, W, H);
   drawVirus(ctx, 138, 138, 62, '#43AA8B');
   drawVirus(ctx, 1066, 132, 56, '#F4845F');
-  drawVirus(ctx, 1096, 556, 30, '#43AA8B');
+  drawVirus(ctx, 1096, 770, 30, '#43AA8B');
   ctx.font = font(40); ctx.fillStyle = '#E14E38';
-  ctx.fillText('✦', 236, 108); ctx.fillText('✦', 936, 236); ctx.fillText('✦', 150, 470);
+  ctx.fillText('✦', 236, 108); ctx.fillText('✦', 936, 236); ctx.fillText('✦', 150, 650);
   centerText(ctx, '모카의 한입노트', W / 2, 108, 34, '#E14E38');
   const title = $('f_coverTitle').value || $('f_topic').value;
   const s = fitSize(ctx, title, W - 260, 118, 48);
-  ctx.save(); ctx.translate(W / 2, 330); ctx.rotate(-0.025);
+  ctx.save(); ctx.translate(W / 2, 450); ctx.rotate(-0.025);
   ctx.font = font(s); ctx.fillStyle = '#1D3557'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillText(title, 0, s * 0.36); ctx.restore();
   const sub = $('f_coverSub').value;
   ctx.font = font(38); const tw = ctx.measureText(sub).width;
   ctx.strokeStyle = '#FFE29A'; ctx.lineCap = 'round'; ctx.lineWidth = 46;
-  ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 18, 452); ctx.lineTo(W / 2 + tw / 2 + 18, 440); ctx.stroke();
-  centerText(ctx, sub, W / 2, 458, 48, '#1D3557');
+  ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 18, 612); ctx.lineTo(W / 2 + tw / 2 + 18, 600); ctx.stroke();
+  centerText(ctx, sub, W / 2, 618, 48, '#1D3557');
   ctx.font = font(30, 600); ctx.fillStyle = '#E14E38';
-  ctx.textAlign = 'center'; ctx.fillText('· · ·', W / 2, 580);
+  ctx.textAlign = 'center'; ctx.fillText('· · ·', W / 2, 800);
 }
 function renderCover() { [null, coverS1, coverS3, coverS4, coverS5, coverS6, coverS7, coverS8][coverStyleIdx()](); }
 
@@ -731,7 +731,7 @@ function buildPackage() {
   if (sel.pair) { L.push('[카드 ⑤ 궁합 카드]', '', `${n++}. 함께 먹으면 좋은 궁합`, pairs.map(p => `- ${p.name}: ${p.eff}`).join('\n'), ''); }
   L.push(`마무리: ${t}, 무리하지 않고 꾸준히 챙기는 게 중요해요. 몸 상태에 따라 개인차가 있을 수 있으니 참고로만 봐주세요.`, '');
   L.push('[태그]', tags.join(' '), '');
-  L.push('[v3 절대규칙 체크]', '- 분량: 공백 포함 1,600자 이내', '- 도입 5단(+출처), 도입 핵심 문장 연두 형광 1곳', '- 소제목: 100% 질문형 3개, 소제목 위 빈 줄 4줄·아래 사진 바로 배치', '- 한 줄 18~20자 수동 개행, 생각 단위 1~3줄, 빈 줄은 단위 사이 1줄·새 아이디어 3~4줄', '- 큰 빈 줄 뒤 볼드 리드 1줄 필수', '- 순서: 썸네일→도입→[소제목→사진→본문]×3→꿀팁 말풍선→본문→내부링크 3→여백 4줄→참고자료→태그', '- 썸네일: 1200×675 밝은 실사, 안전영역 90~100px, 윗줄 흰색 훅+아랫줄 노랑 핵심+검정 외곽선', '- 참고자료: 밑줄 인용구 + 불릿 4줄', '- 태그 7~11개, 내부링크는 OG 카드만', '- 이미지: 실사·공식 출처만, AI티 나면 폐기', '- 효능 단정 금지, 공식 출처로 팩트 확인', '');
+  L.push('[v3 절대규칙 체크]', '- 분량: 공백 포함 1,600자 이내', '- 도입 5단(+출처), 도입 핵심 문장 연두 형광 1곳', '- 소제목: 100% 질문형 3개, 소제목 위 빈 줄 4줄·아래 사진 바로 배치', '- 한 줄 18~20자 수동 개행, 생각 단위 1~3줄, 빈 줄은 단위 사이 1줄·새 아이디어 3~4줄', '- 큰 빈 줄 뒤 볼드 리드 1줄 필수', '- 순서: 썸네일→도입→[소제목→사진→본문]×3→꿀팁 말풍선→본문→내부링크 3→여백 4줄→참고자료→태그', '- 썸네일: 1200×900(4:3) 밝은 실사, 사진 비중 75% 안팎·제목 작게·패널 얇게, 안전영역 90~100px, 윗줄 흰색 훅+아랫줄 노랑 핵심+검정 외곽선', '- 참고자료: 밑줄 인용구 + 불릿 4줄', '- 태그 7~11개, 내부링크는 OG 카드만', '- 이미지: 실사·공식 출처만, AI티 나면 폐기', '- 효능 단정 금지, 공식 출처로 팩트 확인', '');
   const plan = window.igPlan ? igPlan() : ['cover', 'eff', 'intake', 'warn', 'pair'];
   const igNames = { cover: `커버 — ${q}`, eff: `효능 리스트 — ${effs.map(e => e.name).join(' · ')}`, intake: `섭취량 — ${$('f_intakeAdultLabel').value || '성인'} ${$('f_intakeAdult').value} / ${$('f_intakeKidLabel').value || '어린이'} ${$('f_intakeKid').value}`, warn: `주의 — ${warns.map(w => w.name).join(' · ')}`, cmp: `비교 — ${t} vs ${cmp}`, faq: 'FAQ — 자주 묻는 질문', pair: `궁합 — ${pairs.map(p => p.name).join(' · ')}` };
   L.push('[인스타 카드뉴스 패키지]', `카드 ${plan.length}장 (1080×1350, 위 미리보기에서 PNG로 저장)`);
@@ -826,7 +826,7 @@ function renderStyles() {
 const RULES_V3 = [
   { id:'hook', label:'제목 후킹 8점 이상', auto:true },
   { id:'tags', label:'태그 7~11개', auto:true },
-  { id:'cover', label:'썸네일 v3 규격 (1200×675·안전영역)', auto:true },
+  { id:'cover', label:'썸네일 v3 규격 (1200×900·4:3·안전영역)', auto:true },
   { id:'intro', label:'도입 5단(+출처) · 연두 형광 1곳' },
   { id:'lead', label:'큰 빈 줄 뒤 볼드 리드 배치' },
   { id:'rhythm', label:'빈 줄 리듬 · 한 줄 18~20자 개행' },
@@ -838,7 +838,7 @@ const RULES_V3 = [
   { id:'introCore', label:'도입 첫 화면 안에 핵심 결론·수치가 들어갔는가' },
   { id:'introHook', label:'도입 첫 화면에 강조(볼드·글자색·형광) 2곳 이상으로 시선을 잡았는가' },
   { id:'photoRead', label:'모든 사진이 썸네일 크기에서도 한눈에 소재로 읽히는가' },
-  { id:'coverSpec', label:'커버: 사진 비중 75% 안팎, 제목 글자 작게, 하단 패널 얇게 했는가' },
+  { id:'coverSpec', label:'커버(1200×900): 사진 비중 75% 안팎, 제목 글자 작게, 하단 패널 얇게 했는가' },
   { id:'cardSpec', label:'정보카드(1080×1440): 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
   { id:'thumbRep', label:'대표 이미지를 정보카드가 아닌 사진 커버로 지정했는가' },
 ];
