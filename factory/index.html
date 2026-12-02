@@ -206,12 +206,12 @@
 
   <section id="preview">
     <div class="cardbox"><h3>① 커버 (1200×675) <button data-dl="cv_cover">PNG 다운로드</button></h3><canvas id="cv_cover" width="1200" height="675"></canvas></div>
-    <div class="cardbox" id="box_eff"><h3>② 효능 카드 (1080×1080) <button data-dl="cv_eff">PNG 다운로드</button></h3><canvas id="cv_eff" width="1080" height="1080"></canvas></div>
-    <div class="cardbox" id="box_warn"><h3>③ 주의 카드 (1080×1080) <button data-dl="cv_warn">PNG 다운로드</button></h3><canvas id="cv_warn" width="1080" height="1080"></canvas></div>
-    <div class="cardbox" id="box_intake"><h3>④ 섭취량 카드 (1080×1080) <button data-dl="cv_intake">PNG 다운로드</button></h3><canvas id="cv_intake" width="1080" height="1080"></canvas></div>
-    <div class="cardbox" id="box_pair"><h3>⑤ 궁합 카드 (1080×1080) <button data-dl="cv_pair">PNG 다운로드</button></h3><canvas id="cv_pair" width="1080" height="1080"></canvas></div>
-    <div class="cardbox" id="box_cmp" style="display:none;"><h3>⑥ 비교 카드 (1080×1080) <button data-dl="cv_cmp">PNG 다운로드</button></h3><canvas id="cv_cmp" width="1080" height="1080"></canvas></div>
-    <div class="cardbox" id="box_faq" style="display:none;"><h3>⑦ FAQ 카드 (1080×1080) <button data-dl="cv_faq">PNG 다운로드</button></h3><canvas id="cv_faq" width="1080" height="1080"></canvas></div>
+    <div class="cardbox" id="box_eff"><h3>② 효능 카드 (1080×1350) <button data-dl="cv_eff">PNG 다운로드</button></h3><canvas id="cv_eff" width="1080" height="1350"></canvas></div>
+    <div class="cardbox" id="box_warn"><h3>③ 주의 카드 (1080×1350) <button data-dl="cv_warn">PNG 다운로드</button></h3><canvas id="cv_warn" width="1080" height="1350"></canvas></div>
+    <div class="cardbox" id="box_intake"><h3>④ 섭취량 카드 (1080×1350) <button data-dl="cv_intake">PNG 다운로드</button></h3><canvas id="cv_intake" width="1080" height="1350"></canvas></div>
+    <div class="cardbox" id="box_pair"><h3>⑤ 궁합 카드 (1080×1350) <button data-dl="cv_pair">PNG 다운로드</button></h3><canvas id="cv_pair" width="1080" height="1350"></canvas></div>
+    <div class="cardbox" id="box_cmp" style="display:none;"><h3>⑥ 비교 카드 (1080×1350) <button data-dl="cv_cmp">PNG 다운로드</button></h3><canvas id="cv_cmp" width="1080" height="1350"></canvas></div>
+    <div class="cardbox" id="box_faq" style="display:none;"><h3>⑦ FAQ 카드 (1080×1350) <button data-dl="cv_faq">PNG 다운로드</button></h3><canvas id="cv_faq" width="1080" height="1350"></canvas></div>
     <div class="cardbox">
       <h3>발행 패키지 (제목·원고 틀·태그) <button class="sub" id="btnCopy">전체 복사</button></h3>
       <textarea id="package" readonly></textarea>
@@ -570,17 +570,19 @@ function coverS8() {
 function renderCover() { [null, coverS1, coverS3, coverS4, coverS5, coverS6, coverS7, coverS8][coverStyleIdx()](); }
 
 function renderEff() {
-  const cv = $('cv_eff'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  const cv = $('cv_eff'), ctx = cv.getContext('2d'), W = 1080, H = 1350;
   cardBase(ctx, W, H);
   const items = effData();
   const bottom = headerBanner(ctx, `${$('f_topic').value} 효능 ${items.length}가지`, W);
-  let y = bottom + 92;
+  const nB = items.length, areaTopB = bottom + 30, areaBotB = H - 64;
+  const stepB = nB ? Math.min(248, (areaBotB - areaTopB + 8) / nB) : 248, bhB = stepB - 8;
+  let y = areaTopB + 62 + (nB ? Math.max(0, (areaBotB - areaTopB - (nB * stepB - 8)) / 2) : 0);
   items.forEach((it, idx) => {
     const [bg, deep] = BANDS[idx % BANDS.length];
     const first = idx === 0, last = idx === items.length - 1;
     ctx.fillStyle = bg;
     ctx.beginPath();
-    const bx = 64, by = y - 62, bw = W - 128, bh = 186;
+    const bx = 64, by = y - 62, bw = W - 128, bh = bhB;
     if (first && last) rr(ctx, bx, by, bw, bh, 28);
     else if (first) { ctx.moveTo(bx + 28, by); ctx.lineTo(bx + bw - 28, by); ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + 28); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + 28); ctx.quadraticCurveTo(bx, by, bx + 28, by); }
     else if (last) { ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + bh - 28); ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - 28, by + bh); ctx.lineTo(bx + 28, by + bh); ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - 28); ctx.closePath(); }
@@ -589,12 +591,12 @@ function renderEff() {
     ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 24, 50, 0, Math.PI * 2); ctx.fill();
     drawIcon(ctx, it.icon, 148, y + 24, 56, '#FFFFFF');
     ctx.strokeStyle = deep; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(224, y - 34); ctx.lineTo(224, y + 96); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.moveTo(224, y - 34); ctx.lineTo(224, y + bhB - 90); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = fontSerif(49);
     ctx.fillText(it.name, 252, y + 10);
     ctx.font = font(36, 600); ctx.fillStyle = '#5A4A3A';
     wrapLines(ctx, it.desc, W - 252 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 64 + j * 46));
-    y += 194;
+    y += stepB;
   });
 }
 function warnData() {
@@ -604,48 +606,50 @@ function warnData() {
 }
 const WARN_ICONS = ['drop', 'shield', 'heart'];
 function renderWarn() {
-  const cv = $('cv_warn'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  const cv = $('cv_warn'), ctx = cv.getContext('2d'), W = 1080, H = 1350;
   cardBase(ctx, W, H);
   const items = warnData();
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
-  let y = bottom + 108;
+  const nB = items.length, areaTopB = bottom + 46, areaBotB = H - 64;
+  const stepB = nB ? Math.min(252, (areaBotB - areaTopB + 10) / nB) : 252, bhB = stepB - 10;
+  let y = areaTopB + 62 + (nB ? Math.max(0, (areaBotB - areaTopB - (nB * stepB - 10)) / 2) : 0);
   items.forEach((it, idx) => {
     const [bg, deep] = BANDS[idx % BANDS.length];
-    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, 196, 24); ctx.fill();
+    ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, bhB, 24); ctx.fill();
     ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(148, y + 36, 50, 0, Math.PI * 2); ctx.fill();
     drawIcon(ctx, WARN_ICONS[idx % 3], 148, y + 36, 54, '#FFFFFF');
     ctx.strokeStyle = deep; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(224, y - 26); ctx.lineTo(224, y + 106); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.moveTo(224, y - 26); ctx.lineTo(224, y + bhB - 90); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.textAlign = 'left'; ctx.fillStyle = deep; ctx.font = fontSerif(49);
     ctx.fillText(it.name, 252, y + 18);
     ctx.font = font(36, 600); ctx.fillStyle = '#5A4A3A';
     wrapLines(ctx, it.desc, W - 252 - 60).slice(0, 2).forEach((ln, j) => ctx.fillText(ln, 252, y + 72 + j * 46));
-    y += 206;
+    y += stepB;
   });
 }
 </script>
 <script>
 function renderIntake() {
-  const cv = $('cv_intake'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  const cv = $('cv_intake'), ctx = cv.getContext('2d'), W = 1080, H = 1350;
   cardBase(ctx, W, H);
   const bottom = headerBanner(ctx, $('f_intakeTitle').value, W);
   const rows = [[$('f_intakeAdultLabel').value || '성인', $('f_intakeAdult').value], [$('f_intakeKidLabel').value || '어린이', $('f_intakeKid').value]];
-  let y = bottom + 78;
+  let y = bottom + 96;
   rows.forEach(([who, val]) => {
-    ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, 148, 28); ctx.fill();
-    ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, 148, 28); ctx.stroke();
-    ctx.fillStyle = BEIGE; ctx.font = font(44); const pw = Math.max(216, ctx.measureText(who).width + 64); rr(ctx, 96, y + 26, pw, 96, 48); ctx.fill();
-    centerText(ctx, who, 96 + pw / 2, y + 94, 44, BROWN);
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, 176, 28); ctx.fill();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, 176, 28); ctx.stroke();
+    ctx.fillStyle = BEIGE; ctx.font = font(44); const pw = Math.max(216, ctx.measureText(who).width + 64); rr(ctx, 96, y + 34, pw, 108, 48); ctx.fill();
+    centerText(ctx, who, 96 + pw / 2, y + 108, 44, BROWN);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(58);
-    ctx.fillText(val, 96 + pw + 44, y + 96);
-    y += 178;
+    ctx.fillText(val, 96 + pw + 44, y + 110);
+    y += 208;
   });
   const checks = $('f_intakeChecks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
-  y += 18;
-  ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, checks.length * 84 + 44, 28); ctx.fill();
-  ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, checks.length * 84 + 44, 28); ctx.stroke();
+  y += 30;
+  ctx.fillStyle = '#FFFFFF'; rr(ctx, 70, y, W - 140, checks.length * 104 + 52, 28); ctx.fill();
+  ctx.strokeStyle = LINE; ctx.lineWidth = 2; rr(ctx, 70, y, W - 140, checks.length * 104 + 52, 28); ctx.stroke();
   checks.forEach((c, i) => {
-    const cy = y + 64 + i * 84;
+    const cy = y + 76 + i * 104;
     ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(140, cy - 14, 30, 0, Math.PI * 2); ctx.fill();
     drawIcon(ctx, 'check', 140, cy - 14, 36, BROWN);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = font(44);
@@ -659,21 +663,21 @@ function pairData() {
   return names.map((n, i) => ({ name: n, eff: effs[i] })).filter(x => x.name);
 }
 function renderPair() {
-  const cv = $('cv_pair'), ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  const cv = $('cv_pair'), ctx = cv.getContext('2d'), W = 1080, H = 1350;
   cardBase(ctx, W, H);
   const bottom = headerBanner(ctx, '함께 먹으면 좋은 궁합', W);
   const items = pairData();
-  const cy = bottom + 300, xs = [200, 540, 880];
+  const cy = bottom + Math.round((H - bottom) * 0.46), xs = [200, 540, 880];
   items.forEach((it, i) => {
     const x = xs[i];
-    if (pairImgs[i]) drawCirclePhoto(ctx, pairImgs[i], x, cy, 148);
+    if (pairImgs[i]) drawCirclePhoto(ctx, pairImgs[i], x, cy, 160);
     else {
-      ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(x, cy, 148, 0, Math.PI * 2); ctx.fill();
-      drawIcon(ctx, 'leaf', x, cy, 130, BROWN);
+      ctx.fillStyle = BEIGE; ctx.beginPath(); ctx.arc(x, cy, 160, 0, Math.PI * 2); ctx.fill();
+      drawIcon(ctx, 'leaf', x, cy, 140, BROWN);
     }
-    centerText(ctx, it.name, x, cy + 248, 56, INK);
+    centerText(ctx, it.name, x, cy + 268, 56, INK);
     ctx.font = font(35, 600); ctx.fillStyle = GRAY;
-    it.eff.split('·').map(s => s.trim()).filter(Boolean).slice(0, 2).forEach((ln, j) => centerText(ctx, ln, x, cy + 308 + j * 48, 35, GRAY, 600));
+    it.eff.split('·').map(s => s.trim()).filter(Boolean).slice(0, 2).forEach((ln, j) => centerText(ctx, ln, x, cy + 330 + j * 48, 35, GRAY, 600));
   });
   centerText(ctx, `${$('f_topic').value}와 함께 챙기면 좋아요`, W / 2, H - 70, 36, GRAY, 600);
 }
@@ -835,7 +839,7 @@ const RULES_V3 = [
   { id:'introHook', label:'도입 첫 화면에 강조(볼드·글자색·형광) 2곳 이상으로 시선을 잡았는가' },
   { id:'photoRead', label:'모든 사진이 썸네일 크기에서도 한눈에 소재로 읽히는가' },
   { id:'coverSpec', label:'커버: 사진 비중 75% 안팎, 제목 글자 작게, 하단 패널 얇게 했는가' },
-  { id:'cardSpec', label:'정보카드: 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
+  { id:'cardSpec', label:'정보카드(1080×1350): 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
   { id:'thumbRep', label:'대표 이미지를 정보카드가 아닌 사진 커버로 지정했는가' },
 ];
 function ruleChecked(r) {
@@ -1142,7 +1146,7 @@ document.querySelectorAll('.cfg').forEach(el => el.addEventListener('change', re
 
 function renderCmp() {
   const cv = $('cv_cmp'); if (!cv) return;
-  const ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  const ctx = cv.getContext('2d'), W = 1080, H = 1350;
   cardBase(ctx, W, H);
   const t = $('f_topic').value.trim(), cmp = $('f_compare').value.trim() || '비교 대상';
   const bottom = headerBanner(ctx, `${t} vs ${cmp}`, W);
@@ -1151,18 +1155,18 @@ function renderCmp() {
     ctx.font = font(38, 600); ctx.fillStyle = GRAY; ctx.textAlign = 'left'; ctx.fillText(c.label, 90, y);
     ctx.font = font(54); ctx.fillStyle = INK; ctx.fillText(`${t} ${c.a}`, 90, y + 78);
     ctx.font = font(46, 600); ctx.fillStyle = GRAY; ctx.fillText(`${cmp} ${c.b}`, 90, y + 140);
-    y += 268;
+    y += 292;
     ctx.fillStyle = LINE; ctx.fillRect(90, y - 66, W - 180, 2);
   });
 }
 function renderFaq() {
   const cv = $('cv_faq'); if (!cv) return;
-  const ctx = cv.getContext('2d'), W = 1080, H = 1080;
+  const ctx = cv.getContext('2d'), W = 1080, H = 1350;
   cardBase(ctx, W, H);
   const bottom = headerBanner(ctx, '자주 묻는 질문', W);
   const faqs = $('f_faq').value.split('\n').map(s => s.trim()).filter(Boolean)
     .map(s => { const [a, b] = s.split('|'); return { q: (a || '').trim(), a: (b || '').trim() }; }).filter(x => x.q).slice(0, 3);
-  let y = bottom + 96;
+  let y = bottom + 120;
   faqs.forEach(f => {
     ctx.font = font(46); ctx.fillStyle = BROWN_D; ctx.textAlign = 'left';
     const ql = wrapLines(ctx, f.q, 800).slice(0, 2);
@@ -1171,8 +1175,8 @@ function renderFaq() {
     y += ql.length * 58 + 18;
     ctx.font = font(37, 500); ctx.fillStyle = GRAY;
     const al = wrapLines(ctx, f.a, 822).slice(0, 3);
-    al.forEach((ln, j) => ctx.fillText(ln, 168, y + j * 50));
-    y += al.length * 50 + 56;
+    al.forEach((ln, j) => ctx.fillText(ln, 168, y + j * 54));
+    y += al.length * 54 + 72;
   });
 }
 applyConfig();
