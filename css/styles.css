@@ -918,9 +918,10 @@ body.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
   padding: 8px 16px calc(20px + env(safe-area-inset-bottom, 0px));
   transform: translateY(102%);
   transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
 }
 
-body.sheet-open .sheet { transform: translateY(0); }
+body.sheet-open .sheet { transform: translateY(0); pointer-events: auto; }
 
 .sheet-grip {
   width: 42px;
@@ -1649,7 +1650,7 @@ body.sheet-open .sheet { transform: translateY(0); }
     border-bottom: 1px solid rgba(226, 184, 87, 0.28);
     transition: transform 0.26s ease, opacity 0.26s ease;
   }
-  body.sheet-open .sheet { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  body.sheet-open .sheet { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
   .sheet-grip { display: none; }
   .tab { flex: 0 0 160px; }
 }
