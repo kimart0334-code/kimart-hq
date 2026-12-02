@@ -690,6 +690,9 @@
         '<div class="sheet-goal">' + item.goal + '</div></div>';
     }
 
+    /* custom blocks (체험단 KPI 상세 등) */
+    if (item.blocks) html += item.blocks;
+
     /* roster (ready room) */
     if (item.roster) {
       html += '<div class="sheet-sec"><div class="hud-label">ROSTER · 요원</div>';
@@ -831,14 +834,23 @@
 
     const kpi = $('#expKpi');
     if (kpi) {
-      kpi.innerHTML = (exp.kpi || []).map((k) =>
-        '<div class="exp-kpi' + (k.tone ? ' tone-' + k.tone : '') + '">' +
-        '<div class="ek-label">' + esc(k.label) + '</div>' +
-        '<div class="ek-value">' + esc(k.value) +
-        (k.unit ? '<small>' + esc(k.unit) + '</small>' : '') + '</div>' +
-        (k.sub ? '<div class="ek-sub">' + esc(k.sub) + '</div>' : '') +
-        '</div>'
-      ).join('');
+      kpi.innerHTML = (exp.kpi || []).map((k) => {
+        let value = k.value;
+        if (k.key === 'apps' && exp.applications) value = String(exp.applications.length);
+        if (k.key === 'wins' && exp.wins) value = String(exp.wins.length);
+        if (k.key === 'reviews' && exp.reviews) value = (exp.reviews.waiting || []).length + ' / ' + (exp.reviews.done || []).length;
+        return (
+          '<button type="button" class="exp-kpi' + (k.tone ? ' tone-' + k.tone : '') + '"' +
+          (k.key ? ' data-exp-kpi="' + k.key + '"' : '') +
+          ' aria-label="' + esc(k.label) + ' 상세 보기">' +
+          '<span class="ek-top"><span class="ek-label">' + esc(k.label) + '</span>' +
+          '<span class="ek-more">상세 ▸</span></span>' +
+          '<span class="ek-value">' + esc(value) +
+          (k.unit ? '<small>' + esc(k.unit) + '</small>' : '') + '</span>' +
+          (k.sub ? '<span class="ek-sub">' + esc(k.sub) + '</span>' : '') +
+          '</button>'
+        );
+      }).join('');
     }
 
     const routine = $('#expRoutine');
@@ -894,6 +906,238 @@
       note.textContent = exp.note || '';
       note.hidden = !exp.note;
     }
+  }
+
+  /* ---------- 체험단 KPI 상세 바텀시트 ---------- */
+  function expChannelTone(ch) {
+    return /체험/.test(String(ch)) ? 'gold' : 'cyan';
+  }
+
+  function expStatusTone(status) {
+    if (status === '당첨') return 'gold';
+    if (status === '제출 미확정') return 'warn';
+    if (status === '미당첨') return '';
+    return 'ok';
+  }
+
+  function openExpApps() {
+    const exp = HQ_EXPERIENCE;
+    const apps = exp.applications || [];
+    const trials = apps.filter((a) => expChannelTone(a.channel) === 'gold').length;
+    const surveys = apps.length - trials;
+
+    let html = '';
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">SUMMARY · 집계</div>' +
+      '<div class="exp-mini-grid">' +
+      '<div class="exp-mini"><span>총 신청</span><b>' + apps.length + '</b><small>건</small></div>' +
+      '<div class="exp-mini"><span>설문·퀴즈</span><b>' + surveys + '</b><small>건</small></div>' +
+      '<div class="exp-mini"><span>체험단</span><b>' + trials + '</b><small>건</small></div>' +
+      '</div></div>';
+
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">LIST · 최신순 ' + apps.length + '건</div>' +
+      (apps.length
+        ? '<div class="exp-detail-scroll">' +
+          apps
+            .map(
+              (a) =>
+                '<div class="exp-drow">' +
+                '<div class="edr-top">' +
+                '<span class="edr-date">' + esc(a.date) + '</span>' +
+                '<span class="edr-ch ' + expChannelTone(a.channel) + '">' + esc(a.channel) + '</span>' +
+                '<span class="ei-badge ' + expStatusTone(a.status) + '">' + esc(a.status) + '</span>' +
+                '</div>' +
+                '<div class="edr-title">' + esc(a.title) + '</div>' +
+                '<div class="edr-meta"><span>🎁 ' + esc(a.prize) + '</span>' +
+                '<span>📅 ' + esc(a.resultDate) + '</span></div>' +
+                '</div>'
+            )
+            .join('') +
+          '</div>'
+        : '<div class="exp-empty">신청 내역이 없습니다</div>') +
+      '</div>';
+
+    if (exp.note) html += '<div class="exp-detail-note">' + esc(exp.note) + '</div>';
+
+    openSheet(
+      {
+        id: 'exp-apps',
+        code: 'EXP-01',
+        name: '누적 신청 내역',
+        en: 'Applications · ' + apps.length,
+        status: '집계 중',
+        summary: '최신순 전체 신청 · 위아래로 스크롤해서 확인',
+        blocks: html
+      },
+      'exp'
+    );
+  }
+
+  function openExpWins() {
+    const exp = HQ_EXPERIENCE;
+    const wins = exp.wins || [];
+    const pending = exp.winsPending || [];
+
+    let html = '';
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">WON · 당첨 ' + wins.length + '건</div>' +
+      (wins.length
+        ? wins
+            .map(
+              (w) =>
+                '<div class="exp-wincard">' +
+                '<div class="ewc-top"><span class="edr-ch gold">' + esc(w.channel) + '</span>' +
+                '<span class="ei-badge gold">당첨</span></div>' +
+                '<div class="ewc-title">' + esc(w.title) + '</div>' +
+                '<div class="ewc-rows">' +
+                '<div><span>당첨 확인</span><b>' + esc(w.wonAt) + '</b></div>' +
+                '<div><span>출고</span><b>' + esc(w.ship) + '</b></div>' +
+                '<div><span>수령</span><b>' + esc(w.receipt) + '</b></div>' +
+                '<div><span>리뷰</span><b>' + esc(w.review) + '</b></div>' +
+                '</div>' +
+                '<div class="ewc-next">→ ' + esc(w.next) + '</div>' +
+                '</div>'
+            )
+            .join('')
+        : '<div class="exp-empty">진행 중인 당첨이 없습니다</div>') +
+      '</div>';
+
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">WATCH · 발표 대기 ' + pending.length + '건</div>' +
+      (pending.length
+        ? pending
+            .map(
+              (p) =>
+                '<div class="exp-drow">' +
+                '<div class="edr-top"><span class="edr-ch cyan">' + esc(p.channel) + '</span>' +
+                '<span class="ei-badge cyan">발표 대기</span></div>' +
+                '<div class="edr-title">' + esc(p.title) + '</div>' +
+                '<div class="edr-meta"><span>📅 ' + esc(p.when) + '</span></div>' +
+                '</div>'
+            )
+            .join('')
+        : '<div class="exp-empty">발표를 기다리는 건이 없습니다</div>') +
+      '</div>';
+
+    openSheet(
+      {
+        id: 'exp-wins',
+        code: 'EXP-02',
+        name: '당첨 · 수령 현황',
+        en: 'Wins · ' + wins.length,
+        status: '진행 중',
+        summary: '당첨 ' + wins.length + '건 · 출고·수령·리뷰 상태 추적',
+        blocks: html
+      },
+      'exp'
+    );
+  }
+
+  function openExpReviews() {
+    const exp = HQ_EXPERIENCE;
+    const rev = exp.reviews || { waiting: [], done: [], guide: [] };
+    const waiting = rev.waiting || [];
+    const done = rev.done || [];
+
+    let html = '';
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">TO WRITE · 리뷰 대기 ' + waiting.length + '건</div>' +
+      (waiting.length
+        ? waiting
+            .map(
+              (r) =>
+                '<div class="exp-drow">' +
+                '<div class="edr-top"><span class="edr-ch gold">' + esc(r.channel) + '</span>' +
+                '<span class="ei-badge warn">리뷰 대기</span></div>' +
+                '<div class="edr-title">' + esc(r.title) + '</div>' +
+                '<div class="edr-meta"><span>📦 ' + esc(r.when) + '</span><span>🗓 ' + esc(r.due) + '</span></div>' +
+                '</div>'
+            )
+            .join('')
+        : '<div class="exp-empty">지금 작성할 리뷰가 없습니다</div>') +
+      '</div>';
+
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">DONE · 리뷰 완료 ' + done.length + '건</div>' +
+      (done.length
+        ? done
+            .map(
+              (r) =>
+                '<div class="exp-drow">' +
+                '<div class="edr-top"><span class="edr-ch">' + esc(r.channel) + '</span>' +
+                '<span class="ei-badge ok">리뷰 완료</span></div>' +
+                '<div class="edr-title">' + esc(r.title) + '</div>' +
+                '<div class="edr-meta"><span>🗓 ' + esc(r.when) + '</span></div>' +
+                '</div>'
+            )
+            .join('')
+        : '<div class="exp-empty">리뷰를 완료하면 여기에 기록됩니다</div>') +
+      '</div>';
+
+    if (rev.guide && rev.guide.length) {
+      html +=
+        '<div class="sheet-sec"><div class="hud-label">RULE · 리뷰 작성 조건</div>' +
+        '<ul class="exp-guide">' +
+        rev.guide.map((g) => '<li>' + esc(g) + '</li>').join('') +
+        '</ul></div>';
+    }
+
+    openSheet(
+      {
+        id: 'exp-reviews',
+        code: 'EXP-03',
+        name: '리뷰 대기 · 완료',
+        en: 'Reviews · ' + waiting.length + ' / ' + done.length,
+        status: '진행 중',
+        summary: '대기 ' + waiting.length + '건 · 완료 ' + done.length + '건',
+        blocks: html
+      },
+      'exp'
+    );
+  }
+
+  function openExpPoints() {
+    const exp = HQ_EXPERIENCE;
+    const pts = exp.points || { total: '0', rows: [], note: '' };
+    const rows = pts.rows || [];
+
+    let html = '';
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">BALANCE · 적립 누계</div>' +
+      '<div class="exp-mini-grid" style="grid-template-columns:1fr">' +
+      '<div class="exp-mini"><span>합산 누계</span><b>' + esc(pts.total) + '</b><small>원</small></div>' +
+      '</div></div>';
+
+    html +=
+      '<div class="sheet-sec"><div class="hud-label">DETAIL · 출처별</div>' +
+      '<div style="display:flex;flex-direction:column;gap:7px">' +
+      rows
+        .map(
+          (r) =>
+            '<div class="exp-prow ' + (r.tone || '') + '">' +
+            '<div><div class="ep-name">' + esc(r.name) + '</div>' +
+            '<span class="ep-note">' + esc(r.note) + '</span></div>' +
+            '<div class="ep-amount">' + esc(r.amount) + '</div>' +
+            '</div>'
+        )
+        .join('') +
+      '</div></div>';
+
+    if (pts.note) html += '<div class="exp-detail-note">' + esc(pts.note) + '</div>';
+
+    openSheet(
+      {
+        id: 'exp-points',
+        code: 'EXP-04',
+        name: '포인트 적립 내역',
+        en: 'Points · ' + pts.total + ' KRW',
+        status: '집계 중',
+        summary: '쿠파스 누계 ' + pts.total + '원 · 외부 체험단 플랫폼은 연동 대기 0원',
+        blocks: html
+      },
+      'exp'
+    );
   }
 
   /* ---------- view switching ---------- */
@@ -958,6 +1202,19 @@
     document.querySelectorAll('.tab').forEach((t) => {
       t.addEventListener('click', () => switchView(t.dataset.view));
     });
+
+    const expKpiWrap = $('#expKpi');
+    if (expKpiWrap) {
+      expKpiWrap.addEventListener('click', (e) => {
+        const card = e.target.closest ? e.target.closest('[data-exp-kpi]') : null;
+        if (!card) return;
+        const kind = card.getAttribute('data-exp-kpi');
+        if (kind === 'apps') openExpApps();
+        else if (kind === 'wins') openExpWins();
+        else if (kind === 'reviews') openExpReviews();
+        else if (kind === 'points') openExpPoints();
+      });
+    }
 
     const backdrop = $('.sheet-backdrop');
     if (backdrop) backdrop.addEventListener('click', () => closeSheet(false));

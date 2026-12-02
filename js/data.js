@@ -118,23 +118,26 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/2 06:00 기준',
+  updated: '12/2 09:20 기준',
   kpi: [
     {
+      key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '21',
+      value: '25',
       unit: '건',
-      sub: '이번 주 +14건 · 목록 생략',
+      sub: '이번 주 +21건 · 설문 23 · 체험단 2',
       tone: 'cyan'
     },
     {
+      key: 'wins',
       label: '당첨 (진행 중)',
       value: '1',
       unit: '건',
-      sub: '카카오 제주 콜드브루',
+      sub: '카카오 제주 콜드브루 · 12/2 출고',
       tone: 'gold'
     },
     {
+      key: 'reviews',
       label: '리뷰 대기 / 완료',
       value: '1 / 0',
       unit: '',
@@ -142,6 +145,7 @@ const HQ_EXPERIENCE = {
       tone: 'warn'
     },
     {
+      key: 'points',
       label: '포인트 적립 누계',
       value: '5,857',
       unit: '원',
@@ -149,6 +153,77 @@ const HQ_EXPERIENCE = {
       tone: 'ok'
     }
   ],
+  /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
+     개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
+  applications: [
+    { date: '12-01', channel: '공공 설문', title: '인천항만공사 · 2026년 홈페이지 이용자 만족도 조사', prize: '스타벅스 커피 기프티콘 200명', resultDate: '12/17 일괄발송', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '인천국제공항공사 · 2027년 사회공헌 전략 대국민 설문조사', prize: '1만원 상당 기프티콘 300명', resultDate: '12월 중', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '온라인행정심판 · 2026년 이용자 만족도 조사', prize: '1만원 상당 모바일 기프티콘 100명', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '국립중앙도서관 · 2026 하반기 대표 누리집 만족도 설문', prize: '커피 기프티콘 100명', resultDate: '12/14', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '정책브리핑(문체부) · 뉴스레터 구독 + 만족도 이벤트', prize: '5만원 10명 · 2만원 80명 · 커피 200명', resultDate: '12/09', status: '응모 완료' },
+    { date: '12-01', channel: '공공 설문', title: '경기관광공사 · 경기관광 플랫폼 이용 만족도 조사', prize: '여기어때 5만원 50명 · 컴포즈커피 500명', resultDate: '12/09', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '옥천군 · 관광브랜드 개발을 위한 의견 수렴', prize: '아메리카노 200명', resultDate: '미확인', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '행정안전부 가뭄정보포털 · 이용자 만족도 조사', prize: '버즈4 프로 1명 · 에어팟5 2명 · 스타벅스 1만원 100명', resultDate: '12/14', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '강서구 · 2026 SNS 만족도 조사 이벤트', prize: '커피 기프티콘 150명', resultDate: '12/17', status: '제출 완료' },
+    { date: '12-01', channel: '공공 퀴즈', title: '정보통신정책연구원 · 인공지능 윤리 소통채널 퀴즈', prize: '올리브영·네이버페이 1만원 200명', resultDate: '12/08', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '보건복지부 · 신청주의 개선 정책 브랜드 명칭 공모', prize: '3만원 100명', resultDate: '미확인', status: '응모 완료' },
+    { date: '12-01', channel: '공공 설문', title: '전쟁기념관 · 2026 독자 의견 설문조사', prize: '배달의민족 5만원 10명', resultDate: '미확인', status: '제출 완료' },
+    { date: '12-01', channel: '공공 퀴즈', title: '광산구 · 지속가능 일자리 시민참여 정책 퀴즈', prize: '1만원 교환권 200명', resultDate: '미확인', status: '제출 완료' },
+    { date: '12-01', channel: '공공 설문', title: '서초구 · 2026 서초 10대 뉴스 투표', prize: '커피 기프티콘 300명', resultDate: '12/18', status: '제출 미확정' },
+    { date: '12-01', channel: '공공 설문', title: 'EBS · 2026 고객만족도 설문조사 이벤트', prize: '네이버페이 5,000원 400명', resultDate: '2027-01-13~19', status: '제출 완료' },
+    { date: '11-30', channel: '공공 설문', title: '원주시 · 2026년 누리집 만족도 설문조사', prize: '커피 기프티콘 50명', resultDate: '12/15', status: '제출 완료' },
+    { date: '11-30', channel: '공공 설문', title: '울산광역시 · 2026 시정 베스트5 시민 설문조사', prize: '모바일 상품권 100명', resultDate: '12/16 예정', status: '제출 완료' },
+    { date: '11-30', channel: '공공 설문', title: '대구도시개발공사 · 청아람 소식지 만족도 조사', prize: '1만원 상당 기프티콘 100명', resultDate: '홈페이지 공지', status: '제출 완료' },
+    { date: '11-30', channel: '공공 설문', title: '산림청 · 2026 I LOVE WOOD 대국민 설문조사', prize: 'GS25 모바일 상품권 5,000원 100명', resultDate: '별도 공지', status: '제출 완료' },
+    { date: '11-30', channel: '공공 퀴즈', title: '성평등가족부 · 11월 청소년 아르바이트 퀴즈', prize: '커피&제과 1만원 10명 · 제과 5천원 80명', resultDate: '12/04', status: '제출 완료' },
+    { date: '11-30', channel: '공공 퀴즈', title: '보건복지데이터포털 · 11월 퀴즈 이벤트', prize: '커피 기프티콘 100명', resultDate: '12/11', status: '제출 완료' },
+    { date: '11-27', channel: '체험단', title: '카카오 선물하기 체험단 · 제주 콜드브루 더치커피 500ml × 2병', prize: '본품 무료 (5명 모집)', resultDate: '11/30 발표', status: '당첨' },
+    { date: '11-26', channel: '공공 퀴즈', title: '포천시 · 공공기관 캐릭터 퀴즈', prize: '올리브영 1만원권 100명', resultDate: '12/01 → 12/02 재확인', status: '제출 완료' },
+    { date: '11-26', channel: '공공 퀴즈', title: '행정안전부 · 지진안전 11월 퀴즈', prize: '경품 미확인', resultDate: '12/04', status: '제출 완료' },
+    { date: '11-07', channel: '체험단', title: '네이버 무료체험 · 배드스킨 콜라겐 3X 액티브 캡슐 앰플 30ml', prize: '본품 무료 (24,900원 상당 · 50명 모집)', resultDate: '11/17 발표', status: '미당첨' }
+  ],
+  /* 진행 중 당첨 건 */
+  wins: [
+    {
+      channel: '카카오 선물하기 체험단',
+      title: '제주 콜드브루 더치커피 500ml × 2병',
+      wonAt: '11/30 확인',
+      ship: '12/2 출고 예정',
+      receipt: '배송 추적 대기 (출고 후 확인)',
+      review: '리뷰 대기 — 수령 후 작성',
+      next: '수령하면 모카 후기 글 작성으로 연결'
+    }
+  ],
+  winsPending: [
+    { channel: '공공 퀴즈', title: '포천시 · 공공기관 캐릭터 퀴즈 (올리브영 1만원 100명)', when: '12/01 발표 → 12/02 14:00 재확인' },
+    { channel: '공공 퀴즈', title: '행정안전부 · 지진안전 11월 퀴즈', when: '12/04 발표 예정' }
+  ],
+  /* 리뷰 대기 / 완료 */
+  reviews: {
+    waiting: [
+      {
+        channel: '카카오 체험단',
+        title: '제주 콜드브루 더치커피 500ml × 2병',
+        when: '12/2 출고 → 수령 후 작성',
+        due: '수령 후 상품 안내문에 적힌 기간 내'
+      }
+    ],
+    done: [],
+    guide: [
+      '카카오 체험단은 수령 후 정해진 기간 안에 후기를 남겨야 합니다. 기한을 넘기면 이후 체험단 신청이 제한될 수 있어요.',
+      '정확한 마감일은 상품과 함께 오는 안내문에서 확인하고, 수령 즉시 대장에 날짜를 적어 둡니다.',
+      '공공 설문·퀴즈는 당첨 시 기프티콘 발송만 있고 후기 작성 의무는 없습니다.'
+    ]
+  },
+  /* 포인트 적립 누계 */
+  points: {
+    total: '5,857',
+    rows: [
+      { name: '쿠파스', amount: '5,857원', note: '누계 적립 (출금 가능분은 사이트에서 확인)', tone: 'ok' },
+      { name: '외부 체험단 플랫폼', amount: '0원', note: '레뷰·강남맛집 등 계정 미연결 — 연동 대기 중', tone: 'warn' }
+    ],
+    note: '외부 체험단 계정을 연결하면 사이트별 잔액을 합산해 이 카드에 반영합니다.'
+  },
   routine: [
     { t: '08:00', name: '출석체크 적립', tone: 'ok' },
     { t: '월·수·금 14:00', name: '카카오 체험단 신청', tone: 'gold' },
