@@ -645,6 +645,41 @@
     }
   }
 
+  /* ---------- IT division (테디 게임·IT 축) ---------- */
+  function renderIT() {
+    if (typeof IT_DIVISION === 'undefined') return;
+
+    const grid = $('#itGrid');
+    if (grid) {
+      grid.innerHTML =
+        stat('개설', IT_DIVISION.opened.slice(5).replace('-', '/'), '') +
+        stat('소재 카테고리', IT_DIVISION.categories.length, '종') +
+        stat('완료', IT_DIVISION.items.filter((i) => i.state === 'done').length, '건') +
+        stat('예정', IT_DIVISION.items.filter((i) => i.state === 'next').length, '건');
+    }
+
+    const list = $('#itList');
+    if (list) {
+      list.innerHTML = IT_DIVISION.items
+        .map((i) => {
+          const chip =
+            i.state === 'done'
+              ? '<span class="chip ok">완료</span>'
+              : '<span class="chip warn">예정</span>';
+          return (
+            '<div class="tl-item">' +
+            '<div class="tl-top"><span class="tl-title">' + i.title + '</span></div>' +
+            '<div class="tl-meta">' +
+            chip +
+            '<span class="chip cyan">' + i.label + '</span>' +
+            (i.note ? '<span class="tl-note">' + i.note + '</span>' : '') +
+            '</div></div>'
+          );
+        })
+        .join('');
+    }
+  }
+
   /* ---------- detail sheet ---------- */
   let sheetOpen = false;
   let lastFocus = null;
@@ -1151,8 +1186,8 @@
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     if (name === 'schedule') renderSchedule();
-    if (name === 'lounge') renderLounge();
     if (name === 'exp') renderExperience();
+    if (name === 'it') renderIT();
   }
 
   /* ---------- PWA ---------- */
@@ -1196,8 +1231,8 @@
     renderCards();
     renderNextOp();
     renderSchedule();
-    renderLounge();
     renderExperience();
+    renderIT();
 
     document.querySelectorAll('.tab').forEach((t) => {
       t.addEventListener('click', () => switchView(t.dataset.view));
@@ -1230,9 +1265,9 @@
     // keep "next operation" fresh
     setInterval(renderNextOp, 60000);
 
-    // manifest shortcuts (#schedule / #lounge / #exp)
+    // manifest shortcuts (#schedule / #exp / #it)
     const hash = (location.hash || '').replace('#', '');
-    if (hash === 'schedule' || hash === 'lounge' || hash === 'exp') switchView(hash);
+    if (hash === 'schedule' || hash === 'exp' || hash === 'it') switchView(hash);
 
     const todoBtn = $('#todayTodoBtn');
     if (todoBtn) {

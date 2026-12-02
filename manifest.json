@@ -1,7 +1,7 @@
 {
   "name": "KIMART HQ · CLASSIFIED OPS",
   "short_name": "KIMART HQ",
-  "description": "걱정본부 통합 작전 상황실 — 5개 작전 국, 에이전트 대기실, 요원 휴게실, 매일 자동 가동 스케줄",
+  "description": "걱정본부 통합 작전 상황실 — 5개 작전 국, 에이전트 대기실, IT 사업부, 매일 자동 가동 스케줄",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -38,9 +38,9 @@
       "url": "./index.html#schedule"
     },
     {
-      "name": "요원 휴게실",
-      "short_name": "휴게실",
-      "url": "./index.html#lounge"
+      "name": "IT 사업부",
+      "short_name": "IT 사업부",
+      "url": "./index.html#it"
     }
   ]
 }
