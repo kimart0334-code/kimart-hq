@@ -418,16 +418,16 @@ function coverS1() {
   g.addColorStop(0, 'rgba(35,25,15,0.55)'); g.addColorStop(1, 'rgba(35,25,15,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, 360);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  let size = 118; ctx.font = font(size);
-  while (ctx.measureText(title).width > W - 120 && size > 40) { size -= 6; ctx.font = font(size); }
+  let size = 92; ctx.font = font(size);
+  while (ctx.measureText(title).width > W - 120 && size > 34) { size -= 6; ctx.font = font(size); }
   ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
   centerText(ctx, title, W / 2, 92 + size * 0.92, size, '#FFFFFF');
   ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
   const sub = $('f_coverSub').value;
-  ctx.font = font(54); const tw = ctx.measureText(sub).width;
-  const bw = tw + 96, bh = 96, bx = (W - bw) / 2, by = 92 + size * 0.92 + 34;
+  ctx.font = font(42); const tw = ctx.measureText(sub).width;
+  const bw = tw + 80, bh = 76, bx = (W - bw) / 2, by = 92 + size * 0.92 + 30;
   ctx.fillStyle = BROWN_D; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-  centerText(ctx, sub, W / 2, by + 66, 54, '#FFFFFF');
+  centerText(ctx, sub, W / 2, by + 52, 42, '#FFFFFF');
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 14);
 }
 function effData() {
@@ -443,64 +443,64 @@ function coverS2() {
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 16);
   centerText(ctx, '모카의 한입노트', W / 2, 172, 40, BROWN_D);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 140, 150, 60);
+  const s = fitSize(ctx, title, W - 140, 118, 48);
   centerText(ctx, title, W / 2, 172 + s * 1.3, s, INK);
   const tw = Math.min(ctx.measureText(title).width, 340);
   ctx.fillStyle = BROWN_D; ctx.fillRect((W - tw) / 2, 172 + s * 1.3 + 36, tw, 10);
-  centerText(ctx, $('f_coverSub').value, W / 2, 172 + s * 1.3 + 122, 46, GRAY, 600);
+  centerText(ctx, $('f_coverSub').value, W / 2, 172 + s * 1.3 + 122, 38, GRAY, 600);
 }
 function coverS3() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
-  ctx.fillStyle = BROWN_D; ctx.fillRect(0, H - 190, W, 190);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, H - 150, W, 150);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(38, 600); ctx.fillStyle = 'rgba(255,255,255,0.88)';
-  ctx.fillText($('f_coverSub').value, 56, H - 132);
+  ctx.font = font(32, 600); ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.fillText($('f_coverSub').value, 56, H - 102);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 112, 80, 46);
+  const s = fitSize(ctx, title, W - 112, 64, 38);
   ctx.font = font(s); ctx.fillStyle = '#FFF';
   ctx.fillText(title, 56, H - 38);
 }
 function coverS4() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
-  if (coverImg) drawPhotoRect(ctx, coverImg, 460, 0, 740, 675); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(460, 0, 740, 675); }
-  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 460, 675);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 380, 0, 820, 675); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(380, 0, 820, 675); }
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 380, 675);
   ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, 14, 675);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(34); ctx.fillStyle = BROWN_D;
+  ctx.font = font(30); ctx.fillStyle = BROWN_D;
   ctx.fillText('모카의 한입노트', 52, 148);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  ctx.font = font(72); ctx.fillStyle = INK;
-  wrapLines(ctx, title, 356).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 52, 248 + i * 88));
+  ctx.font = font(58); ctx.fillStyle = INK;
+  wrapLines(ctx, title, 276).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 52, 240 + i * 72));
   const sub = $('f_coverSub').value;
-  ctx.font = font(35); const sw = ctx.measureText(sub).width;
-  ctx.fillStyle = BROWN_D; rr(ctx, 52, 486, sw + 52, 72, 36); ctx.fill();
-  ctx.fillStyle = '#FFF'; ctx.fillText(sub, 78, 534);
+  ctx.font = font(30); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = BROWN_D; rr(ctx, 52, 486, sw + 44, 62, 31); ctx.fill();
+  ctx.fillStyle = '#FFF'; ctx.fillText(sub, 74, 528);
 }
 function coverS5() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
-  if (coverImg) drawPhotoRect(ctx, coverImg, 56, 46, 1088, 428); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(56, 46, 1088, 428); }
-  ctx.strokeStyle = BROWN_D; ctx.lineWidth = 6; ctx.strokeRect(56, 46, 1088, 428);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 48, 36, 1104, 492); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(48, 36, 1104, 492); }
+  ctx.strokeStyle = BROWN_D; ctx.lineWidth = 6; ctx.strokeRect(48, 36, 1104, 492);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 160, 84, 44);
-  centerText(ctx, title, W / 2, 580, s, INK);
-  centerText(ctx, $('f_coverSub').value, W / 2, 638, 38, GRAY, 600);
+  const s = fitSize(ctx, title, W - 160, 66, 36);
+  centerText(ctx, title, W / 2, 606, s, INK);
+  centerText(ctx, $('f_coverSub').value, W / 2, 650, 32, GRAY, 600);
 }
 function coverS6() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E9DFC9'; ctx.fillRect(0, 0, W, H); }
-  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 178);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(0, 0, W, 140);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 112, 96, 48);
+  const s = fitSize(ctx, title, W - 112, 76, 40);
   ctx.font = font(s); ctx.fillStyle = '#FFF';
-  ctx.fillText(title, 56, 120);
+  ctx.fillText(title, 56, 98);
   const sub = $('f_coverSub').value;
-  ctx.font = font(50); const tw = ctx.measureText(sub).width;
-  const bw = tw + 88, bh = 92, bx = (W - bw) / 2, by = H - 148;
+  ctx.font = font(40); const tw = ctx.measureText(sub).width;
+  const bw = tw + 72, bh = 74, bx = (W - bw) / 2, by = H - 126;
   ctx.fillStyle = '#FBF3E4'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-  centerText(ctx, sub, W / 2, by + 64, 50, BROWN);
+  centerText(ctx, sub, W / 2, by + 52, 40, BROWN);
 }
 function coverS7() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
@@ -508,12 +508,12 @@ function coverS7() {
   const g = ctx.createLinearGradient(0, 250, 0, 675);
   g.addColorStop(0, 'rgba(20,12,6,0)'); g.addColorStop(1, 'rgba(20,12,6,0.82)');
   ctx.fillStyle = g; ctx.fillRect(0, 250, W, 425);
-  ctx.fillStyle = BROWN_D; ctx.fillRect(56, 392, 10, 188);
+  ctx.fillStyle = BROWN_D; ctx.fillRect(56, 400, 10, 172);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(42, 600); ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.fillText($('f_coverSub').value, 92, 448);
+  ctx.font = font(34, 600); ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.fillText($('f_coverSub').value, 92, 442);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 190, 106, 52);
+  const s = fitSize(ctx, title, W - 190, 84, 42);
   ctx.font = font(s); ctx.fillStyle = '#FFF';
   ctx.fillText(title, 92, 556);
 }
@@ -555,13 +555,13 @@ function coverS8() {
   ctx.fillText('✦', 236, 108); ctx.fillText('✦', 936, 236); ctx.fillText('✦', 150, 470);
   centerText(ctx, '모카의 한입노트', W / 2, 108, 34, '#E14E38');
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 260, 148, 60);
+  const s = fitSize(ctx, title, W - 260, 118, 48);
   ctx.save(); ctx.translate(W / 2, 330); ctx.rotate(-0.025);
   ctx.font = font(s); ctx.fillStyle = '#1D3557'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillText(title, 0, s * 0.36); ctx.restore();
   const sub = $('f_coverSub').value;
-  ctx.font = font(48); const tw = ctx.measureText(sub).width;
-  ctx.strokeStyle = '#FFE29A'; ctx.lineCap = 'round'; ctx.lineWidth = 56;
+  ctx.font = font(38); const tw = ctx.measureText(sub).width;
+  ctx.strokeStyle = '#FFE29A'; ctx.lineCap = 'round'; ctx.lineWidth = 46;
   ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 18, 452); ctx.lineTo(W / 2 + tw / 2 + 18, 440); ctx.stroke();
   centerText(ctx, sub, W / 2, 458, 48, '#1D3557');
   ctx.font = font(30, 600); ctx.fillStyle = '#E14E38';
@@ -831,6 +831,12 @@ const RULES_V3 = [
   { id:'refs', label:'참고자료 밑줄 인용구 + 불릿 4줄' },
   { id:'fact', label:'팩트 공식 출처 확인 · 효능 단정 없음' },
   { id:'len', label:'분량 1,600자 이내로 작성' },
+  { id:'introCore', label:'도입 첫 화면 안에 핵심 결론·수치가 들어갔는가' },
+  { id:'introHook', label:'도입 첫 화면에 강조(볼드·글자색·형광) 2곳 이상으로 시선을 잡았는가' },
+  { id:'photoRead', label:'모든 사진이 썸네일 크기에서도 한눈에 소재로 읽히는가' },
+  { id:'coverSpec', label:'커버: 사진 비중 75% 안팎, 제목 글자 작게, 하단 패널 얇게 했는가' },
+  { id:'cardSpec', label:'정보카드: 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
+  { id:'thumbRep', label:'대표 이미지를 정보카드가 아닌 사진 커버로 지정했는가' },
 ];
 function ruleChecked(r) {
   const el = document.querySelector(`input[data-rule="${r.id}"]`);

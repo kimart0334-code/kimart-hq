@@ -417,21 +417,21 @@ function coverS1() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H);
   else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 0, W, H); }
-  const panelY = 428;
+  const panelY = 500;
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, panelY, W, H - panelY);
   ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, panelY, W, 8);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(33); ctx.fillStyle = '#0E7C7B';
-  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, panelY + 62);
+  ctx.font = font(28); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, panelY + 44);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  let size = 84; ctx.font = font(size);
-  while (ctx.measureText(title).width > W - 112 && size > 40) { size -= 5; ctx.font = font(size); }
+  let size = 66; ctx.font = font(size);
+  while (ctx.measureText(title).width > W - 112 && size > 34) { size -= 5; ctx.font = font(size); }
   ctx.fillStyle = '#1E2A32';
-  ctx.fillText(title, 56, panelY + 152);
+  ctx.fillText(title, 56, panelY + 104);
   const sub = $('f_coverSub').value;
-  ctx.font = font(42); const sw = ctx.measureText(sub).width;
-  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(56, panelY + 182, sw + 8, 52);
-  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 60, panelY + 222);
+  ctx.font = font(33); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(56, panelY + 124, sw + 8, 40);
+  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 60, panelY + 152);
 }
 function effData() {
   const names = [...document.querySelectorAll('.eff-name')].map(e => e.value.trim());
@@ -448,11 +448,11 @@ function coverS2() {
   ctx.font = font(34); ctx.fillStyle = '#0E7C7B';
   ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 168);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 112, 124, 56);
+  const s = fitSize(ctx, title, W - 112, 100, 46);
   ctx.font = font(s); ctx.fillStyle = '#1E2A32';
   ctx.fillText(title, 56, 168 + s * 1.25);
   const sub = $('f_coverSub').value;
-  ctx.font = font(46); const sw = ctx.measureText(sub).width;
+  ctx.font = font(38); const sw = ctx.measureText(sub).width;
   const sy = 168 + s * 1.25 + 56;
   ctx.fillStyle = '#BFE3DF'; ctx.fillRect(52, sy - 46, sw + 16, 64);
   ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 56, sy);
@@ -460,84 +460,84 @@ function coverS2() {
 function coverS3() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   if (coverImg) drawCoverPhoto(ctx, coverImg, W, H); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 0, W, H); }
-  const panelY = 428;
+  const panelY = 500;
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, panelY, W, H - panelY);
   ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, panelY, W, 8);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(33); ctx.fillStyle = '#0E7C7B';
-  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, panelY + 62);
+  ctx.font = font(28); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, panelY + 44);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 500, 84, 44);
+  const s = fitSize(ctx, title, W - 500, 66, 36);
   ctx.font = font(s); ctx.fillStyle = '#1E2A32';
-  ctx.fillText(title, 56, panelY + 152);
+  ctx.fillText(title, 56, panelY + 104);
   const cond = $('f_cond').value || $('f_topic').value;
-  ctx.fillStyle = '#0E7C7B'; rr(ctx, W - 56 - 330, panelY + 48, 330, 148, 20); ctx.fill();
-  ctx.font = font(44); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center';
-  wrapLines(ctx, cond, 282).slice(0, 2).forEach((ln, i, a) => ctx.fillText(ln, W - 56 - 165, panelY + 48 + 74 + (i - (a.length - 1) / 2) * 54));
+  ctx.fillStyle = '#0E7C7B'; rr(ctx, W - 56 - 330, panelY + 30, 330, 112, 20); ctx.fill();
+  ctx.font = font(36); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center';
+  wrapLines(ctx, cond, 282).slice(0, 2).forEach((ln, i, a) => ctx.fillText(ln, W - 56 - 165, panelY + 30 + 56 + (i - (a.length - 1) / 2) * 44));
   ctx.textAlign = 'left';
   const sub = $('f_coverSub').value;
-  ctx.font = font(40); const sw = ctx.measureText(sub).width;
-  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(56, panelY + 182, sw + 8, 50);
-  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 60, panelY + 220);
+  ctx.font = font(33); const sw = ctx.measureText(sub).width;
+  ctx.fillStyle = '#BFE3DF'; ctx.fillRect(56, panelY + 124, sw + 8, 40);
+  ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 60, panelY + 152);
 }
 function coverS4() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
-  if (coverImg) drawPhotoRect(ctx, coverImg, 500, 0, 700, 675); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(500, 0, 700, 675); }
-  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 500, 675);
-  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(492, 0, 8, 675);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 400, 0, 800, 675); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(400, 0, 800, 675); }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 400, 675);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(392, 0, 8, 675);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(32); ctx.fillStyle = '#0E7C7B';
+  ctx.font = font(28); ctx.fillStyle = '#0E7C7B';
   ctx.fillText('호야 · 검진 수치 쉽게 읽기', 48, 148);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  ctx.font = font(70); ctx.fillStyle = '#1E2A32';
-  wrapLines(ctx, title, 404).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 48, 246 + i * 86));
+  ctx.font = font(56); ctx.fillStyle = '#1E2A32';
+  wrapLines(ctx, title, 304).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 48, 236 + i * 70));
   const sub = $('f_coverSub').value;
-  ctx.font = font(38); const sw = ctx.measureText(sub).width;
+  ctx.font = font(32); const sw = ctx.measureText(sub).width;
   ctx.fillStyle = '#BFE3DF'; ctx.fillRect(44, 500, sw + 14, 58);
   ctx.fillStyle = '#1E2A32'; ctx.fillText(sub, 48, 542);
 }
 function coverS5() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
-  if (coverImg) drawPhotoRect(ctx, coverImg, 0, 260, 1200, 415); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 260, 1200, 415); }
-  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 260);
-  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 252, W, 8);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 0, 176, 1200, 499); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(0, 176, 1200, 499); }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 176);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 168, W, 8);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(32); ctx.fillStyle = '#0E7C7B';
-  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 76);
+  ctx.font = font(28); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 56);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 112, 80, 44);
+  const s = fitSize(ctx, title, W - 112, 64, 36);
   ctx.font = font(s); ctx.fillStyle = '#1E2A32';
-  ctx.fillText(title, 56, 168);
-  ctx.font = font(36, 600); ctx.fillStyle = '#0E7C7B';
-  ctx.fillText($('f_coverSub').value, 56, 226);
+  ctx.fillText(title, 56, 118);
+  ctx.font = font(30, 600); ctx.fillStyle = '#0E7C7B';
+  ctx.fillText($('f_coverSub').value, 56, 156);
 }
 function coverS6() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   ctx.fillStyle = '#FDFCF7'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 0, W, 148);
+  ctx.fillStyle = '#0E7C7B'; ctx.fillRect(0, 0, W, 128);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.font = font(28, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 50);
+  ctx.font = font(24, 600); ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.fillText('호야 · 검진 수치 쉽게 읽기', 56, 44);
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 112, 68, 40);
+  const s = fitSize(ctx, title, W - 112, 54, 34);
   ctx.font = font(s); ctx.fillStyle = '#FFF';
-  ctx.fillText(title, 56, 118);
-  if (coverImg) drawPhotoRect(ctx, coverImg, 56, 184, 1088, 368); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(56, 184, 1088, 368); }
-  ctx.font = font(40); ctx.fillStyle = '#1E2A32';
-  ctx.fillText($('f_coverSub').value, 56, 632);
+  ctx.fillText(title, 56, 100);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 56, 152, 1088, 420); else { ctx.fillStyle = '#E7EFEA'; ctx.fillRect(56, 152, 1088, 420); }
+  ctx.font = font(34); ctx.fillStyle = '#1E2A32';
+  ctx.fillText($('f_coverSub').value, 56, 628);
 }
 function coverS7() {
   const cv = $('cv_cover'), ctx = cv.getContext('2d'), W = 1200, H = 675;
   ctx.fillStyle = '#E9F3EF'; ctx.fillRect(0, 0, W, H);
-  if (coverImg) drawPhotoRect(ctx, coverImg, 44, 44, 1112, 486); else { ctx.fillStyle = '#DCE9E3'; ctx.fillRect(44, 44, 1112, 486); }
-  ctx.strokeStyle = '#0E7C7B'; ctx.lineWidth = 8; ctx.strokeRect(44, 44, 1112, 486);
+  if (coverImg) drawPhotoRect(ctx, coverImg, 36, 36, 1128, 510); else { ctx.fillStyle = '#DCE9E3'; ctx.fillRect(36, 36, 1128, 510); }
+  ctx.strokeStyle = '#0E7C7B'; ctx.lineWidth = 8; ctx.strokeRect(36, 36, 1128, 510);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, 760, 58, 38);
+  const s = fitSize(ctx, title, 760, 46, 32);
   ctx.font = font(s); ctx.fillStyle = '#1E2A32';
-  ctx.fillText(title, 56, 636);
-  ctx.font = font(38, 600); ctx.fillStyle = '#0E7C7B'; ctx.textAlign = 'right';
-  ctx.fillText($('f_coverSub').value, W - 56, 636);
+  ctx.fillText(title, 56, 630);
+  ctx.font = font(32, 600); ctx.fillStyle = '#0E7C7B'; ctx.textAlign = 'right';
+  ctx.fillText($('f_coverSub').value, W - 56, 630);
 }
 
 function drawVirus(ctx, cx, cy, r, color) {
@@ -577,13 +577,13 @@ function coverS8() {
   ctx.fillText('✦', 236, 108); ctx.fillText('✦', 936, 236); ctx.fillText('✦', 150, 470);
   centerText(ctx, '호야 · 검진 수치 쉽게 읽기', W / 2, 108, 34, '#0E7C7B');
   const title = $('f_coverTitle').value || $('f_topic').value;
-  const s = fitSize(ctx, title, W - 260, 148, 60);
+  const s = fitSize(ctx, title, W - 260, 118, 48);
   ctx.save(); ctx.translate(W / 2, 330); ctx.rotate(-0.025);
   ctx.font = font(s); ctx.fillStyle = '#173F35'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillText(title, 0, s * 0.36); ctx.restore();
   const sub = $('f_coverSub').value;
-  ctx.font = font(48); const tw = ctx.measureText(sub).width;
-  ctx.strokeStyle = '#BFE3DF'; ctx.lineCap = 'round'; ctx.lineWidth = 56;
+  ctx.font = font(38); const tw = ctx.measureText(sub).width;
+  ctx.strokeStyle = '#BFE3DF'; ctx.lineCap = 'round'; ctx.lineWidth = 46;
   ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 18, 452); ctx.lineTo(W / 2 + tw / 2 + 18, 440); ctx.stroke();
   centerText(ctx, sub, W / 2, 458, 48, '#173F35');
   ctx.font = font(30, 600); ctx.fillStyle = '#0E7C7B';
@@ -866,6 +866,12 @@ const RULES_V3 = [
   { id:'len', label:'분량 1,000자 이내로 작성' },
   { id:'x0', label:'수치 단독 소재 아님 (음식·행동 × 수치 연결)' },
   { id:'x1', label:'제목에 수치 조건 포함 · 오해 깨기 구조' },
+  { id:'introCore', label:'도입 첫 화면 안에 핵심 결론·수치가 들어갔는가' },
+  { id:'introHook', label:'도입 첫 화면에 강조(볼드·글자색·형광) 2곳 이상으로 시선을 잡았는가' },
+  { id:'photoRead', label:'모든 사진이 썸네일 크기에서도 한눈에 소재로 읽히는가' },
+  { id:'coverSpec', label:'커버: 사진 비중 75% 안팎, 제목 글자 작게, 하단 패널 얇게 했는가' },
+  { id:'cardSpec', label:'정보카드: 사진 비중 45% 이상, 헤더 박스 욱여넣기 없는가' },
+  { id:'thumbRep', label:'대표 이미지를 정보카드가 아닌 사진 커버로 지정했는가' },
 ];
 function ruleChecked(r) {
   const el = document.querySelector(`input[data-rule="${r.id}"]`);
