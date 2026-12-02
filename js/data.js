@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-02 공개 글 기준',
+    updated: '2026-12-03 공개 글 기준',
     blogs: [
-      { name: '모카', count: 35, today: 2, nbToday: 0, nbTotal: 71 },
-      { name: '호야', count: 10, today: 2, nbToday: 0, nbTotal: 39 },
+      { name: '모카', count: 35, today: 0, nbToday: 0, nbTotal: 71 },
+      { name: '호야', count: 10, today: 0, nbToday: 0, nbTotal: 39 },
       { name: '테디', count: 36, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
@@ -68,7 +68,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-8(못산템 0/1) · 블로그 81글(모카35·테디36·호야10) · Flow 10/50종'
+    text: 'D-7(못산템 0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/1) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
@@ -360,7 +360,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 4, max: 3, unit: '편' }
+    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
