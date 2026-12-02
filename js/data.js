@@ -130,14 +130,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/2 09:20 기준',
+  updated: '12/3 07:50 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '25',
+      value: '41',
       unit: '건',
-      sub: '이번 주 +21건 · 설문 23 · 체험단 2',
+      sub: '오늘 12/3 +16건 · 설문 39 · 체험단 2',
       tone: 'cyan'
     },
     {
@@ -151,10 +151,10 @@ const HQ_EXPERIENCE = {
     {
       key: 'reviews',
       label: '리뷰 대기 / 완료',
-      value: '1 / 0',
+      value: '0 / 1',
       unit: '',
-      sub: '수령 후 리뷰 등록 대기',
-      tone: 'warn'
+      sub: '제주 콜드브루 후기 작성 완료',
+      tone: 'ok'
     },
     {
       key: 'points',
@@ -168,6 +168,22 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-03', channel: '공공 설문', title: '한국원자력통제기술원 · 뉴스레터 만족도', prize: 'BHC 3만 · 교보 2만 · 네이버페이 1만', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '방송미디어통신위원회 · 2026 정책홍보 만족도', prize: '커피 1만원 80명', resultDate: '12/14', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '원자력안전정보공유포털 · 홍보 콘텐츠 설문', prize: '올리브영 1만원 100명', resultDate: '12/09', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '국립농업박물관 · 누리집 콘텐츠 만족도', prize: '네이버페이 1만원 15명', resultDate: '12/11', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '한국양성평등교육진흥원 · 기관 인지도 조사', prize: '네이버페이 1만원 100명', resultDate: '12/15', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '행정안전부 · 대표 홈페이지 이용자 만족도', prize: '커피 1만원 200명', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '서산시 · SNS 채널 만족도 (24문항)', prize: '네이버페이 1만원 100명', resultDate: '12/11', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '국립현대미술관 · 뉴스레터 뮤클리 2026 설문', prize: '아티제 1만원 63명', resultDate: '12/14', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '한국농수산식품유통공사(aT) · 중장기경영전략 2차', prize: '커피쿠폰 100명', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '경기아트센터 · SNS 채널 이용자 만족도', prize: '메가커피 195 · 굽네치킨 5', resultDate: '12/23', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '남양주시 · 연말 정산 EVENT', prize: '네이버페이 5천원 40명', resultDate: '12/09', status: '제출 완료' },
+    { date: '12-03', channel: '공공 퀴즈', title: '용산구 · 자치이음 페스타 우승팀 맞히기', prize: '커피 5천원 100명', resultDate: '발표회 후 7일', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '마리나정보화시스템 · 누리집 만족도 설문', prize: '음료 6천원 100명', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-03', channel: '공공 퀴즈', title: '김해시 · 람사르센터 유치 기념 자연환경보전 퀴즈', prize: '공고 경품', resultDate: '12/07', status: '제출 완료' },
+    { date: '12-03', channel: '공공 투표', title: '광진구시설관리공단 · 고객 VOC 우수사례 투표', prize: '모바일 커피 교환권', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-03', channel: '공공 투표', title: '광진구시설관리공단 · 적극행정 우수사례 투표', prize: '모바일 커피 교환권', resultDate: '미공지', status: '제출 완료' },
     { date: '12-01', channel: '공공 설문', title: '인천항만공사 · 2026년 홈페이지 이용자 만족도 조사', prize: '스타벅스 커피 기프티콘 200명', resultDate: '12/17 일괄발송', status: '제출 완료' },
     { date: '12-01', channel: '공공 설문', title: '인천국제공항공사 · 2027년 사회공헌 전략 대국민 설문조사', prize: '1만원 상당 기프티콘 300명', resultDate: '12월 중', status: '제출 완료' },
     { date: '12-01', channel: '공공 설문', title: '온라인행정심판 · 2026년 이용자 만족도 조사', prize: '1만원 상당 모바일 기프티콘 100명', resultDate: '미공지', status: '제출 완료' },
@@ -202,8 +218,8 @@ const HQ_EXPERIENCE = {
       wonAt: '11/30 확인',
       ship: '12/2 출고 예정',
       receipt: '배송 추적 대기 (출고 후 확인)',
-      review: '리뷰 대기 — 수령 후 작성',
-      next: '수령하면 모카 후기 글 작성으로 연결'
+      review: '후기 작성 완료 (12/3)',
+      next: '리뷰 미션 완료 (마감 12/17 대비 조기 완료)'
     }
   ],
   winsPending: [
@@ -212,15 +228,15 @@ const HQ_EXPERIENCE = {
   ],
   /* 리뷰 대기 / 완료 */
   reviews: {
-    waiting: [
+    waiting: [],
+    done: [
       {
         channel: '카카오 체험단',
         title: '제주 콜드브루 더치커피 500ml × 2병',
-        when: '12/2 출고 → 수령 후 작성',
-        due: '수령 후 상품 안내문에 적힌 기간 내'
+        when: '12/03 후기 작성 완료',
+        due: '마감 12/17 대비 조기 완료'
       }
     ],
-    done: [],
     guide: [
       '카카오 체험단은 수령 후 정해진 기간 안에 후기를 남겨야 합니다. 기한을 넘기면 이후 체험단 신청이 제한될 수 있어요.',
       '정확한 마감일은 상품과 함께 오는 안내문에서 확인하고, 수령 즉시 대장에 날짜를 적어 둡니다.',
@@ -244,9 +260,9 @@ const HQ_EXPERIENCE = {
     {
       cat: '카카오 체험단',
       title: '제주 콜드브루 더치커피 500ml × 2병',
-      when: '12/2 출고 예정',
-      status: '리뷰 대기',
-      tone: 'warn'
+      when: '12/3 후기 완료 (마감 12/17)',
+      status: '리뷰 완료',
+      tone: 'ok'
     },
     {
       cat: '공공 퀴즈',
