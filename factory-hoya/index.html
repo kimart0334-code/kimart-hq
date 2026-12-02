@@ -2,11 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>호야 공장 — 발행 패키지 생성기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+  /* 카드 폰트 통일 (2026-12-02): 제목·본문·카드 전부 마루부리 */
+  @font-face { font-family: 'MaruBuri'; src: url('fonts/MaruBuri-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'MaruBuri'; src: url('fonts/MaruBuri-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: #f4f1ec; color: #2b2118; }
   header { background: #14524F; color: #fff; padding: 18px 24px; }
@@ -240,7 +242,7 @@ const $ = id => document.getElementById(id);
 /* ---------- 이미지 라벨 문구 — 단일 설정값 (공개 닉네임만 사용 · 내부 계정 호칭 금지) ---------- */
 const IMAGE_LABELS = {
   main: '공복혈당99 · 검진 수치 쉽게 읽기',
-  igFooter: '공복혈당99 · 피 맑음, 간 흐림',
+  /* igFooter(카드 하단 라벨)는 2026-12-02 지시로 제거 — 하단 푸터성 라벨은 그리지 않음 */
 };
 let CREAM = '#FFF8F1', BROWN = '#5A3428', BROWN_D = '#E14E38', BEIGE = '#FFE1D4',
       INK = '#26211C', GRAY = '#6E6257', LINE = '#F3DAD0', GREEN = '#5C7351';
@@ -290,8 +292,9 @@ function rr(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-function font(size, weight = 800) { return `${weight} ${size}px 'Pretendard Variable', Pretendard, sans-serif`; }
-function fontSerif(size, weight = 900) { return `${weight} ${size}px 'Noto Serif KR', 'MaruBuri', serif`; }
+/* 폰트 통일 (2026-12-02): 카드의 모든 텍스트는 마루부리. fontSerif도 세리프 폐지로 마루부리에 합류 */
+function font(size, weight = 800) { return `${weight} ${size}px 'MaruBuri', sans-serif`; }
+function fontSerif(size, weight = 900) { return `${weight} ${size}px 'MaruBuri', sans-serif`; }
 function centerText(ctx, text, cx, y, size, color, weight = 800) {
   ctx.font = font(size, weight); ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillText(text, cx, y);
@@ -602,8 +605,9 @@ function renderEff() {
   const items = effData();
   const bottom = headerBanner(ctx, `${$('f_topic').value} 효능 ${items.length}가지`, W);
   const nB = items.length, areaTopB = bottom + 34, areaBotB = H - 64;
-  const stepB = nB ? Math.min(260, (areaBotB - areaTopB + 8) / nB) : 260, bhB = stepB - 8;
-  let y = areaTopB + 62 + (nB ? Math.max(0, (areaBotB - areaTopB - (nB * stepB - 8)) / 2) : 0);
+  /* 밴드 간격 확대 (2026-12-02): 행 사이 8→22px, 행 높이 감각은 step 상한 260→272로 유지 */
+  const stepB = nB ? Math.min(272, (areaBotB - areaTopB + 22) / nB) : 272, bhB = stepB - 22;
+  let y = areaTopB + 62 + (nB ? Math.max(0, (areaBotB - areaTopB - (nB * stepB - 22)) / 2) : 0);
   items.forEach((it, idx) => {
     const [bg, deep] = BANDS[idx % BANDS.length];
     const first = idx === 0, last = idx === items.length - 1;
@@ -638,8 +642,9 @@ function renderWarn() {
   const items = warnData();
   const bottom = headerBanner(ctx, '이런 점은 주의하세요!', W);
   const nB = items.length, areaTopB = bottom + 46, areaBotB = H - 64;
-  const stepB = nB ? Math.min(264, (areaBotB - areaTopB + 10) / nB) : 264, bhB = stepB - 10;
-  let y = areaTopB + 62 + (nB ? Math.max(0, (areaBotB - areaTopB - (nB * stepB - 10)) / 2) : 0);
+  /* 밴드 간격 확대 (2026-12-02): 행 사이 10→24px, 행 높이 감각은 step 상한 264→276으로 유지 */
+  const stepB = nB ? Math.min(276, (areaBotB - areaTopB + 24) / nB) : 276, bhB = stepB - 24;
+  let y = areaTopB + 62 + (nB ? Math.max(0, (areaBotB - areaTopB - (nB * stepB - 24)) / 2) : 0);
   items.forEach((it, idx) => {
     const [bg, deep] = BANDS[idx % BANDS.length];
     ctx.fillStyle = bg; rr(ctx, 64, y - 62, W - 128, bhB, 24); ctx.fill();
@@ -1246,8 +1251,7 @@ function igBase(ctx, page, label) {
     ctx.fillStyle = i === page ? IG_ACC : '#DAD2C2';
     ctx.beginPath(); ctx.arc(x0 + i * 34, 1272, i === page ? 11 : 8, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.font = font(26, 600); ctx.fillStyle = IG_SUB; ctx.textAlign = 'center';
-  ctx.fillText(IMAGE_LABELS.igFooter, 540, 1320); ctx.textAlign = 'left';
+  /* 카드 하단 푸터 라벨 제거 (2026-12-02) — 페이지 점만 유지 */
 }
 function igTitle(ctx, text, y = 248) {
   ctx.font = font(60); const lines = wrapLines(ctx, text, 900);
@@ -1355,6 +1359,10 @@ function renderIG() {
   });
 }
 renderIG();
+/* 마루부리 로드 완료 후 재렌더 — 초기 렌더 때 폰트가 아직 안 와서 대체 폰트로 박히는 것 방지 */
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => { try { renderAll(); } catch (e) {} try { renderIG(); } catch (e) {} });
+}
 </script>
 </body>
 </html>
