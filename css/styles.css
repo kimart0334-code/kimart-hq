@@ -3365,3 +3365,7 @@ body::after {
 @media (max-width: 699px) {
   .hk-code { font-size: 7px; }
 }
+
+/* v113 — 원자로 코어 정교화(육각 코일·삼각 프레임 분리)·HUD 태그 대비 */
+.ar-r6 { animation: rcSpinRev 44s linear infinite; }
+.fb-tag { color: rgba(140, 246, 255, 0.72); }
