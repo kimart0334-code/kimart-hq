@@ -377,8 +377,7 @@
 
     const subEl = $('#jcSub');
     if (subEl) {
-      subEl.textContent = '모든 시스템 정상 · 작전 국 ' + DIVISIONS.length + '개 가동' +
-        (blogs.length ? ' · 블로그 ' + total + '글' : '');
+      subEl.textContent = '모든 시스템 정상 · ' + DIVISIONS.length + '개 작전 국 가동 중';
     }
   }
 
