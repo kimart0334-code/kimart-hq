@@ -3383,7 +3383,7 @@ button.jc-m {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ar-r1, .ar-r2, .ar-r3, .ar-r4, .ar-r5, .ar-sweep, .fb-blip, .ar-core, .fr-ticks, .fr-mech, .fr-coils, .fr-glow, .fr-inner, .hotspot .hk-gauge-fill { animation: none; }
+  .ar-r1, .ar-r2, .ar-r3, .ar-r4, .ar-r5, .ar-sweep, .fb-blip, .ar-core, .fr-ticks, .fr-mech, .fr-coils, .fr-glow, .fr-inner, .fh-hex1, .fh-hex2, .fh-hex3, .fh-orb1, .fh-orb2, .fh-dia, .hotspot .hk-gauge-fill { animation: none; }
 }
 
 /* v109 미세 조정 — 원자로 코일 링을 더 얇고 촘촘하게, 핀 가시성 보정 */
@@ -3438,3 +3438,11 @@ button.jc-m {
 .fr-coils { animation: rcSpin 75s linear infinite; }
 .fr-glow  { animation: rcSpin 36s linear infinite; }
 .fr-inner { animation: rcSpinRev 22s linear infinite; }
+
+/* v132 — 작전 구역 센터: 헥사곤 프로젝션 코어 (흉상 원자로와 분리) */
+.fh-hex1 { animation: rcSpin 70s linear infinite; }
+.fh-hex2 { animation: rcSpinRev 46s linear infinite; }
+.fh-hex3 { animation: rcSpin 34s linear infinite; }
+.fh-orb1 { animation: rcSpin 14s linear infinite; }
+.fh-orb2 { animation: rcSpinRev 19s linear infinite; }
+.fh-dia  { animation: rcSpinRev 55s linear infinite; }
