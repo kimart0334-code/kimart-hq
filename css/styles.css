@@ -2256,6 +2256,37 @@ body::after {
 }
 .clock span { color: #6C93AC; letter-spacing: 0.1em; }
 
+.head-mid { display: none; }
+
+@media (min-width: 700px) {
+  .head-mid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.3em;
+    color: #5E7E97;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .head-mid span {
+    height: 1px;
+    width: clamp(20px, 5vw, 80px);
+    flex: 0 1 auto;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5));
+  }
+  .head-mid span:last-child { background: linear-gradient(90deg, rgba(34, 211, 238, 0.5), transparent); }
+}
+
+@media (min-width: 1020px) {
+  .head-mid { font-size: 9.5px; letter-spacing: 0.34em; }
+}
+
 .head-ops {
   max-width: 1120px;
   margin: 7px auto 0;
@@ -2549,7 +2580,7 @@ body::after {
     align-items: center;
     gap: 5px;
     font-family: var(--mono);
-    font-size: 8.5px;
+    font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.16em;
     color: #7DEBFF;
@@ -2562,7 +2593,7 @@ body::after {
     align-items: center;
     gap: 6px;
   }
-  .jc-r-k { font-size: 10px; color: #8FA9C0; white-space: nowrap; }
+  .jc-r-k { font-size: 11px; color: #9FB6CA; white-space: nowrap; }
   .jc-r-bar {
     display: block;
     height: 5px;
@@ -2584,7 +2615,7 @@ body::after {
   }
   .jc-r b {
     font-family: var(--mono);
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 700;
     color: #C9FBFF;
     text-align: right;
@@ -2596,9 +2627,9 @@ body::after {
     gap: 6px;
     margin-top: 3px;
     font-family: var(--mono);
-    font-size: 7.5px;
+    font-size: 8px;
     letter-spacing: 0.1em;
-    color: #6F93AC;
+    color: #7E97AE;
     white-space: nowrap;
   }
   .jc-r-foot .jc-dot { width: 5px; height: 5px; }
@@ -3065,7 +3096,7 @@ body::after {
 /* ---------------- responsive tuning ---------------- */
 @media (max-width: 520px) {
   .hud-btn { font-size: 11px; padding: 7px 9px; }
-  .gate-pill { font-size: 9px; }
+  .gate-pill { font-size: 9.5px; }
 }
 
 @media (max-width: 420px) {
@@ -3075,7 +3106,7 @@ body::after {
   .clock { font-size: 11px; padding: 4px 7px; }
   .head-ops { gap: 5px; }
   .hud-btn { font-size: 10.5px; padding: 6px 8px; }
-  .gate-pill { font-size: 8.5px; padding: 3px 6px; }
+  .gate-pill { font-size: 9px; padding: 3px 7px; }
   .jc-stage { flex-basis: 112px; width: 112px; }
   .jc-greet { font-size: 14px; }
   .jc-sub { font-size: 10px; }
