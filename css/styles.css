@@ -3358,3 +3358,10 @@ body::after {
   .hk-code { color: rgba(178, 249, 255, 0.92); }
   .hotspot[data-kind="room"] .hk-code { color: rgba(255, 224, 170, 0.92); }
 }
+
+/* v111 — 스윕 빔 은은하게, 핀 코드·HUD 태그 가독성 */
+.fb-tag { color: rgba(124, 243, 255, 0.62); }
+.hk-code { font-size: 8px; color: rgba(178, 249, 255, 0.86); }
+@media (max-width: 699px) {
+  .hk-code { font-size: 7px; }
+}
