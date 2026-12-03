@@ -1508,6 +1508,102 @@ body.sheet-open .sheet { transform: translateY(0); pointer-events: auto; }
 
 .exp-note[hidden] { display: none; }
 
+/* ---------------- 발표일 D-day 배지 ---------------- */
+.dday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.dday-urgent {
+  color: #2A1C05;
+  background: linear-gradient(135deg, #FFE7A8, #E2B857);
+  border: 1px solid rgba(255, 222, 140, 0.95);
+  box-shadow: 0 0 7px rgba(226, 184, 87, 0.34);
+}
+
+.dday-soon {
+  color: #C9F1FF;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.dday-far {
+  color: #B9C7DE;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line-soft);
+  font-weight: 600;
+}
+
+.dday-past {
+  color: #93A2BB;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(168, 191, 222, 0.3);
+  font-weight: 500;
+}
+
+.exp-kpi .ek-sub .dday { margin-left: 4px; vertical-align: 1px; }
+.exp-kpi .ek-sub b.ek-next { color: #FFF4DA; font-weight: 700; }
+
+.ei-tags { display: flex; align-items: center; gap: 5px; flex: none; }
+.edr-top .ei-tags { margin-left: auto; }
+.edr-top .ei-tags .ei-badge { margin-left: 0; }
+
+.edr-res { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+.exp-drow.is-imminent {
+  border-left: 3px solid var(--gold);
+  background: rgba(226, 184, 87, 0.08);
+}
+
+.exp-drow.is-imminent .edr-title { color: #FFF7E6; }
+
+.exp-next-list { display: flex; flex-direction: column; gap: 6px; }
+
+.exp-next-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(41, 57, 90, 0.82);
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+
+.exp-next-row .dday { margin-top: 1px; }
+
+.enr-body { min-width: 0; flex: 1; }
+
+.enr-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.42;
+  word-break: keep-all;
+}
+
+.enr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted-2);
+  line-height: 1.45;
+}
+
+.exp-next-more { font-size: 10px; color: var(--muted-2); padding: 2px 2px 0; }
+
 /* ---------------- tabbar ---------------- */
 .tabbar {
   position: fixed;

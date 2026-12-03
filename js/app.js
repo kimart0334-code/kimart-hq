@@ -863,6 +863,77 @@
     }[c]));
   }
 
+  /* 발표일 D-day 계산 — Asia/Seoul 기준 날짜로 비교합니다. */
+  function kstToday() {
+    const t = new Date(Date.now() + 9 * 3600 * 1000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+
+  function daySerial(y, m, d) {
+    return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  }
+
+  /* '12/04' · '12/17 일괄발송' · '12/01 → 12/02 재확인' · '2027-01-13~19' 형태에서 발표일을 뽑습니다. */
+  function parseResultDate(raw) {
+    if (!raw) return null;
+    const s = String(raw);
+    const iso = s.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})/g);
+    if (iso) {
+      const last = iso[iso.length - 1].match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})/);
+      return { y: Number(last[1]), m: Number(last[2]), d: Number(last[3]) };
+    }
+    const md = s.match(/(\d{1,2})\s*\/\s*(\d{1,2})/g);
+    if (!md) return null; // '미공지' · '미확인' · '12월 중' · '별도 공지' 등
+    const pick = /→|~/.test(s) ? md[md.length - 1] : md[0];
+    const parts = pick.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    const now = kstToday();
+    let y = now.y;
+    const m = Number(parts[1]);
+    const d = Number(parts[2]);
+    if (m < now.m - 6) y += 1; // 12월에 적힌 '1/13' 같은 표기 보정
+    if (m > 12 || d > 31) return null;
+    return { y, m, d };
+  }
+
+  function ddayInfo(raw) {
+    const p = parseResultDate(raw);
+    if (!p) return null;
+    const now = kstToday();
+    const diff = daySerial(p.y, p.m, p.d) - daySerial(now.y, now.m, now.d);
+    const md = p.m + '/' + String(p.d).padStart(2, '0');
+    if (diff < 0) return { diff, md, label: '발표 확인', tone: 'past' };
+    if (diff === 0) return { diff, md, label: 'D-Day', tone: 'urgent' };
+    return { diff, md, label: 'D-' + diff, tone: diff <= 3 ? 'urgent' : diff <= 7 ? 'soon' : 'far' };
+  }
+
+  function ddayBadge(raw, opts) {
+    const info = ddayInfo(raw);
+    if (!info) return '';
+    if (opts && opts.futureOnly && info.diff < 0) return '';
+    return '<span class="dday dday-' + info.tone + '">' + esc(info.label) + '</span>';
+  }
+
+  function expUpcoming() {
+    const apps = (HQ_EXPERIENCE && HQ_EXPERIENCE.applications) || [];
+    return apps
+      .map((app) => ({ app, info: ddayInfo(app.resultDate) }))
+      .filter((r) => r.info && r.info.diff >= 0)
+      .sort((a, b) => a.info.diff - b.info.diff);
+  }
+
+  /* 가장 임박한 발표일과 같은 날짜의 건수 */
+  function expNextAnnouncement() {
+    const up = expUpcoming();
+    if (!up.length) return null;
+    const first = up[0];
+    return {
+      raw: first.app.resultDate,
+      md: first.info.md,
+      diff: first.info.diff,
+      count: up.filter((r) => r.info.diff === first.info.diff).length
+    };
+  }
+
   function renderExperience() {
     const exp = HQ_EXPERIENCE;
     if (!exp) return;
@@ -874,6 +945,15 @@
         if (k.key === 'apps' && exp.applications) value = String(exp.applications.length);
         if (k.key === 'wins' && exp.wins) value = String(exp.wins.length);
         if (k.key === 'reviews' && exp.reviews) value = (exp.reviews.waiting || []).length + ' / ' + (exp.reviews.done || []).length;
+        let sub = k.sub ? esc(k.sub) : '';
+        if (k.key === 'apps') {
+          const nx = expNextAnnouncement();
+          if (nx) {
+            sub =
+              '다음 발표 <b class="ek-next">' + esc(nx.md) + '</b>' +
+              ddayBadge(nx.raw) + ' · ' + nx.count + '건';
+          }
+        }
         return (
           '<button type="button" class="exp-kpi' + (k.tone ? ' tone-' + k.tone : '') + '"' +
           (k.key ? ' data-exp-kpi="' + k.key + '"' : '') +
@@ -882,7 +962,7 @@
           '<span class="ek-more">상세 ▸</span></span>' +
           '<span class="ek-value">' + esc(value) +
           (k.unit ? '<small>' + esc(k.unit) + '</small>' : '') + '</span>' +
-          (k.sub ? '<span class="ek-sub">' + esc(k.sub) + '</span>' : '') +
+          (sub ? '<span class="ek-sub">' + sub + '</span>' : '') +
           '</button>'
         );
       }).join('');
@@ -904,7 +984,8 @@
             '<div class="exp-item">' +
             '<div class="ei-top">' +
             '<span class="ei-cat">' + esc(it.cat) + '</span>' +
-            '<span class="ei-badge ' + (it.tone || '') + '">' + esc(it.status) + '</span>' +
+            '<span class="ei-tags">' + ddayBadge(it.resultDate, { futureOnly: true }) +
+            '<span class="ei-badge ' + (it.tone || '') + '">' + esc(it.status) + '</span></span>' +
             '</div>' +
             '<div class="ei-title">' + esc(it.title) + '</div>' +
             '<div class="ei-when">' + esc(it.when) + '</div>' +
@@ -970,23 +1051,52 @@
       '<div class="exp-mini"><span>체험단</span><b>' + trials + '</b><small>건</small></div>' +
       '</div></div>';
 
+    /* 발표 임박 — 가장 가까운 발표일부터 */
+    const up = expUpcoming();
+    if (up.length) {
+      const top = up.slice(0, 6);
+      html +=
+        '<div class="sheet-sec"><div class="hud-label">NEXT · 발표 임박 ' + up.length + '건</div>' +
+        '<div class="exp-next-list">' +
+        top
+          .map(
+            (r) =>
+              '<div class="exp-next-row">' +
+              ddayBadge(r.app.resultDate) +
+              '<div class="enr-body"><div class="enr-title">' + esc(r.app.title) + '</div>' +
+              '<div class="enr-meta"><span>📅 ' + esc(r.app.resultDate) + '</span>' +
+              '<span>' + esc(r.app.channel) + '</span></div></div>' +
+              '</div>'
+          )
+          .join('') +
+        (up.length > top.length
+          ? '<div class="exp-next-more">외 ' + (up.length - top.length) + '건은 아래 전체 목록에서 확인</div>'
+          : '') +
+        '</div></div>';
+    }
+
     html +=
       '<div class="sheet-sec"><div class="hud-label">LIST · 최신순 ' + apps.length + '건</div>' +
       (apps.length
         ? '<div class="exp-detail-scroll">' +
           apps
             .map(
-              (a) =>
-                '<div class="exp-drow">' +
-                '<div class="edr-top">' +
-                '<span class="edr-date">' + esc(a.date) + '</span>' +
-                '<span class="edr-ch ' + expChannelTone(a.channel) + '">' + esc(a.channel) + '</span>' +
-                '<span class="ei-badge ' + expStatusTone(a.status) + '">' + esc(a.status) + '</span>' +
-                '</div>' +
-                '<div class="edr-title">' + esc(a.title) + '</div>' +
-                '<div class="edr-meta"><span>🎁 ' + esc(a.prize) + '</span>' +
-                '<span>📅 ' + esc(a.resultDate) + '</span></div>' +
-                '</div>'
+              (a) => {
+                const info = ddayInfo(a.resultDate);
+                const imminent = info && info.diff >= 0 && info.diff <= 3;
+                return (
+                  '<div class="exp-drow' + (imminent ? ' is-imminent' : '') + '">' +
+                  '<div class="edr-top">' +
+                  '<span class="edr-date">' + esc(a.date) + '</span>' +
+                  '<span class="edr-ch ' + expChannelTone(a.channel) + '">' + esc(a.channel) + '</span>' +
+                  '<span class="ei-badge ' + expStatusTone(a.status) + '">' + esc(a.status) + '</span>' +
+                  '</div>' +
+                  '<div class="edr-title">' + esc(a.title) + '</div>' +
+                  '<div class="edr-meta"><span>🎁 ' + esc(a.prize) + '</span>' +
+                  '<span class="edr-res">📅 ' + esc(a.resultDate) + ddayBadge(a.resultDate) + '</span></div>' +
+                  '</div>'
+                );
+              }
             )
             .join('') +
           '</div>'
@@ -1002,7 +1112,7 @@
         name: '누적 신청 내역',
         en: 'Applications · ' + apps.length,
         status: '집계 중',
-        summary: '최신순 전체 신청 · 위아래로 스크롤해서 확인',
+        summary: '최신순 전체 신청 · 임박한 발표일은 위 NEXT에서 먼저',
         blocks: html
       },
       'exp'
@@ -1046,7 +1156,8 @@
               (p) =>
                 '<div class="exp-drow">' +
                 '<div class="edr-top"><span class="edr-ch cyan">' + esc(p.channel) + '</span>' +
-                '<span class="ei-badge cyan">발표 대기</span></div>' +
+                '<span class="ei-tags">' + ddayBadge(p.when, { futureOnly: true }) +
+                '<span class="ei-badge cyan">발표 대기</span></span></div>' +
                 '<div class="edr-title">' + esc(p.title) + '</div>' +
                 '<div class="edr-meta"><span>📅 ' + esc(p.when) + '</span></div>' +
                 '</div>'

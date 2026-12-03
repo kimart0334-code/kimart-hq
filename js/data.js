@@ -130,14 +130,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/3 07:50 기준',
+  updated: '12/3 09:20 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
       value: '41',
       unit: '건',
-      sub: '오늘 12/3 +16건 · 설문 39 · 체험단 2',
+      sub: '오늘 12/3 +16건 · 설문 48 · 체험단 2',
       tone: 'cyan'
     },
     {
@@ -184,6 +184,15 @@ const HQ_EXPERIENCE = {
     { date: '12-03', channel: '공공 퀴즈', title: '김해시 · 람사르센터 유치 기념 자연환경보전 퀴즈', prize: '공고 경품', resultDate: '12/07', status: '제출 완료' },
     { date: '12-03', channel: '공공 투표', title: '광진구시설관리공단 · 고객 VOC 우수사례 투표', prize: '모바일 커피 교환권', resultDate: '미공지', status: '제출 완료' },
     { date: '12-03', channel: '공공 투표', title: '광진구시설관리공단 · 적극행정 우수사례 투표', prize: '모바일 커피 교환권', resultDate: '미공지', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '전주시 · 전주다움 웹진 구독 이벤트', prize: '커피 기프티콘 50명', resultDate: '12/11', status: '구독 신청' },
+    { date: '12-02', channel: '공공 퀴즈', title: '전주시 · 12월 전주다움 퀴즈', prize: '에어프라이어 1명 · 아메리카노 10명', resultDate: '12월 중', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '질병관리청 · 국민 제안 캠페인 건강 궁금증 톡', prize: '커피 2만원권 50명', resultDate: '12/16', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '한국관광공사 · 야간관광 테마관 운영 만족도', prize: '올리브영 3만원 3명 포함 103명', resultDate: '12/11', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '환경부 · 탄소중립포인트 제도 만족도', prize: '온누리상품권 5천원 100명', resultDate: '미확인', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '문화체육관광부 국민소통실 · 2026 정부 디지털 소통 온라인 평가', prize: '디지털 온누리 3만원 50명 · 커피 450명', resultDate: '12/17', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '문체부·한국문화관광연구원 · 문화셈터·국가승인통계 이용자 만족도', prize: '올리브영 1만원 50명', resultDate: '미확인', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '통일부 · 2026년 북한정보포털 설문조사', prize: '모바일 상품권 300명', resultDate: '미확인', status: '제출 완료' },
+    { date: '12-02', channel: '공공 설문', title: '국민연금공단 · 2026년 홈페이지 만족도 조사', prize: '블루투스 무선이어폰 100명', resultDate: '12/14', status: '제출 완료' },
     { date: '12-01', channel: '공공 설문', title: '인천항만공사 · 2026년 홈페이지 이용자 만족도 조사', prize: '스타벅스 커피 기프티콘 200명', resultDate: '12/17 일괄발송', status: '제출 완료' },
     { date: '12-01', channel: '공공 설문', title: '인천국제공항공사 · 2027년 사회공헌 전략 대국민 설문조사', prize: '1만원 상당 기프티콘 300명', resultDate: '12월 중', status: '제출 완료' },
     { date: '12-01', channel: '공공 설문', title: '온라인행정심판 · 2026년 이용자 만족도 조사', prize: '1만원 상당 모바일 기프티콘 100명', resultDate: '미공지', status: '제출 완료' },
@@ -268,6 +277,7 @@ const HQ_EXPERIENCE = {
       cat: '공공 퀴즈',
       title: '포천시 공공기관 캐릭터 퀴즈 (올리브영 1만원)',
       when: '12/2 14:00 발표 재확인',
+      resultDate: '12/02',
       status: '발표 대기',
       tone: 'cyan'
     },
@@ -275,6 +285,7 @@ const HQ_EXPERIENCE = {
       cat: '공공 퀴즈',
       title: '행정안전부 지진안전 11월 퀴즈',
       when: '12/4 발표 예정',
+      resultDate: '12/04',
       status: '발표 대기',
       tone: 'cyan'
     }
