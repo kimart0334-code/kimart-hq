@@ -1,17 +1,17 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-const CACHE = 'kimart-hq-v124';
+const CACHE = 'kimart-hq-v125';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=124',
-  './js/data.js?v=124',
-  './js/app.js?v=124',
-  './manifest.json?v=124',
-  './assets/jarvis_hologram.png?v=124',
-  './assets/icon-192.png?v=124',
-  './assets/icon-512.png?v=124',
-  './assets/apple-touch-icon.png?v=124',
-  './assets/favicon-32.png?v=124'
+  './css/styles.css?v=125',
+  './js/data.js?v=125',
+  './js/app.js?v=125',
+  './manifest.json?v=125',
+  './assets/jarvis_hologram.png?v=125',
+  './assets/icon-192.png?v=125',
+  './assets/icon-512.png?v=125',
+  './assets/apple-touch-icon.png?v=125',
+  './assets/favicon-32.png?v=125'
 ];
 
 self.addEventListener('install', (event) => {
