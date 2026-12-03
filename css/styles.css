@@ -2663,11 +2663,17 @@ body::after {
   position: absolute;
   left: 50%;
   top: 76%;
-  width: 54%;
+  width: 62%;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.jc-reactor svg { width: 100%; height: auto; display: block; overflow: visible; mix-blend-mode: screen; }
+.jc-reactor svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.55));
+}
 .jc-reactor svg g,
 .jc-reactor svg circle { transform-box: view-box; transform-origin: 100px 100px; }
 
@@ -2675,6 +2681,7 @@ body::after {
 .rc-r2 { animation: rcSpinRev 40s linear infinite; }
 .rc-r3 { animation: rcSpin 24s linear infinite; }
 .rc-r4 { animation: rcSpinRev 13s linear infinite; }
+.rc-sweep { animation: rcSpin 5.5s linear infinite; }
 .rc-halo2 { animation: rcHalo 4.6s ease-in-out infinite; }
 .rc-core { animation: rcCore 3.4s ease-in-out infinite; }
 
