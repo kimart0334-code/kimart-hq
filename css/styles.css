@@ -2516,7 +2516,7 @@ body::after {
   word-break: keep-all;
   text-shadow: 0 0 20px rgba(34, 211, 238, 0.18);
 }
-.jc-greet b { color: #8BF3FF; text-shadow: 0 0 14px rgba(34, 211, 238, 0.6); }
+.jc-greet b, .jc-greet .jc-name { color: #8BF3FF; text-shadow: 0 0 14px rgba(34, 211, 238, 0.6); }
 
 .jc-sub {
   margin-top: 3px;
@@ -2540,6 +2540,34 @@ body::after {
 }
 .jc-m b { font-family: var(--mono); font-size: 13px; line-height: 1.15; color: #B9F8FF; }
 .jc-m em { font-style: normal; font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.14em; color: #6F93AC; }
+
+/* 4번째 칩 — 누적 신청(체험단 상세 바텀시트 열기) */
+button.jc-m {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.jc-m-apps {
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+.jc-m-apps:hover,
+.jc-m-apps:focus-visible {
+  border-color: rgba(34, 211, 238, 0.72);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.24), rgba(34, 211, 238, 0.08));
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.38), inset 0 0 10px rgba(34, 211, 238, 0.14);
+  outline: none;
+}
+.jc-m-apps:hover b,
+.jc-m-apps:focus-visible b { color: #EAFDFF; }
+.jc-m-apps:hover em,
+.jc-m-apps:focus-visible em { color: #9DEBFF; }
+.jc-m-apps:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.5), inset 0 0 14px rgba(34, 211, 238, 0.22);
+}
 
 .jc-stage {
   position: relative;
@@ -3119,6 +3147,24 @@ body::after {
   .jc-sub { font-size: 10px; }
   .jc-m b { font-size: 12px; }
   .jc-m { padding: 3px 7px; }
+  /* 390px — 4칩을 2×2 컴팩트 그리드로: 홀로그램과 겹치지 않게 */
+  .jc-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 8px;
+    max-width: 214px;
+  }
+  .jc-m {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 3px 7px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .jc-m em { letter-spacing: 0.1em; }
   .map-cap { font-size: 7.5px; letter-spacing: 0.1em; padding: 4px 9px; }
   .panel { padding: 12px; }
   .panel::before { inset: 4px; }

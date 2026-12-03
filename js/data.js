@@ -68,7 +68,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-7(못산템 0/1) · 블로그 81글(모카35·테디36·호야10) · Flow 10/50종'
+    text: 'D-7(못산템 0/1) · 블로그 83글(모카36·테디36·호야11) · Flow 10/50종'
   },
   todayTodos: {
     note: '오늘(12/1) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
@@ -135,7 +135,7 @@ const HQ_EXPERIENCE = {
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '41',
+      value: '50',
       unit: '건',
       sub: '오늘 12/3 +16건 · 설문 48 · 체험단 2',
       tone: 'cyan'

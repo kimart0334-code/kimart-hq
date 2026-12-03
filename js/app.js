@@ -338,7 +338,7 @@
       else if (t.h >= 14 && t.h < 18) word = '좋은 오후입니다';
       else if (t.h >= 18 && t.h < 23) word = '좋은 저녁입니다';
       else if (t.h >= 23 || t.h < 5) word = '편안한 밤입니다';
-      greetEl.innerHTML = word + ', <b>킴아트</b> 님.';
+      greetEl.innerHTML = word + ', <span class="jc-name">걱정원장님</span>.';
     }
 
     const blogs = (HQ_META.adpost && HQ_META.adpost.blogs) || [];
@@ -354,6 +354,20 @@
     const flowMatch = flow && flow.progress.sub.match(/(\d+)\s*\/\s*(\d+)/);
     const flowEl = $('#jcFlow');
     if (flowEl && flowMatch) flowEl.textContent = flowMatch[1] + '/' + flowMatch[2];
+
+    /* 4번째 칩 — 누적 신청 건수 (체험단 탭 '누적 신청' 카드와 같은 데이터) */
+    const appsChip = $('#jcApps');
+    const appsValEl = $('#jcAppsVal');
+    if (appsValEl) {
+      const apps = (HQ_EXPERIENCE && HQ_EXPERIENCE.applications) || null;
+      const kpiApps = HQ_EXPERIENCE && HQ_EXPERIENCE.kpi
+        ? (HQ_EXPERIENCE.kpi.find((k) => k.key === 'apps') || {}).value
+        : null;
+      appsValEl.textContent = String((apps && apps.length) || kpiApps || 0);
+    }
+    if (appsChip && appsValEl) {
+      appsChip.setAttribute('aria-label', '누적 신청 ' + appsValEl.textContent + '건 내역 열기');
+    }
 
     /* 우측 SYSTEM STATUS 바 */
     const setBar = (barId, valId, value, max) => {
@@ -1414,6 +1428,15 @@
         else if (kind === 'wins') openExpWins();
         else if (kind === 'reviews') openExpReviews();
         else if (kind === 'points') openExpPoints();
+      });
+    }
+
+    /* J.A.R.V.I.S. 코어의 '50 신청' 칩 → 체험단 누적 신청 상세(EXP-01) */
+    const jcAppsChip = $('#jcApps');
+    if (jcAppsChip) {
+      jcAppsChip.addEventListener('click', (e) => {
+        e.preventDefault();
+        openExpApps();
       });
     }
 
