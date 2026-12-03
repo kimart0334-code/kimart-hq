@@ -328,6 +328,39 @@
     el.innerHTML = pad(t.h) + ':' + pad(t.m) + ':' + pad(t.s) + '<span>KST</span>';
   }
 
+  /* ---------- J.A.R.V.I.S. core hero ---------- */
+  function renderJarvisCore() {
+    const t = kstNow();
+    const greetEl = $('#jcGreet');
+    if (greetEl) {
+      let word = '좋은 아침입니다';
+      if (t.h >= 11 && t.h < 14) word = '좋은 점심입니다';
+      else if (t.h >= 14 && t.h < 18) word = '좋은 오후입니다';
+      else if (t.h >= 18 && t.h < 23) word = '좋은 저녁입니다';
+      else if (t.h >= 23 || t.h < 5) word = '편안한 밤입니다';
+      greetEl.innerHTML = word + ', <b>킴아트</b> 님.';
+    }
+
+    const blogs = (HQ_META.adpost && HQ_META.adpost.blogs) || [];
+    const total = blogs.reduce((s, b) => s + (Number(b.count) || 0), 0);
+
+    const blogEl = $('#jcBlog');
+    if (blogEl && blogs.length) blogEl.textContent = String(total);
+
+    const ddEl = $('#jcDday');
+    if (ddEl) ddEl.textContent = deadlineText().text;
+
+    const flow = DIVISIONS.find((d) => d.progress && d.id === 'div-03');
+    const flowEl = $('#jcFlow');
+    if (flowEl && flow) flowEl.textContent = flow.progress.value + '/' + flow.progress.max;
+
+    const subEl = $('#jcSub');
+    if (subEl) {
+      subEl.textContent = '모든 시스템 정상 · 작전 국 ' + DIVISIONS.length + '개 가동' +
+        (blogs.length ? ' · 블로그 ' + total + '글' : '');
+    }
+  }
+
   /* ---------- map ---------- */
   function renderMap() {
     const wrap = $('#mapWrap');
@@ -1333,6 +1366,7 @@
   /* ---------- boot ---------- */
   function boot() {
     initHeader();
+    renderJarvisCore();
     renderSignal();
     renderAdpost();
     renderDrafts();
