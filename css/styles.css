@@ -1553,6 +1553,13 @@ body.sheet-open .sheet { transform: translateY(0); pointer-events: auto; }
 
 .exp-kpi .ek-sub .dday { margin-left: 4px; vertical-align: 1px; }
 .exp-kpi .ek-sub b.ek-next { color: #FFF4DA; font-weight: 700; }
+/* '누적 신청' 카드의 다음 발표 안내가 390px에서 한 줄에 들어가도록 */
+.exp-kpi[data-exp-kpi="apps"] .ek-sub {
+  font-size: 9.5px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.exp-kpi[data-exp-kpi="apps"] .ek-sub .dday { margin-left: 3px; }
 
 .ei-tags { display: flex; align-items: center; gap: 5px; flex: none; }
 .edr-top .ei-tags { margin-left: auto; }

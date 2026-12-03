@@ -1054,7 +1054,7 @@
     /* 발표 임박 — 가장 가까운 발표일부터 */
     const up = expUpcoming();
     if (up.length) {
-      const top = up.slice(0, 6);
+      const top = up.slice(0, 4);
       html +=
         '<div class="sheet-sec"><div class="hud-label">NEXT · 발표 임박 ' + up.length + '건</div>' +
         '<div class="exp-next-list">' +
