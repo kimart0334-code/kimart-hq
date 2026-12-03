@@ -1100,6 +1100,7 @@
   function expStatusTone(status) {
     if (status === '당첨') return 'gold';
     if (status === '제출 미확정') return 'warn';
+    if (status === '보류') return 'warn';
     if (status === '미당첨') return '';
     return 'ok';
   }
@@ -1161,7 +1162,8 @@
                   '</div>' +
                   '<div class="edr-title">' + esc(a.title) + '</div>' +
                   '<div class="edr-meta"><span>🎁 ' + esc(a.prize) + '</span>' +
-                  '<span class="edr-res">📅 ' + esc(a.resultDate) + ddayBadge(a.resultDate) + '</span></div>' +
+                  '<span class="edr-res">📅 ' + esc(a.resultDate) + ddayBadge(a.resultDate) + '</span>' +
+                  '<span class="edr-agent">수행 ' + esc(a.agent || '미표기') + '</span></div>' +
                   '</div>'
                 );
               }
@@ -1170,6 +1172,29 @@
           '</div>'
         : '<div class="exp-empty">신청 내역이 없습니다</div>') +
       '</div>';
+
+    const hold = exp.onHold || [];
+    if (hold.length) {
+      html +=
+        '<div class="sheet-sec"><div class="hud-label">HOLD · 보류 ' + hold.length + '건 (중복 응모 방지 · 신청 건수 미포함)</div>' +
+        '<div class="exp-detail-scroll">' +
+        hold
+          .map(
+            (a) =>
+              '<div class="exp-drow">' +
+              '<div class="edr-top">' +
+              '<span class="edr-date">' + esc(a.date) + '</span>' +
+              '<span class="edr-ch ' + expChannelTone(a.channel) + '">' + esc(a.channel) + '</span>' +
+              '<span class="ei-badge ' + expStatusTone(a.status) + '">' + esc(a.status) + '</span>' +
+              '</div>' +
+              '<div class="edr-title">' + esc(a.title) + '</div>' +
+              '<div class="edr-meta"><span>' + esc(a.resultDate) + '</span>' +
+              '<span class="edr-agent">수행 ' + esc(a.agent || '미표기') + '</span></div>' +
+              '</div>'
+          )
+          .join('') +
+        '</div></div>';
+    }
 
     if (exp.note) html += '<div class="exp-detail-note">' + esc(exp.note) + '</div>';
 
