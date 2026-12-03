@@ -3383,7 +3383,7 @@ button.jc-m {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ar-r1, .ar-r2, .ar-r3, .ar-r4, .ar-r5, .ar-sweep, .fb-blip, .ar-core, .hotspot .hk-gauge-fill { animation: none; }
+  .ar-r1, .ar-r2, .ar-r3, .ar-r4, .ar-r5, .ar-sweep, .fb-blip, .ar-core, .fr-ticks, .fr-mech, .fr-coils, .fr-glow, .fr-inner, .hotspot .hk-gauge-fill { animation: none; }
 }
 
 /* v109 미세 조정 — 원자로 코일 링을 더 얇고 촘촘하게, 핀 가시성 보정 */
@@ -3431,3 +3431,10 @@ button.jc-m {
 .ar-tri   { animation: rcSpinRev 45s linear infinite; }
 .ar-core  { animation: rcCore 3.4s ease-in-out infinite; }
 .ar-halo  { animation: rcHalo 5s ease-in-out infinite; }
+
+/* v131 — 작전 구역 센터 원자로 교체 (코일 + 블룸 글로우) */
+.fr-ticks { animation: rcSpin 120s linear infinite; }
+.fr-mech  { animation: rcSpinRev 90s linear infinite; }
+.fr-coils { animation: rcSpin 75s linear infinite; }
+.fr-glow  { animation: rcSpin 36s linear infinite; }
+.fr-inner { animation: rcSpinRev 22s linear infinite; }

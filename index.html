@@ -7,9 +7,9 @@
 <meta name="description" content="KIMART HQ — 걱정본부 통합 작전 상황실. 6개 작전 국, 에이전트 대기실, IT 사업부, 매일 자동 가동 스케줄.">
 <meta name="theme-color" content="#040811">
 <meta name="color-scheme" content="dark">
-<link rel="manifest" href="./manifest.json?v=130">
-<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=130">
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=130">
+<link rel="manifest" href="./manifest.json?v=131">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=131">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=131">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KIMART HQ">
@@ -17,7 +17,7 @@
 <meta property="og:title" content="KIMART HQ · JARVIS OPS">
 <meta property="og:description" content="걱정본부 통합 작전 상황실 — 6개 작전 국 · 대기실 · IT 사업부 · 자동 스케줄">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="./css/styles.css?v=130">
+<link rel="stylesheet" href="./css/styles.css?v=131">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
   <div class="hq-head-inner">
     <div class="brand">
       <span class="brand-mark-wrap">
-        <img class="brand-mark" src="./assets/icon-192.png?v=130" alt="" width="40" height="40">
+        <img class="brand-mark" src="./assets/icon-192.png?v=131" alt="" width="40" height="40">
       </span>
       <div class="brand-txt">
         <div class="brand-title">KIMART <span class="brand-accent">HQ</span></div>
@@ -67,7 +67,7 @@
     </div>
     <div class="jc-stage" aria-hidden="true">
       <div class="jc-bust">
-        <img class="jc-holo" src="./assets/jarvis_hologram.png?v=130" alt="">
+        <img class="jc-holo" src="./assets/jarvis_hologram.png?v=131" alt="">
         <span class="jc-eyes"></span>
         <div class="jc-reactor">
           <svg viewBox="0 0 400 400">
@@ -188,6 +188,19 @@
               <stop offset="56%" stop-color="#5EEBFF" stop-opacity=".50"/>
               <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
             </radialGradient>
+                        <linearGradient id="frCoil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DFFBFF"/>
+              <stop offset="38%" stop-color="#67E8F9"/>
+              <stop offset="62%" stop-color="#0E7490"/>
+              <stop offset="100%" stop-color="#A5F3FC"/>
+            </linearGradient>
+            <linearGradient id="frMech" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#164E63"/>
+              <stop offset="50%" stop-color="#082F3F"/>
+              <stop offset="100%" stop-color="#155E75"/>
+            </linearGradient>
+            <filter id="frBlur5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="frBlur10" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
             <pattern id="fbDots" width="26" height="26" patternUnits="userSpaceOnUse">
               <circle cx="1.5" cy="1.5" r="1.1" fill="#22D3EE" opacity=".16"/>
             </pattern>
@@ -241,30 +254,68 @@
             <path d="M609.7 387.3 L725.4 236.6 A206 206 0 0 0 703.0 221.6 L608.0 386.1 Z" fill="#7CF3FF" opacity="0.02"/>
             <line x1="600" y1="400" x2="806" y2="400" stroke="#EAFDFF" stroke-width="2.4" opacity=".72"/>
           </g>
-
-          <g class="ar-r1" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="5 13" stroke-opacity=".9">
-            <circle cx="600" cy="400" r="196"/>
+                    <g class="fr-ticks">
+            <circle cx="600" cy="400" r="184" fill="none" stroke="#155E75" stroke-width="10" stroke-dasharray="2.5 7.13" opacity=".8"/>
+            <circle cx="600" cy="400" r="175" fill="none" stroke="#0E7490" stroke-width="1.4" opacity=".7"/>
           </g>
-          <g class="ar-r2" fill="none" stroke="#00E5FF" stroke-width="12" stroke-dasharray="52 32" stroke-opacity=".36">
-            <circle cx="600" cy="400" r="168"/>
+          <g class="fr-mech">
+            <circle cx="600" cy="400" r="161" fill="none" stroke="url(#frMech)" stroke-width="20" stroke-dasharray="44 9.26"/>
+            <circle cx="600" cy="400" r="161" fill="none" stroke="#67E8F9" stroke-width="20" stroke-dasharray="1.5 51.76" opacity=".55"/>
+            <circle cx="600" cy="400" r="149" fill="none" stroke="#22D3EE" stroke-width="1.6" opacity=".8"/>
+            <circle cx="600" cy="400" r="173" fill="none" stroke="#22D3EE" stroke-width="1.6" opacity=".5"/>
           </g>
-          <g class="ar-r3" fill="none" stroke="#7CF3FF" stroke-width="2.4" stroke-dasharray="3 10" stroke-opacity=".85">
-            <circle cx="600" cy="400" r="132"/>
+          <g class="fr-coils">
+            <polygon points="580.0,253.0 620.0,253.0 620.0,273.0 580.0,273.0" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="580.0,253.0 620.0,253.0 620.0,273.0 580.0,273.0" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="582.0" y1="266.0" x2="618.0" y2="266.0" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="670.2,269.3 702.6,292.8 690.8,309.0 658.5,285.5" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="670.2,269.3 702.6,292.8 690.8,309.0 658.5,285.5" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="664.2" y1="281.0" x2="693.3" y2="302.2" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="733.6,335.6 746.0,373.6 727.0,379.8 714.6,341.7" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="733.6,335.6 746.0,373.6 727.0,379.8 714.6,341.7" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="721.9" y1="341.5" x2="733.0" y2="375.7" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="746.0,426.4 733.6,464.4 714.6,458.3 727.0,420.2" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="746.0,426.4 733.6,464.4 714.6,458.3 727.0,420.2" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="733.0" y1="424.3" x2="721.9" y2="458.5" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="702.6,507.2 670.2,530.7 658.5,514.5 690.8,491.0" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="702.6,507.2 670.2,530.7 658.5,514.5 690.8,491.0" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="693.3" y1="497.8" x2="664.2" y2="519.0" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="620.0,547.0 580.0,547.0 580.0,527.0 620.0,527.0" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="620.0,547.0 580.0,547.0 580.0,527.0 620.0,527.0" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="618.0" y1="534.0" x2="582.0" y2="534.0" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="529.8,530.7 497.4,507.2 509.2,491.0 541.5,514.5" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="529.8,530.7 497.4,507.2 509.2,491.0 541.5,514.5" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="535.8" y1="519.0" x2="506.7" y2="497.8" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="466.4,464.4 454.0,426.4 473.0,420.2 485.4,458.3" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="466.4,464.4 454.0,426.4 473.0,420.2 485.4,458.3" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="478.1" y1="458.5" x2="467.0" y2="424.3" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="454.0,373.6 466.4,335.6 485.4,341.7 473.0,379.8" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="454.0,373.6 466.4,335.6 485.4,341.7 473.0,379.8" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="467.0" y1="375.7" x2="478.1" y2="341.5" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <polygon points="497.4,292.8 529.8,269.3 541.5,285.5 509.2,309.0" fill="#22D3EE" opacity=".35" filter="url(#frBlur5)"/>
+            <polygon points="497.4,292.8 529.8,269.3 541.5,285.5 509.2,309.0" fill="url(#frCoil)" stroke="#CFFAFE" stroke-width="1.2"/>
+            <line x1="506.7" y1="302.2" x2="535.8" y2="281.0" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <circle cx="600" cy="400" r="125" fill="none" stroke="#0E7490" stroke-width="2" opacity=".8"/>
+          </g>
+          <g class="fr-glow">
+            <circle cx="600" cy="400" r="110" fill="none" stroke="#22D3EE" stroke-width="16" stroke-dasharray="26 8.55" opacity=".75" filter="url(#frBlur10)"/>
+            <circle cx="600" cy="400" r="110" fill="none" stroke="#38E1FF" stroke-width="14" stroke-dasharray="26 8.55" opacity=".95"/>
+            <circle cx="600" cy="400" r="110" fill="none" stroke="#EAFDFF" stroke-width="5" stroke-dasharray="26 8.55" opacity=".95"/>
+          </g>
+          <g class="fr-inner">
+            <circle cx="600" cy="400" r="90" fill="none" stroke="#7CF3FF" stroke-width="2.4" stroke-dasharray="40 12 8 12" opacity=".95"/>
+            <circle cx="600" cy="400" r="82" fill="none" stroke="#22D3EE" stroke-width="5" stroke-dasharray="10 11.5" opacity=".6"/>
           </g>
           <g class="ar-r4" fill="none" stroke="#B9F8FF">
             <polygon points="600,304 683.1,448 516.9,448" stroke-width="1.6" stroke-opacity=".7"/>
             <polygon points="662,400 631,453.7 569,453.7 538,400 569,346.3 631,346.3" stroke-width="1" stroke-opacity=".35"/>
           </g>
-          <g class="ar-r5" fill="none" stroke="#22D3EE" stroke-width="16" stroke-opacity=".34">
-            <circle cx="600" cy="400" r="114" stroke-dasharray="46 25.6"/>
+                    <circle cx="600" cy="400" r="56" fill="#22D3EE" opacity=".5" filter="url(#frBlur10)"/>
+          <g class="ar-core">
+            <circle cx="600" cy="400" r="40" fill="url(#fbCore)"/>
+            <circle cx="600" cy="400" r="16" fill="#FFFFFF"/>
+            <circle cx="600" cy="400" r="25" fill="none" stroke="#EAFDFF" stroke-width="2" opacity=".9"/>
           </g>
-          <g class="ar-r6" fill="none" stroke="#7CF3FF" stroke-width="2" stroke-opacity=".5">
-            <circle cx="600" cy="400" r="68" stroke-dasharray="2 7"/>
-          </g>
-          <circle class="ar-core" cx="600" cy="400" r="56" fill="url(#fbCore)"/>
-          <circle cx="600" cy="400" r="46" fill="none" stroke="#EAFDFF" stroke-width="1.8" stroke-opacity=".85"/>
-          <circle cx="600" cy="400" r="21" fill="#EAFDFF" opacity=".95"/>
-          <circle cx="600" cy="400" r="8" fill="#FFFFFF"/>
         </svg>
         <span class="fb-tag fb-tag-bl">RADAR GRID · 8 CONTACTS</span>
         <span class="fb-tag fb-tag-br">ARC REACTOR · 100%</span>
@@ -381,7 +432,7 @@
   <div id="sheetBody"></div>
 </aside>
 
-<script src="./js/data.js?v=130"></script>
-<script src="./js/app.js?v=130"></script>
+<script src="./js/data.js?v=131"></script>
+<script src="./js/app.js?v=131"></script>
 </body>
 </html>
