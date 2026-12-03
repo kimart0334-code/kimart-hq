@@ -130,14 +130,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/3 09:20 기준',
+  updated: '12/3 17:26 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '50',
+      value: '51',
       unit: '건',
-      sub: '오늘 12/3 +16건 · 설문 48 · 체험단 2',
+      sub: '오늘 12/3 +17건 · 설문 49 · 체험단 2',
       tone: 'cyan'
     },
     {
@@ -168,6 +168,7 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-03', channel: '공공 설문', title: '한국환경산업기술원 · 환경보건포털 콘텐츠 추천 이벤트', prize: '배스킨라빈스 파인트 100명', resultDate: '12/07', status: '응모 완료' },
     { date: '12-03', channel: '공공 설문', title: '한국원자력통제기술원 · 뉴스레터 만족도', prize: 'BHC 3만 · 교보 2만 · 네이버페이 1만', resultDate: '미공지', status: '제출 완료' },
     { date: '12-03', channel: '공공 설문', title: '방송미디어통신위원회 · 2026 정책홍보 만족도', prize: '커피 1만원 80명', resultDate: '12/14', status: '제출 완료' },
     { date: '12-03', channel: '공공 설문', title: '원자력안전정보공유포털 · 홍보 콘텐츠 설문', prize: '올리브영 1만원 100명', resultDate: '12/09', status: '제출 완료' },
