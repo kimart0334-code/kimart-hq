@@ -3346,3 +3346,15 @@ body::after {
   .map-wrap .hotspot::after { width: 10px; height: 10px; }
   .hk-code { font-size: 7px; }
 }
+
+/* v110 — 보드 하단 HUD 태그가 코너 브래킷에 가리지 않게 안쪽으로 */
+.fb-tag { bottom: 11px; z-index: 3; }
+.fb-tag-bl { left: 34px; }
+.fb-tag-br { right: 34px; }
+@media (max-width: 699px) {
+  .fb-tag { bottom: 8px; }
+  .fb-tag-bl { left: 24px; }
+  .fb-tag-br { right: 24px; }
+  .hk-code { color: rgba(178, 249, 255, 0.92); }
+  .hotspot[data-kind="room"] .hk-code { color: rgba(255, 224, 170, 0.92); }
+}
