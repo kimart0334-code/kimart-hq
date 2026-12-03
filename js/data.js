@@ -115,14 +115,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/3 22:00 기준',
+  updated: '12/3 23:27 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '59',
+      value: '65',
       unit: '건',
-      sub: '오늘 12/3 +25건 · 설문 57 · 체험단 2',
+      sub: '오늘 12/3 +31건 · 부이 기록 6건 반영 (보류 7건 별도 표시)',
       tone: 'cyan'
     },
     {
@@ -153,6 +153,19 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-03', channel: '공공 설문', title: '대한민국 정부 · 어르신 정책 홍보 캠페인 설문', prize: '상품권 1만원 10명 · 베이커리 5천원 20명 · 편의점 2천원 150명', resultDate: '마감 12/06', status: '응모 완료' },
+    { date: '12-03', channel: '공공 설문', title: '대구오페라하우스 · SNS 만족도 조사', prize: '배민 상품권 1만원 10명 · 커피 기프티콘 30명', resultDate: '마감 12/13', status: '응모 완료' },
+    { date: '12-03', channel: 'SNS 이벤트', title: '식품의약품안전처 · 김장 꿀팁 인스타 댓글 이벤트', prize: '경품 미확인', resultDate: '12/08 발표', status: '응모 완료' },
+    { date: '12-03', channel: '공모', title: '기프트하다 · 슬로건 공모 (이메일 제출)', prize: '경품 미확인', resultDate: '마감 12/31', status: '제출 완료' },
+    { date: '12-03', channel: '공모', title: '신안 1004섬 분재정원 · 새 이름 공모 (이메일 제출)', prize: '경품 미확인', resultDate: '마감 12/23', status: '제출 완료' },
+    { date: '12-03', channel: '공공 설문', title: '부산관광공사 · 올 겨울 부산처방전 이벤트', prize: '부산 온기 꾸러미 150명', resultDate: '마감 2027/01/04', status: '응모 완료' },
+    { date: '12-03', channel: '공공 설문', title: '정책브리핑 · 뉴스레터 설문 (부이 확인 중)', prize: '-', resultDate: '접수 확인 불가 · 사용자 확인 대기', status: '보류' },
+    { date: '12-03', channel: '공모', title: '아산시 · 시민참여 플랫폼 이름 공모', prize: '-', resultDate: '로그인 필요 · 사용자 제출 예정', status: '보류' },
+    { date: '12-03', channel: '공모', title: '전북연구원 · 도민정책 아이디어 공모', prize: '-', resultDate: '사용자 제출 예정 · 마감 12/08', status: '보류' },
+    { date: '12-03', channel: '공공 설문', title: '우체국보험 · 설문', prize: '-', resultDate: '온라인 고객 한정 · 건너뜀', status: '보류' },
+    { date: '12-03', channel: '공공 설문', title: '모두의 광장 · 만족도', prize: '-', resultDate: '로그인 필요', status: '보류' },
+    { date: '12-03', channel: '공모', title: '경찰청 · 인권주간 슬로건', prize: '-', resultDate: '이미지 제작 필요', status: '보류' },
+    { date: '12-03', channel: '공공 설문', title: '한국세라믹기술원 · 안전제안', prize: '-', resultDate: '조기 마감', status: '보류' },
     { date: '12-03', channel: '공공 설문', title: '식약처 · 튼튼먹거리 매장 설문', prize: '편의점 쿠폰 5천원 600명', resultDate: '미공지', status: '응모 완료' },
     { date: '12-03', channel: '공공 설문', title: '충남문화포털 · 이용자 만족도 조사', prize: '투썸 커피 기프티콘 460명', resultDate: '12/15', status: '응모 완료' },
     { date: '12-03', channel: '공공 설문', title: '강원문화재단 · 2026 고객만족도 조사', prize: '커피 쿠폰 100명', resultDate: '12/11', status: '응모 완료' },
