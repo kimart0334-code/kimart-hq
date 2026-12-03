@@ -350,9 +350,30 @@
     const ddEl = $('#jcDday');
     if (ddEl) ddEl.textContent = deadlineText().text;
 
-    const flow = DIVISIONS.find((d) => d.progress && d.id === 'div-03');
+    const flow = DIVISIONS.find((d) => d.progress && d.progress.sub && /Flow/.test(d.progress.sub));
+    const flowMatch = flow && flow.progress.sub.match(/(\d+)\s*\/\s*(\d+)/);
     const flowEl = $('#jcFlow');
-    if (flowEl && flow) flowEl.textContent = flow.progress.value + '/' + flow.progress.max;
+    if (flowEl && flowMatch) flowEl.textContent = flowMatch[1] + '/' + flowMatch[2];
+
+    /* 우측 SYSTEM STATUS 바 */
+    const setBar = (barId, valId, value, max) => {
+      const bar = $('#' + barId);
+      const val = $('#' + valId);
+      const pct = max ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (val) val.textContent = value + '/' + max;
+    };
+    const adTarget = (HQ_META.adpost && HQ_META.adpost.target) || 50;
+    if (blogs.length) setBar('jcBarBlog', 'jcValBlog', total, adTarget * blogs.length);
+    const sale = (HQ_META.motsantem && HQ_META.motsantem.sales) || 0;
+    const saleMax = (HQ_META.motsantem && HQ_META.motsantem.target) || 1;
+    setBar('jcBarSale', 'jcValSale', sale, saleMax);
+    if (flowMatch) setBar('jcBarFlow', 'jcValFlow', Number(flowMatch[1]), Number(flowMatch[2]));
+
+    const syncEl = $('#jcSync');
+    const upd = (HQ_META.adpost && HQ_META.adpost.updated) || '';
+    const dm = upd.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (syncEl && dm) syncEl.textContent = 'DATA SYNC · ' + dm[2] + '/' + dm[3];
 
     const subEl = $('#jcSub');
     if (subEl) {
