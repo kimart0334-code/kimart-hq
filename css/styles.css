@@ -3337,3 +3337,12 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .ar-r1, .ar-r2, .ar-r3, .ar-r4, .ar-r5, .ar-sweep, .fb-blip, .ar-core, .hotspot .hk-gauge-fill { animation: none; }
 }
+
+/* v109 미세 조정 — 원자로 코일 링을 더 얇고 촘촘하게, 핀 가시성 보정 */
+.ar-r2 circle { stroke-width: 8 !important; stroke-dasharray: 44 30 !important; stroke-opacity: 0.42; }
+.ar-r5 circle { stroke-width: 13 !important; stroke-dasharray: 30 15 !important; stroke-opacity: 0.32; }
+.map-wrap .hotspot::after { width: 12px; height: 12px; }
+@media (max-width: 699px) {
+  .map-wrap .hotspot::after { width: 10px; height: 10px; }
+  .hk-code { font-size: 7px; }
+}
