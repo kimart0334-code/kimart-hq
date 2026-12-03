@@ -3130,7 +3130,9 @@ body::after {
 
 @media (min-width: 1020px) {
   .view { padding: 20px 14px 6px; }
-  .jc-stage { flex-basis: 204px; width: 204px; }
+  .jarvis-core { justify-content: space-between; }
+  .jc-left { flex: 0 1 auto; max-width: 520px; }
+  .jc-stage { flex-basis: 210px; width: 210px; }
   .jc-right { flex: 0 0 200px; width: 200px; }
   .jc-r { grid-template-columns: 42px minmax(0, 1fr) 56px; gap: 8px; }
   .jc-r-k { font-size: 10.5px; }
