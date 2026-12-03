@@ -442,7 +442,8 @@
     }
     btn.innerHTML =
       stateHtml +
-      '<span class="hk-label">' + shortLabel + '</span>';
+      '<span class="hk-label">' + shortLabel + '</span>' +
+      '<span class="hk-code">' + item.code + '</span>';
 
     btn.addEventListener('click', () => openEntry(item.id));
     return btn;

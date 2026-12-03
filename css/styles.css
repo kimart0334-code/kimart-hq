@@ -3149,3 +3149,191 @@ body::after {
 
 /* Windows/Android 스크롤바 톤 */
 * { scrollbar-width: thin; scrollbar-color: rgba(34, 211, 238, 0.35) rgba(4, 10, 19, 0.6); }
+
+/* ============================================================
+   v108 · J.A.R.V.I.S. ARC-REACTOR TACTICAL FLOOR (2026-12-03)
+   크리스마스 트리 디오라마를 걷어내고 작전실 지도를
+   홀로그램 레이더 보드로 교체한 레이어입니다.
+   ============================================================ */
+
+.map-wrap {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  background:
+    radial-gradient(120% 90% at 50% 50%, #0A2233 0%, #061523 46%, #03080F 100%);
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  box-shadow:
+    inset 0 0 70px rgba(0, 0, 0, 0.72),
+    0 0 32px rgba(34, 211, 238, 0.12);
+  isolation: isolate;
+}
+
+.floor-board { position: absolute; inset: 0; overflow: hidden; }
+
+.fb-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.18));
+}
+
+.fb-svg g { transform-box: view-box; transform-origin: 600px 400px; }
+
+.fb-deg,
+.fb-sec {
+  font-family: var(--mono);
+  fill: #7CF3FF;
+  letter-spacing: 0.22em;
+  pointer-events: none;
+}
+.fb-deg { font-size: 12px; fill-opacity: 0.55; letter-spacing: 0.14em; }
+.fb-sec { font-size: 10.5px; fill-opacity: 0.38; letter-spacing: 0.3em; }
+
+.fb-blip {
+  fill: #B9F8FF;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.95));
+  animation: fbBlip 4.2s ease-in-out infinite;
+}
+
+@keyframes fbBlip {
+  0%, 100% { opacity: 0.15; }
+  12% { opacity: 1; }
+  38% { opacity: 0.25; }
+  55% { opacity: 0.8; }
+  78% { opacity: 0.2; }
+}
+
+.ar-r1 { animation: rcSpin 62s linear infinite; }
+.ar-r2 { animation: rcSpinRev 38s linear infinite; }
+.ar-r3 { animation: rcSpin 26s linear infinite; }
+.ar-r4 { animation: rcSpinRev 17s linear infinite; }
+.ar-r5 { animation: rcSpin 21s linear infinite; }
+.ar-sweep { animation: rcSpin 6.4s linear infinite; opacity: 0.85; }
+.ar-core { animation: rcCore 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* 상단 코어(아이언맨)와 같은 시안 톤으로 이어지는 프로젝션 광 */
+.fb-tag {
+  position: absolute;
+  bottom: 7px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  color: rgba(124, 243, 255, 0.5);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.fb-tag-bl { left: 11px; }
+.fb-tag-br { right: 11px; }
+
+/* 레이더 위 오버레이 톤 보정 */
+.map-tint {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.05), transparent 58%),
+    linear-gradient(180deg, rgba(2, 8, 16, 0.62), rgba(2, 8, 16, 0) 20%, rgba(2, 8, 16, 0) 78%, rgba(2, 8, 16, 0.66));
+}
+.map-scan { opacity: 0.32; }
+.map-scan::after {
+  height: 20%;
+  background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.10), rgba(124, 243, 255, 0.16) 50%, rgba(34, 211, 238, 0.10) 60%, transparent);
+  animation-duration: 7.5s;
+}
+
+/* ---------- 레이더 위 핫스팟 핀 ---------- */
+.map-wrap .hotspot { z-index: 6; }
+
+.hotspot::after {
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle at 50% 40%, #EAFDFF 0 32%, #22D3EE 78%);
+  border: 1.5px solid rgba(185, 248, 255, 0.95);
+  box-shadow:
+    0 0 12px rgba(34, 211, 238, 0.95),
+    0 0 0 3px rgba(34, 211, 238, 0.14),
+    0 0 22px rgba(34, 211, 238, 0.35);
+}
+.hotspot[data-kind="room"]::after {
+  background: radial-gradient(circle at 50% 40%, #FFF4DA 0 32%, #FFC861 78%);
+  border-color: rgba(255, 224, 163, 0.95);
+  box-shadow:
+    0 0 12px rgba(255, 200, 97, 0.9),
+    0 0 0 3px rgba(255, 200, 97, 0.14),
+    0 0 22px rgba(255, 200, 97, 0.32);
+}
+
+.hk-code {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: rgba(160, 246, 255, 0.78);
+  text-shadow: 0 0 7px rgba(34, 211, 238, 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hotspot[data-kind="room"] .hk-code { color: rgba(255, 216, 154, 0.8); text-shadow: 0 0 7px rgba(255, 200, 97, 0.6); }
+
+.hk-next {
+  font-size: 8.5px;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+}
+
+/* 요원 상태(zZ·게이지) — 그림이 없어진 만큼 상태 칩은 다시 보이게 */
+.hotspot .hk-zzz {
+  display: inline-flex !important;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  line-height: 1;
+  color: #9FE9FF;
+  background: rgba(4, 16, 26, 0.85);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 3px;
+  padding: 1.5px 4px;
+  text-shadow: 0 0 6px rgba(34, 211, 238, 0.6);
+}
+.hotspot .hk-gauge {
+  display: block !important;
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(34, 211, 238, 0.18);
+  overflow: hidden;
+}
+.hotspot .hk-gauge-fill {
+  display: block;
+  height: 100%;
+  width: 62%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.55), #7CF3FF);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
+  animation: hkGauge 3.4s ease-in-out infinite;
+}
+@keyframes hkGauge {
+  0%, 100% { width: 38%; }
+  50% { width: 88%; }
+}
+
+@media (max-width: 699px) {
+  .hk-code { font-size: 6.5px; letter-spacing: 0.04em; }
+  .hk-next { font-size: 7.5px; padding: 1px 4px; }
+  .hotspot .hk-zzz { font-size: 7.5px; padding: 1px 3px; }
+  .hotspot .hk-gauge { width: 24px; height: 2.5px; }
+  .hotspot { gap: 2px; padding: 10px; }
+  .hotspot::after { width: 9px; height: 9px; }
+  .fb-sec { display: none; }
+  .fb-deg { font-size: 9px; }
+  .fb-tag { font-size: 6px; letter-spacing: 0.1em; bottom: 4px; }
+  .fb-tag-bl { left: 7px; }
+  .fb-tag-br { right: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-r1, .ar-r2, .ar-r3, .ar-r4, .ar-r5, .ar-sweep, .fb-blip, .ar-core, .hotspot .hk-gauge-fill { animation: none; }
+}
