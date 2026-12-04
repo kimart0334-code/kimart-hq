@@ -20,7 +20,7 @@ const HQ_META = {
     blogs: [
       { name: '모카', count: 38, today: 1, nbToday: 0, nbTotal: 71, approved: true },
       { name: '호야', count: 12, today: 1, nbToday: 0, nbTotal: 39 },
-      { name: '테디', count: 37, today: 0, nbToday: 0, nbTotal: 46 }
+      { name: '테디', count: 38, today: 1, nbToday: 0, nbTotal: 46 }
     ]
   },
   hotTopics: {
