@@ -123,14 +123,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/5 06:00 기준',
+  updated: '12/5 08:35 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '123',
+      value: '130',
       unit: '건',
-      sub: '오늘 12/5 0건 · 어제 +44건(피클 40·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
+      sub: '오늘 12/5 +7건(피클 7) · 어제 +44건(피클 40·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
       tone: 'cyan'
     },
     {
@@ -161,6 +161,13 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-05', channel: '공공 투표', title: '서울시·다음 · 2026 서울 인플루언서 어워즈 온라인 투표', prize: '커피 쿠폰 500명', resultDate: '12/10', status: '제출 완료', agent: '피클' },
+    { date: '12-05', channel: '공공 퀴즈', title: '한국고용정보원 · 사이버진로교육센터 이모지 퀴즈', prize: '컴포즈 아아 600명', resultDate: '12/09', status: '제출 완료', agent: '피클' },
+    { date: '12-05', channel: '공공 설문', title: '한국과학창의재단 · 2026 사이언스타임즈 하반기 만족도 조사', prize: '모바일 기프티콘 100명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-05', channel: '공공 설문', title: '한국건강증진개발원 · 2026 홈페이지 사용자 만족도', prize: '경품 미확인', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-05', channel: '공공 이벤트', title: '국민체육진흥공단 · KSPO 핵심가치 유형테스트 인증', prize: '커피 5천원 200명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-05', channel: '공공 퀴즈', title: '경기도 · 나의 경기도 핫 뉴스레터 숨은 글자 퀴즈(2주차)', prize: '네이버페이 5천원 200명', resultDate: '12/30', status: '제출 완료', agent: '피클' },
+    { date: '12-05', channel: '공공 설문', title: '연수문화재단 · 2026 고객 만족도 조사', prize: '폴딩 매트·다이어리 50명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '경기도농수산진흥원 · 2026년 홍보 효과 설문조사', prize: '아메리카노 50명', resultDate: '12/16', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '김포문화재단 · 2026 문화G기 시민 만족도 조사', prize: '스타벅스 1만원 40명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '충청남도 · 충남관광 2026 SNS 만족도 조사', prize: '올리브영 1만원 30명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
