@@ -8,11 +8,10 @@ const SHELL = [
   './js/app.js?v=139',
   './manifest.json?v=139',
   './assets/jarvis_hologram.png?v=139',
-  './assets/icon-192.png?v=138',
-  './assets/icon-512.png?v=138',
-  './assets/apple-touch-icon.png?v=138',
-  './assets/favicon-32.png?v=138'
-];
+  './assets/icon-192.png?v=139',
+  './assets/icon-512.png?v=139',
+  './assets/apple-touch-icon.png?v=139',
+  './assets/favicon-32.png?v=139'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
