@@ -68,7 +68,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-6(못산템 0/1) · 블로그 84글(모카37·테디36·호야11) · Flow 10/50종'
+    text: 'D-6(못산템 0/1) · 블로그 85글(모카37·테디37·호야11) · Flow 10/50종'
   },
   todayTodos: {
     note: '오늘(12/3) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
@@ -115,14 +115,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/3 23:46 기준',
+  updated: '12/4 11:00 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '79',
+      value: '85',
       unit: '건',
-      sub: '오늘 12/3 +45건 · 건별 수행 에이전트 표시 · 보류 7건은 별도 표시',
+      sub: '오늘 12/4 +6건(피클 5·부이 1) · 건별 수행 에이전트 표시 · 보류 7건 별도',
       tone: 'cyan'
     },
     {
@@ -153,6 +153,12 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-04', channel: '공공 설문', title: '성평등가족부 · 2026년도 대표 누리집 이용 만족도 조사', prize: '커피·제과 상품권 1만원 300명', resultDate: '12/24', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '대한민국 정부 · 〈모두의 카드〉 정책 홍보 캠페인 설문', prize: '백화점 3만원 5명·치킨 10명·커피 85명', resultDate: '12/18', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '인천교통공사 · 경영성과 BEST 10 선호도 조사', prize: '스타벅스 1만원권 10명', resultDate: '12/09', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '재정경제부 · 월급방위대 직장인 생계비 경감 의견수렴', prize: '커피 1만원 30명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '통영시 · 대표 명품 수산물 설문조사', prize: '스타벅스 5천원 100명', resultDate: '12/23', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '한국문화원연합회 · 2026 지역N문화 만족도 조사', prize: '이디야 100명·카카오 3만원 10명', resultDate: '12/18', status: '제출 완료', agent: '부이' },
     { date: '12-03', channel: '공공 투표', title: '부천시 · 10대 뉴스 투표', prize: '경품 미확인', resultDate: '미확인', status: '제출 완료', agent: '부이' },
     { date: '12-03', channel: '공공 설문', title: '부천시 · 시정홍보 인지도 설문', prize: '메가MGC커피 메가 꿀 조합 세트 30명', resultDate: '12/11', status: '제출 완료', agent: '부이' },
     { date: '12-03', channel: '공공 설문', title: '안양시 · 우리안양 소식지 설문', prize: '경품 미확인', resultDate: '미확인', status: '제출 완료', agent: '부이' },
