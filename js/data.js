@@ -123,14 +123,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/4 22:10 기준',
+  updated: '12/4 22:37 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '119',
+      value: '123',
       unit: '건',
-      sub: '오늘 12/4 +40건(피클 36·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
+      sub: '오늘 12/4 +44건(피클 40·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
       tone: 'cyan'
     },
     {
@@ -161,6 +161,10 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-04', channel: '공공 설문', title: '경기도농수산진흥원 · 2026년 홍보 효과 설문조사', prize: '아메리카노 50명', resultDate: '12/16', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '김포문화재단 · 2026 문화G기 시민 만족도 조사', prize: '스타벅스 1만원 40명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '충청남도 · 충남관광 2026 SNS 만족도 조사', prize: '올리브영 1만원 30명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '전통시장육성재단 · 2026 청년상인 홍보 설문조사', prize: '온누리 10만·메가커피 100명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '광주교통공사 · 혁신ESG 시민투표', prize: '음료교환권 120명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '서울교통공사 · 교통약자·임산부 배려석 설문', prize: '올리브영 5천원', resultDate: '미공지', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '서울 노원구 · 마음건강 4행시', prize: '간식 쿠폰 200명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
