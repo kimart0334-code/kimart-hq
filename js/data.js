@@ -8,7 +8,7 @@ const HQ_META = {
   title: 'KIMART HQ',
   subtitle: 'CLASSIFIED OPS',
   org: '걱정본부 통합 작전 상황실',
-  stage: { no: 1, total: 4, name: '블로그 키우기 — 애드포스트 승인이 목표' },
+  stage: { no: 2, total: 4, name: '모카 애드포스트 승인 완료 🎉 — 다음은 일 방문자 500+ · 테디/호야 승인' },
   deadline: {
     date: '2026-12-10',
     label: '못산템 판매 1건 마감',
@@ -16,9 +16,9 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-04 공개 글 기준',
+    updated: '2026-12-04 · 모카 애드포스트 승인 완료 🎉',
     blogs: [
-      { name: '모카', count: 38, today: 1, nbToday: 0, nbTotal: 71 },
+      { name: '모카', count: 38, today: 1, nbToday: 0, nbTotal: 71, approved: true },
       { name: '호야', count: 12, today: 1, nbToday: 0, nbTotal: 39 },
       { name: '테디', count: 37, today: 0, nbToday: 0, nbTotal: 46 }
     ]
@@ -68,11 +68,12 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-6(못산템 0/1) · 블로그 85글(모카37·테디37·호야11) · Flow 10/50종'
+    text: 'D-6(못산템 0/1) · 모카 애드포스트 승인🎉 · 87글(모카38·테디37·호야12) · Flow 10/50종'
   },
   todayTodos: {
     note: '오늘(12/3) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
     tasks: [
+      { text: '[경축🎉] 모카(모카의 한입노트) 네이버 애드포스트 승인 완료!', done: true },
       { text: '[원장님] 모카 보호조치 해제 (본인 인증) · 회사 PC 크롬 확장 연결 · 모카 QR 로그인 성공', done: true },
       { text: '[뮤즈] 모카 자색양파·닭가슴살 임시저장 교체 + 자색양파 교정 완료 (태그 11개 재확인)', done: true },
       { text: '[뮤즈] 소신식 강조·분량 기준 확정 · 양 공장 반영·배포 (v94)', done: true },
