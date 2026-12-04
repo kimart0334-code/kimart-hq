@@ -116,14 +116,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/4 17:00 기준',
+  updated: '12/4 22:10 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '104',
+      value: '119',
       unit: '건',
-      sub: '오늘 12/4 +25건(피클 22·부이 3) · 건별 수행 에이전트 표시 · 보류 7건 별도',
+      sub: '오늘 12/4 +40건(피클 36·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
       tone: 'cyan'
     },
     {
@@ -154,6 +154,21 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-04', channel: '공공 설문', title: '광주교통공사 · 혁신ESG 시민투표', prize: '음료교환권 120명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '서울교통공사 · 교통약자·임산부 배려석 설문', prize: '올리브영 5천원', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '서울 노원구 · 마음건강 4행시', prize: '간식 쿠폰 200명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '하남시 · 청정하남 12월 독자퀴즈', prize: '기프티콘', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '삼척시 · SNS 해맞이 명소 퀴즈', prize: '네이버페이 5천원 135명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '대전 동구 · 가오도서관 이용자 만족도', prize: '독서키트 등', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '서울 마포구 · 내고장마포 만족도', prize: '모바일상품권 50명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '국민연금공단 · 웹진 OX퀴즈', prize: '편의점 1만원 15명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '국민연금공단 · 웹진 초성퀴즈', prize: '편의점 1만원 15명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '해양환경공단 · 온라인 교육센터 만족도', prize: '커피 90·케이크 10', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '광주 광산구 · 광산뮤직ON 시민의견수렴', prize: '커피 1만원 150명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '경기도박물관 · 온라인 홍보 만족도', prize: '컴포즈 카페라떼', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '한국석유공사 · 하반기 SNS 만족도', prize: '편의점 5천원 120명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공공 설문', title: '한국해양과학기술원 · KIOST SNS채널 만족도', prize: '올리브영 3만·배민 5천', resultDate: '미공지', status: '제출 완료', agent: '피클' },
+    { date: '12-04', channel: '공모전', title: '인사혁신처 · 국민추천제 첫 문장 공모', prize: '커피 1만원 165명 등', resultDate: '27년 1월', status: '제출 완료', agent: '부이' },
     { date: '12-04', channel: '공공 설문', title: '부산항만공사 · 북항 재개발사업 국민체감도 설문', prize: '커피 쿠폰 50명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '인천관광공사 · BEST CONTENT AWARDS 투표', prize: '미공지', resultDate: '12/18', status: '제출 완료', agent: '피클' },
     { date: '12-04', channel: '공공 설문', title: '안양시 · 2026 시민이 뽑은 안양시 10대 뉴스', prize: '메가커피 50명', resultDate: '미공지', status: '제출 완료', agent: '피클' },
