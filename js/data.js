@@ -18,7 +18,7 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-06 공개 글 기준',
     blogs: [
-      { name: '모카', count: 43, today: 0, nbToday: 0, nbTotal: 71, approved: true },
+      { name: '모카', count: 44, today: 0, nbToday: 0, nbTotal: 71, approved: true },
       { name: '호야', count: 15, today: 0, nbToday: 0, nbTotal: 39 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
