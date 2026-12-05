@@ -1012,9 +1012,9 @@
     return wbClip(t, 26);
   }
 
-  function renderWinBoard() {
+  function renderWinBoard(hostSel, monthSel) {
     const tr = typeof HQ_WIN_TRACKER !== 'undefined' ? HQ_WIN_TRACKER : null;
-    const host = $('#winBoardBody');
+    const host = $(hostSel || '#winBoardBody');
     if (!host) return;
     if (!tr) {
       host.innerHTML = '';
@@ -1140,8 +1140,50 @@
           (moreDays > 0 ? ' · 이후 ' + moreDays + '일 더' : '') + '</div>' +
       '</div>';
 
-    const monthHint = $('#winBoardMonth');
+    const monthHint = $(monthSel || '#winBoardMonth');
     if (monthHint) monthHint.textContent = (tr.monthLabel || '') + ' · ' + (tr.updated || '집계 중');
+  }
+
+  /* ---------- 아크 원자로 코어 → 월간 당첨 성과 보드 단독 모달 (v166) ---------- */
+  let winModalOpen = false;
+  let winModalFocus = null;
+
+  function openWinModal() {
+    const modal = $('#winModal');
+    if (!modal) return;
+
+    renderWinBoard('#winModalBody', '#winModalMonth');
+
+    winModalFocus = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('win-modal-open');
+    winModalOpen = true;
+
+    try {
+      history.pushState({ winBoard: 1 }, '');
+    } catch (e) { /* file:// or restricted history */ }
+
+    setTimeout(() => {
+      const c = $('#winModalClose');
+      if (c) c.focus({ preventScroll: true });
+    }, 60);
+  }
+
+  function closeWinModal(fromPop) {
+    if (!winModalOpen) return;
+    winModalOpen = false;
+    document.body.classList.remove('win-modal-open');
+    const modal = $('#winModal');
+    if (modal) {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    if (!fromPop && history.state && history.state.winBoard) {
+      history.back();
+    } else if (winModalFocus && winModalFocus.focus) {
+      winModalFocus.focus({ preventScroll: true });
+    }
   }
 
   function renderExperience() {
@@ -1609,14 +1651,39 @@
       });
     }
 
+    /* 아크 원자로 코어(자비스 가슴 + 전술 레이더 중앙) → 월간 당첨 성과 보드 모달 */
+    ['jcReactor', 'fbCoreBtn'].forEach((id) => {
+      const btn = $('#' + id);
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openWinModal();
+      });
+    });
+
+    const winCloseBtn = $('#winModalClose');
+    if (winCloseBtn) winCloseBtn.addEventListener('click', () => closeWinModal(false));
+
+    const winBackdrop = $('#winModalBackdrop');
+    if (winBackdrop) winBackdrop.addEventListener('click', () => closeWinModal(false));
+
     const backdrop = $('.sheet-backdrop');
     if (backdrop) backdrop.addEventListener('click', () => closeSheet(false));
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sheetOpen) closeSheet(false);
+      if (e.key !== 'Escape') return;
+      if (winModalOpen) {
+        closeWinModal(false);
+        return;
+      }
+      if (sheetOpen) closeSheet(false);
     });
 
     window.addEventListener('popstate', () => {
+      if (winModalOpen) {
+        closeWinModal(true);
+        return;
+      }
       if (sheetOpen) closeSheet(true);
     });
 

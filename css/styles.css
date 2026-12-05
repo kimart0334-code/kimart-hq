@@ -3719,3 +3719,215 @@ button.jc-m {
   .wb-body { gap: 11px; }
   .wb-tl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ============================================================
+   v166 — 아크 원자로 코어 → 월간 당첨 성과 보드 단독 모달
+   · 자비스 가슴 코어(.jc-reactor)와 전술 레이더 중앙(.fb-core-btn)을
+     누르면 같은 renderWinBoard()로 그린 성과 보드가 HUD 모달로 뜹니다.
+   ============================================================ */
+
+/* 코어 탭 힌트 (히어로 상단 라인 우측) */
+.jc-eyebrow-tip {
+  margin-left: auto;
+  padding-left: 8px;
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #7E9CB5;
+  white-space: nowrap;
+}
+
+/* 자비스 가슴 아크 원자로 = 버튼 */
+.jc-reactor { pointer-events: auto; }
+button.jc-reactor {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+button.jc-reactor:hover { transform: translate(-50%, -50%) scale(1.04); }
+button.jc-reactor:active { transform: translate(-50%, -50%) scale(0.97); }
+button.jc-reactor:hover svg { filter: drop-shadow(0 0 11px rgba(34, 211, 238, 0.95)); }
+button.jc-reactor:focus-visible { outline: 1px solid rgba(124, 243, 255, 0.8); outline-offset: 3px; }
+
+/* 전술 레이더 중앙 코어 = 버튼 (옅은 골드 리티클) */
+.fb-core-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 1px dashed rgba(255, 200, 97, 0.30);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: fbCoreBreath 6.4s ease-in-out infinite;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fb-core-btn:hover,
+.fb-core-btn:focus-visible {
+  border-color: rgba(255, 200, 97, 0.85);
+  box-shadow: 0 0 14px rgba(255, 200, 97, 0.35);
+  outline: none;
+}
+.fb-core-btn:active { border-color: #FFD79A; }
+@keyframes fbCoreBreath {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ---------- 모달 ---------- */
+body.win-modal-open { overflow: hidden; }
+
+.wb-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 11px calc(10px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.wb-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.wb-modal-bd {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(62% 58% at 50% 44%, rgba(6, 34, 48, 0.72), rgba(2, 6, 12, 0.9));
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.wb-modal-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0B1B2C, #050C17 74%);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.74),
+    0 0 38px rgba(34, 211, 238, 0.14),
+    inset 0 0 46px rgba(34, 211, 238, 0.05);
+  overflow: hidden;
+  transform: translateY(10px) scale(0.985);
+  transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.wb-modal.is-open .wb-modal-card { transform: translateY(0) scale(1); }
+
+.wb-modal-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(#FFC861, #FFC861) left top / 14px 1.5px no-repeat,
+    linear-gradient(#FFC861, #FFC861) left top / 1.5px 14px no-repeat,
+    linear-gradient(#FFC861, #FFC861) right top / 14px 1.5px no-repeat,
+    linear-gradient(#FFC861, #FFC861) right top / 1.5px 14px no-repeat,
+    linear-gradient(#FFC861, #FFC861) left bottom / 14px 1.5px no-repeat,
+    linear-gradient(#FFC861, #FFC861) left bottom / 1.5px 14px no-repeat,
+    linear-gradient(#FFC861, #FFC861) right bottom / 14px 1.5px no-repeat,
+    linear-gradient(#FFC861, #FFC861) right bottom / 1.5px 14px no-repeat;
+  opacity: 0.6;
+}
+
+.wb-modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: none;
+  padding: 10px 12px 9px;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.08), transparent);
+}
+.wb-modal-tt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wb-modal-code {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #FFD79A;
+}
+.wb-modal-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #F4FDFF;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+}
+.wb-modal-mon {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: #7E9CB5;
+}
+.wb-modal-x {
+  flex: none;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.08);
+  color: #A9F3FF;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wb-modal-x:hover,
+.wb-modal-x:focus-visible {
+  border-color: rgba(34, 211, 238, 0.8);
+  background: rgba(34, 211, 238, 0.18);
+  color: #EAFDFF;
+  outline: none;
+}
+
+.wb-modal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 11px 12px;
+}
+
+@media (max-width: 420px) {
+  .wb-modal { padding-left: 9px; padding-right: 9px; }
+  .wb-modal-scroll { padding: 9px 9px 11px; }
+  .wb-modal-name { font-size: 13.5px; }
+}
+
+@media (min-width: 700px) {
+  .wb-modal-card { width: min(560px, 100%); }
+  .wb-modal-scroll { padding: 12px 14px 14px; }
+}
