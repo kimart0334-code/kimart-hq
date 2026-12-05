@@ -3985,7 +3985,9 @@ body.win-modal-open { overflow: hidden; }
   fill: none;
   stroke-width: 9;
   stroke-linecap: round;
-  transform: rotate(-90deg);
+  /* v171 — 자동차 계기판과 같은 순서: 왼쪽(9시)에서 출발해 위를 지나 오른쪽(3시)으로
+     시계방향으로 차오르고, 되돌 때는 오른쪽에서 왼쪽 시작점으로 돌아갑니다. */
+  transform: rotate(180deg);
   transform-origin: 60px 60px;
 }
 .ws-pg.gold { stroke: #FFC861; filter: drop-shadow(0 0 5px rgba(255, 200, 97, 0.65)); }

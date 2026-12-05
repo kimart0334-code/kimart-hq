@@ -1155,14 +1155,16 @@
 
   /* ---------- 아크 원자로 모달 요약 보드 (v167) ----------
      3등분 원형 게이지 + 목표 진행 3줄 + 곧 발표 6칩.
-     수치는 모두 HQ_WIN_TRACKER / HQ_EXPERIENCE 대장에서 계산합니다. */
+     수치는 모두 HQ_WIN_TRACKER / HQ_EXPERIENCE 대장에서 계산합니다.
+     v171 — 링은 왼쪽(9시)에서 시작해 시계방향(왼쪽→위→오른쪽)으로 차오릅니다. */
   const WS_C = 2 * Math.PI * 50; /* 링 둘레 — 0을 비우고 끝까지 채우는 단위 */
+  const WS_DEG = -90; /* 최소 눈금 기준각: 12시 = 0, 9시(링 시작점) = -90 */
 
   function wsRing(pct, minPct, tone) {
     const C = WS_C;
     const p = Math.max(0, Math.min(100, pct));
     const rest = C - (p / 100) * C; /* 실제 수치 자리 (0건이면 C = 아무것도 안 보임) */
-    const tick = Math.max(0, Math.min(100, minPct)) * 3.6;
+    const tick = WS_DEG + Math.max(0, Math.min(100, minPct)) * 3.6;
     return (
       '<svg class="ws-ring" viewBox="0 0 120 120" aria-hidden="true">' +
         '<circle class="ws-tr" cx="60" cy="60" r="50"/>' +
@@ -1176,10 +1178,10 @@
     );
   }
 
-  /* ---------- 자동차 계기판 시동 세리머니 (v170) ----------
-     열릴 때마다 3개 링이 동시에: 0 → 100% 400ms 쫙 / 80ms 피크 정지 /
-     실제 수치 자리로 450ms 안착. 총 930ms, 모달이 뜬 뒤 90ms에 시동. */
-  const WS_IGN = { rise: 400, hold: 80, settle: 450, delay: 90 };
+  /* ---------- 자동차 계기판 시동 세리머니 (v171) ----------
+     열릴 때마다 3개 링이 동시에: 0 → 100% 500ms 쫙(왼쪽→오른쪽) / 70ms 피크 정지 /
+     실제 수치 자리로 450ms 복귀(오른쪽→왼쪽). 총 1,020ms, 모달이 뜬 뒤 90ms에 시동. */
+  const WS_IGN = { rise: 500, hold: 70, settle: 450, delay: 90 };
   const WS_IGN_TOTAL = WS_IGN.rise + WS_IGN.hold + WS_IGN.settle;
 
   function wsSweep(hostSel) {
