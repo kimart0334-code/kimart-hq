@@ -1144,6 +1144,153 @@
     if (monthHint) monthHint.textContent = (tr.monthLabel || '') + ' · ' + (tr.updated || '집계 중');
   }
 
+  /* ---------- 아크 원자로 모달 요약 보드 (v167) ----------
+     3등분 원형 게이지 + 목표 진행 3줄 + 곧 발표 6칩.
+     수치는 모두 HQ_WIN_TRACKER / HQ_EXPERIENCE 대장에서 계산합니다. */
+  function wsRing(pct, minPct, tone) {
+    const C = 2 * Math.PI * 50;
+    const dash = (Math.max(0, Math.min(100, pct)) / 100) * C;
+    const tick = Math.max(0, Math.min(100, minPct)) * 3.6;
+    return (
+      '<svg class="ws-ring" viewBox="0 0 120 120" aria-hidden="true">' +
+        '<circle class="ws-tr" cx="60" cy="60" r="50"/>' +
+        '<circle class="ws-pg ' + tone + '" cx="60" cy="60" r="50" stroke-dasharray="' +
+          dash.toFixed(2) + ' ' + C.toFixed(2) + '"/>' +
+        '<line class="ws-tick" x1="60" y1="5" x2="60" y2="15" transform="rotate(' +
+          tick.toFixed(1) + ' 60 60)"/>' +
+      '</svg>'
+    );
+  }
+
+  function wsGauge(o) {
+    return (
+      '<div class="ws-g ' + o.tone + '">' +
+        '<div class="ws-g-ring">' + wsRing(o.pct, o.minPct, o.tone) +
+          '<span class="ws-gv"><b>' + o.value + '</b><i>/' + o.max + '건</i></span>' +
+        '</div>' +
+        '<span class="ws-gl">' + esc(o.label) + '</span>' +
+        '<span class="ws-gm">최소 ' + o.min + '건</span>' +
+      '</div>'
+    );
+  }
+
+  function wsBar(o) {
+    return (
+      '<div class="ws-row">' +
+        '<div class="ws-row-top"><span class="ws-lb">' + esc(o.label) + '</span>' +
+          '<b class="ws-val">' + esc(o.valueText) + '</b></div>' +
+        '<div class="ws-bar ' + (o.tone || '') + '"><i style="width:' + o.pct.toFixed(1) + '%"></i>' +
+          '<span class="ws-tick2" style="left:' + o.minPct.toFixed(1) + '%"></span></div>' +
+        (o.note ? '<div class="ws-note">' + esc(o.note) + '</div>' : '') +
+      '</div>'
+    );
+  }
+
+  function winSummaryData() {
+    const tr = typeof HQ_WIN_TRACKER !== 'undefined' ? HQ_WIN_TRACKER : null;
+    const exp = HQ_EXPERIENCE || {};
+    const apps = exp.applications || [];
+    const mm = String((tr && tr.month) || '').slice(5, 7);
+    const monthApps = apps.filter((a) => String(a.date || '').slice(0, 3) === mm + '-');
+
+    const wins = ((tr && tr.wins) || []).filter(Boolean);
+    const isTrial = (w) => expChannelTone(w.channel) === 'gold';
+    const winValue = wins.reduce((s, w) => s + (Number(w.value) || 0), 0);
+    const surveyWins = wins.filter((w) => !isTrial(w)).length;
+    const trialWins = wins.filter(isTrial).length;
+
+    const goal = (tr && tr.goal) || {};
+    const parts = goal.parts || [];
+    const sp = parts.find((p) => p.key === 'survey') || { min: 7, max: 12 };
+    const tp = parts.find((p) => p.key === 'trial') || { min: 2, max: 4 };
+    const pace = (tr && tr.pace) || {};
+
+    /* 곧 발표 — 오늘 이후 가까운 발표일 6개 날짜로 묶기 */
+    const groups = [];
+    const seen = {};
+    let total = 0;
+    expUpcoming().forEach((r) => {
+      total += 1;
+      if (r.info.diff < 1) return;
+      const key = r.info.md;
+      if (!seen[key]) {
+        seen[key] = { md: key, diff: r.info.diff, label: r.info.label, count: 0, trial: 0 };
+        groups.push(seen[key]);
+      }
+      seen[key].count += 1;
+      if (expChannelTone(r.app.channel) === 'gold') seen[key].trial += 1;
+    });
+    groups.sort((a, b) => a.diff - b.diff);
+
+    return {
+      tr, mm, apps, monthApps, wins, winValue, winCount: wins.length, surveyWins, trialWins,
+      goalMin: Number(goal.min) || 0, goalMax: Number(goal.max) || 0,
+      sp: { min: Number(sp.min) || 0, max: Number(sp.max) || 0 },
+      tp: { min: Number(tp.min) || 0, max: Number(tp.max) || 0 },
+      paceMin: Number(pace.appsMin) || 0, paceMax: Number(pace.appsMax) || 0,
+      groups, upcomingTotal: total
+    };
+  }
+
+  function renderWinSummary(hostSel, monthSel) {
+    const host = $(hostSel || '#winModalBody');
+    if (!host) return;
+    const d = winSummaryData();
+    const tr = d.tr || {};
+    const monthLabel = tr.monthLabel || '이번 달';
+    const pct = (v, max) => (max ? (v / max) * 100 : 0);
+    const prevMonthLabel = String(Number(d.mm) === 1 ? 12 : Number(d.mm) - 1);
+
+    const gauges =
+      wsGauge({ tone: 'gold', label: '전체 당첨', value: d.winCount, max: d.goalMax, min: d.goalMin,
+        pct: pct(d.winCount, d.goalMax), minPct: pct(d.goalMin, d.goalMax) }) +
+      wsGauge({ tone: 'cyan', label: '설문·퀴즈', value: d.surveyWins, max: d.sp.max, min: d.sp.min,
+        pct: pct(d.surveyWins, d.sp.max), minPct: pct(d.sp.min, d.sp.max) }) +
+      wsGauge({ tone: 'emerald', label: '배송형 체험단', value: d.trialWins, max: d.tp.max, min: d.tp.min,
+        pct: pct(d.trialWins, d.tp.max), minPct: pct(d.tp.min, d.tp.max) });
+
+    const bars =
+      wsBar({ label: '설문·퀴즈', tone: 'cyan', valueText: d.surveyWins + ' / ' + d.sp.min + '~' + d.sp.max,
+        pct: pct(d.surveyWins, d.sp.max), minPct: pct(d.sp.min, d.sp.max) }) +
+      wsBar({ label: '배송형 체험단', tone: 'emerald', valueText: d.trialWins + ' / ' + d.tp.min + '~' + d.tp.max,
+        pct: pct(d.trialWins, d.tp.max), minPct: pct(d.tp.min, d.tp.max) }) +
+      wsBar({ label: monthLabel + ' 응모 페이스', tone: 'gold', valueText: d.monthApps.length + ' / ' + d.paceMin + '~' + d.paceMax,
+        pct: pct(d.monthApps.length, d.paceMax), minPct: pct(d.paceMin, d.paceMax),
+        note: prevMonthLabel + '월 ' + (d.apps.length - d.monthApps.length) + '건 제외 · 전체 ' + d.apps.length + '건' });
+
+    const chips = d.groups.slice(0, 6)
+      .map((g) => (
+        '<div class="ws-chip' + (g.diff <= 3 ? ' hot' : '') + '">' +
+          '<span class="ws-cd">' + esc(g.label) + '</span>' +
+          '<span class="ws-cm">' + esc(g.md) + '</span>' +
+          '<span class="ws-cc">' + g.count + '건' + (g.trial ? ' · 배송 ' + g.trial : '') + '</span>' +
+        '</div>'
+      ))
+      .join('');
+
+    host.innerHTML =
+      '<div class="ws-gauges">' + gauges + '</div>' +
+      '<div class="ws-sum">' +
+        '<span class="ws-sum-k">' + esc(monthLabel) + ' 누적 당첨금</span>' +
+        '<b class="ws-sum-v">' + d.winValue.toLocaleString('ko-KR') + '원</b>' +
+        '<span class="ws-sum-s">· ' + (d.winCount ? '당첨 ' + d.winCount + '건' : '첫 당첨 대기') + '</span>' +
+      '</div>' +
+      '<div class="ws-sec">' +
+        '<div class="ws-sec-h"><span class="ws-sec-k">GOAL TRACK</span><span class="ws-sec-t">목표 진행</span></div>' +
+        bars +
+      '</div>' +
+      '<div class="ws-sec">' +
+        '<div class="ws-sec-h"><span class="ws-sec-k">NEXT ANNOUNCE</span>' +
+          '<span class="ws-sec-t">곧 발표 ' + Math.min(6, d.groups.length) + '건</span></div>' +
+        '<div class="ws-chips">' + (chips || '<div class="ws-empty">예정된 발표일이 없습니다</div>') + '</div>' +
+        '<div class="ws-foot">발표일 확정 ' + d.upcomingTotal + '건 중 가까운 날짜 ' + Math.min(6, d.groups.length) +
+          '개 · ' + esc(tr.updated || '집계 중') + '</div>' +
+      '</div>';
+
+    const monthHint = $(monthSel || '#winModalMonth');
+    if (monthHint) monthHint.textContent = monthLabel + ' · ' + (tr.updated || '집계 중');
+  }
+
   /* ---------- 아크 원자로 코어 → 월간 당첨 성과 보드 단독 모달 (v166) ---------- */
   let winModalOpen = false;
   let winModalFocus = null;
@@ -1152,7 +1299,7 @@
     const modal = $('#winModal');
     if (!modal) return;
 
-    renderWinBoard('#winModalBody', '#winModalMonth');
+    renderWinSummary('#winModalBody', '#winModalMonth');
 
     winModalFocus = document.activeElement;
     modal.classList.add('is-open');
