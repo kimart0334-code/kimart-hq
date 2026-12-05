@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-05 11:00 실측 · 공개 94글(모카 41·테디 39·호야 14)',
+    updated: '2026-12-05 17:00 실측 · 공개 97글(모카 43·테디 40·호야 14)',
     blogs: [
-      { name: '모카', count: 41, today: 2, nbToday: 0, nbTotal: 71, approved: true },
+      { name: '모카', count: 43, today: 4, nbToday: 0, nbTotal: 71, approved: true },
       { name: '호야', count: 14, today: 1, nbToday: 0, nbTotal: 39 },
-      { name: '테디', count: 39, today: 1, nbToday: 0, nbTotal: 46 }
+      { name: '테디', count: 40, today: 2, nbToday: 0, nbTotal: 46 }
     ]
   },
   hotTopics: {
