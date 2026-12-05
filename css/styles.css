@@ -3737,6 +3737,16 @@ button.jc-m {
   color: #7E9CB5;
   white-space: nowrap;
 }
+/* 좁은 화면에서는 힌트를 두 번째 줄로 내려 잘리지 않게 */
+@media (max-width: 560px) {
+  .jc-eyebrow { flex-wrap: wrap; }
+  .jc-eyebrow-tip {
+    flex: 0 0 100%;
+    margin-left: 0;
+    padding-left: 12px;
+    line-height: 1.5;
+  }
+}
 
 /* 자비스 가슴 아크 원자로 = 버튼 */
 .jc-reactor { pointer-events: auto; }
