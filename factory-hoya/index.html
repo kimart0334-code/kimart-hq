@@ -10,31 +10,31 @@
   @font-face { font-family: 'MaruBuri'; src: url('fonts/MaruBuri-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
   @font-face { font-family: 'MaruBuri'; src: url('fonts/MaruBuri-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: #f4f1ec; color: #2b2118; }
-  header { background: #14524F; color: #fff; padding: 18px 24px; }
+  body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: #edf3f6; color: #22303a; }
+  header { background: #16324F; color: #fff; padding: 18px 24px; }
   header h1 { font-size: 22px; font-weight: 800; }
   header p { font-size: 13px; opacity: .85; margin-top: 4px; }
   main { display: grid; grid-template-columns: 430px 1fr; gap: 20px; padding: 20px; max-width: 1560px; margin: 0 auto; }
   @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
-  fieldset { border: 1px solid #ddd3c4; border-radius: 12px; padding: 14px; margin-bottom: 14px; background: #fff; }
-  legend { font-weight: 800; font-size: 14px; padding: 0 6px; color: #4a3220; }
-  label { display: block; font-size: 12px; font-weight: 700; color: #7a6a58; margin: 10px 0 4px; }
+  fieldset { border: 1px solid #c7d5df; border-radius: 12px; padding: 14px; margin-bottom: 14px; background: #fff; }
+  legend { font-weight: 800; font-size: 14px; padding: 0 6px; color: #16324F; }
+  label { display: block; font-size: 12px; font-weight: 700; color: #5d7183; margin: 10px 0 4px; }
   label:first-of-type { margin-top: 2px; }
-  input[type=text], textarea, select { width: 100%; padding: 8px 10px; border: 1px solid #d8cfc0; border-radius: 8px; font: inherit; font-size: 14px; background: #fffdf9; }
+  input[type=text], textarea, select { width: 100%; padding: 8px 10px; border: 1px solid #c3d2dd; border-radius: 8px; font: inherit; font-size: 14px; background: #fbfdff; }
   textarea { resize: vertical; min-height: 54px; }
   input[type=file] { font-size: 13px; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .item { border-top: 1px dashed #e3dacb; padding-top: 8px; margin-top: 8px; }
+  .item { border-top: 1px dashed #d3e0e9; padding-top: 8px; margin-top: 8px; }
   .item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-  .cardbox { background: #fff; border: 1px solid #ddd3c4; border-radius: 12px; padding: 14px; margin-bottom: 18px; }
-  .cardbox h3 { font-size: 15px; font-weight: 800; color: #4a3220; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-  canvas { width: 100%; height: auto; border-radius: 8px; display: block; background: #faf6ef; }
-  button { font: inherit; font-weight: 700; font-size: 13px; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: #4a3220; color: #fff; }
-  button.sub { background: #e9e0cf; color: #4a3220; }
+  .cardbox { background: #fff; border: 1px solid #c7d5df; border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+  .cardbox h3 { font-size: 15px; font-weight: 800; color: #16324F; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  canvas { width: 100%; height: auto; border-radius: 8px; display: block; background: #eef5f7; }
+  button { font: inherit; font-weight: 700; font-size: 13px; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: #16324F; color: #fff; }
+  button.sub { background: #d9e8f2; color: #16324F; }
   button:hover { opacity: .88; }
   #package { width: 100%; min-height: 340px; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; }
-  .hint { font-size: 12px; color: #97866f; margin-top: 6px; line-height: 1.5; }
+  .hint { font-size: 12px; color: #7d8fa0; margin-top: 6px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -127,16 +127,16 @@
       <legend>카드 디자인 버전</legend>
       <label>버전 선택</label>
       <select id="f_skin">
-        <option value="v1">v1 브라운 클래식</option>
-        <option value="v2" selected>v2 코랄</option>
-        <option value="v3">v3 그린</option>
-        <option value="v4">v4 민트</option>
-        <option value="v5">v5 옐로우</option>
-        <option value="v6">v6 라벤더</option>
-        <option value="v7">v7 스카이</option>
+        <option value="v1">v1 네이비 클래식</option>
+        <option value="v2" selected>v2 민트</option>
+        <option value="v3">v3 민트그린</option>
+        <option value="v4">v4 딥민트</option>
+        <option value="v5">v5 스카이</option>
+        <option value="v6">v6 인디고</option>
+        <option value="v7">v7 스카이블루</option>
         <option value="set">세트 연동 (커버 스타일과 같은 번호)</option>
       </select>
-      <p class="hint">소재를 고르면 카테고리 규칙으로 버전이 자동 적용됩니다 — 수치해석→v1 브라운 · 음식→v2 코랄 · 생활습관→v3 그린 · 검사예방→v4 민트 · 증상→v5 옐로우. 여기서 직접 바꾸면 수동으로 고정돼요.</p>
+      <p class="hint">소재를 고르면 카테고리 규칙으로 버전이 자동 적용됩니다 — 수치해석→v1 네이비 · 음식→v2 민트 · 생활습관→v3 민트그린 · 검사예방→v4 딥민트 · 증상→v5 스카이. 호야 카드·커버는 결 분리 규칙(2026-12-05 확정)으로 차가운 민트·네이비 계열만 써요 (모카 크림·브라운과 분리). 여기서 직접 바꾸면 수동으로 고정돼요.</p>
     </fieldset>
 
     <fieldset>
@@ -245,8 +245,8 @@ const IMAGE_LABELS = {
   /* 블로그명 라벨은 2026-12-03 사용자 결정으로 그리지 않음 (NMN 글까지만 유지, 다음 글부터 제거).
      igFooter(카드 하단 라벨)도 2026-12-02 지시로 제거됨 — 라벨성 문구는 전부 그리지 않음 */
 };
-let CREAM = '#FFF8F1', BROWN = '#5A3428', BROWN_D = '#E14E38', BEIGE = '#FFE1D4',
-      INK = '#26211C', GRAY = '#6E6257', LINE = '#F3DAD0', GREEN = '#5C7351';
+let CREAM = '#F2FAF7', BROWN = '#23403C', BROWN_D = '#0E7C7B', BEIGE = '#D3ECE4',
+      INK = '#1E2A32', GRAY = '#5D7183', LINE = '#C2E1D6', GREEN = '#1F7A5C';
 
 /* ---------- dynamic form rows ---------- */
 const ICONS = [['heart','심장·혈관'],['shield','보호·면역'],['bolt','에너지'],['drop','혈액·수분'],['leaf','항산화·자연'],['lung','호흡기'],['check','체크']];
@@ -356,10 +356,10 @@ function drawIcon(ctx, kind, cx, cy, s, color) {
   }
   ctx.restore();
 }
-let BANDS = [['#EFF4EC', '#2E5E43'], ['#FBEEED', '#C0452F'], ['#FAF2E4', '#A8741A'], ['#EBF2EB', '#3E6B4F'], ['#FCF7EF', '#B26A1B'], ['#EEF5EE', '#1F7A5C']];
+let BANDS = [['#EDF5EC', '#1F7A5C'], ['#EAF4F1', '#0E7C7B'], ['#E8F0F8', '#1B3A5C'], ['#EBF2EB', '#2E5E43'], ['#EAF3FB', '#2F6DB0'], ['#EEF5F2', '#177E70']];
 const ROW_PALETTE = [
-  ['#EFF4EC', '#2E5E43'], ['#FBEEED', '#C0452F'], ['#FAF2E4', '#A8741A'],
-  ['#EBF2EB', '#3E6B4F'], ['#FCF7EF', '#B26A1B'], ['#EEF5EE', '#1F7A5C']
+  ['#EDF5EC', '#1F7A5C'], ['#EAF4F1', '#0E7C7B'], ['#E8F0F8', '#1B3A5C'],
+  ['#EBF2EB', '#2E5E43'], ['#EAF3FB', '#2F6DB0'], ['#EEF5F2', '#177E70']
 ];
 function headerBanner(ctx, text, W, y = 56) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -845,7 +845,7 @@ const WRITE_STYLES = [
 ];
 const STYLE_KEY = BANK_KEY + '_style';
 function curStyle() {
-  let id = 'info'; try { id = localStorage.getItem(STYLE_KEY) || 'info'; } catch (e) {}
+  let id = 'myth'; try { id = localStorage.getItem(STYLE_KEY) || 'myth'; } catch (e) {}
   return WRITE_STYLES.find(s => s.id === id) || WRITE_STYLES[0];
 }
 function renderStyles() {
@@ -1106,24 +1106,25 @@ renderBank();
 </script>
 <script>
 /* ---------- 카드 구성 · 디자인 버전(스킨) · 비교/FAQ 카드 ---------- */
+/* 결 분리 규칙 (2026-12-05 확정): 호야 스킨은 차가운 민트·네이비 계열만 쓴다 — 모카 크림·브라운과 분리 */
 const SKINS = {
-  v1: { CREAM: '#FAF6EF', BROWN: '#4A3220', BROWN_D: '#54382A', BEIGE: '#F3E3C8', LINE: '#E7DCC9', IG_ACC: '#54382A',
-    BANDS: [['#F5EBDC', '#8A5A2B'], ['#F9F0E2', '#A8741A'], ['#EFE3D3', '#7A4A21'], ['#F6E7DA', '#B26A1B'], ['#F1EAD9', '#8A6D2B'], ['#F9E9E9', '#A83A3A']] },
-  v2: { CREAM: '#FFF8F1', BROWN: '#5A3428', BROWN_D: '#E14E38', BEIGE: '#FFE1D4', LINE: '#F3DAD0', IG_ACC: '#E14E38',
-    BANDS: [['#FBEEED', '#C0452F'], ['#FEF2E8', '#C25E3A'], ['#EFF4EC', '#2E5E43'], ['#FCEDF4', '#A83A6B'], ['#FFF8E4', '#A8741A'], ['#F5EEE2', '#8A5A2B']] },
-  v3: { CREAM: '#F7F9F1', BROWN: '#3E4A34', BROWN_D: '#5C7351', BEIGE: '#E3EAD3', LINE: '#DCE3CC', IG_ACC: '#5C7351',
-    BANDS: [['#EFF4EC', '#2E5E43'], ['#F1F5E7', '#6B7A2E'], ['#EAF2EE', '#3E6B4F'], ['#FFF8E4', '#A8741A'], ['#FBEEED', '#C0452F'], ['#F5EEE2', '#8A5A2B']] },
-  v4: { CREAM: '#F4F9F8', BROWN: '#2F4A4A', BROWN_D: '#0E7C7B', BEIGE: '#D9ECE7', LINE: '#CFE3DD', IG_ACC: '#0E7C7B',
-    BANDS: [['#EAF4F1', '#0E7C7B'], ['#E5F0E5', '#1F7A5C'], ['#EFF4EC', '#2E5E43'], ['#FCEDF4', '#A83A6B'], ['#FFF8E4', '#A8741A'], ['#FDECEA', '#C0452F']] },
-  v5: { CREAM: '#FFFBF0', BROWN: '#5A4020', BROWN_D: '#D98E04', BEIGE: '#FBEBC8', LINE: '#F3E3BC', IG_ACC: '#D98E04',
-    BANDS: [['#FAF2E4', '#A8741A'], ['#FFF8E4', '#B26A1B'], ['#FEF2E8', '#C25E3A'], ['#EFF4EC', '#2E5E43'], ['#F5EEE2', '#8A5A2B'], ['#F9E9E9', '#A83A3A']] },
-  v6: { CREAM: '#F8F6FC', BROWN: '#463A5A', BROWN_D: '#6C4AB0', BEIGE: '#E4DEF5', LINE: '#DDD5F0', IG_ACC: '#6C4AB0',
-    BANDS: [['#F0EBFA', '#6C4AB0'], ['#EDEBF7', '#5B4B9E'], ['#FCEDF4', '#A83A6B'], ['#EAF4F1', '#0E7C7B'], ['#FFF8E4', '#A8741A'], ['#FDECEA', '#C0452F']] },
-  v7: { CREAM: '#F4F9FC', BROWN: '#2F455A', BROWN_D: '#2F6DB0', BEIGE: '#DCEBF7', LINE: '#CFE0F0', IG_ACC: '#2F6DB0',
-    BANDS: [['#EAF2FB', '#2F5D9E'], ['#EAF4F1', '#0E7C7B'], ['#EFF4EC', '#2E5E43'], ['#FFF8E4', '#A8741A'], ['#FCEDF4', '#A83A6B'], ['#FDECEA', '#C0452F']] }
+  v1: { CREAM: '#F2F6FA', BROWN: '#22344A', BROWN_D: '#1B3A5C', BEIGE: '#D8E4F0', LINE: '#C9D8E8', IG_ACC: '#1B3A5C',
+    BANDS: [['#E8F0F8', '#1B3A5C'], ['#EAF4F1', '#0E7C7B'], ['#EAF2FB', '#2F5D9E'], ['#E5EEF5', '#3E5C76'], ['#EAF6F3', '#1F7A5C'], ['#E9F1F8', '#2F6DB0']] },
+  v2: { CREAM: '#F2FAF7', BROWN: '#23403C', BROWN_D: '#0E7C7B', BEIGE: '#D3ECE4', LINE: '#C2E1D6', IG_ACC: '#0E7C7B',
+    BANDS: [['#EAF6F1', '#0E7C7B'], ['#E8F0F8', '#1B3A5C'], ['#EFF7EE', '#1F7A5C'], ['#EAF4FB', '#2F6DB0'], ['#E9F5F0', '#177E70'], ['#EDF3F8', '#3E5C76']] },
+  v3: { CREAM: '#F3F8F4', BROWN: '#2C4238', BROWN_D: '#1F7A5C', BEIGE: '#DCEBE0', LINE: '#C9DFD0', IG_ACC: '#1F7A5C',
+    BANDS: [['#EDF5EC', '#1F7A5C'], ['#EAF4F1', '#0E7C7B'], ['#E8F0F8', '#1B3A5C'], ['#EFF6EF', '#2E5E43'], ['#EAF4FB', '#2F6DB0'], ['#E9F5F0', '#177E70']] },
+  v4: { CREAM: '#F2F8F7', BROWN: '#274747', BROWN_D: '#0E7C7B', BEIGE: '#D5EAE4', LINE: '#C6E0D8', IG_ACC: '#0E7C7B',
+    BANDS: [['#EAF4F1', '#0E7C7B'], ['#E6F1E9', '#1F7A5C'], ['#E8F0F8', '#1B3A5C'], ['#EAF4FB', '#2F6DB0'], ['#EDF3F8', '#3E5C76'], ['#E9F5F0', '#177E70']] },
+  v5: { CREAM: '#F2F8FC', BROWN: '#274156', BROWN_D: '#2F6DB0', BEIGE: '#D9EAF6', LINE: '#C5DDF0', IG_ACC: '#2F6DB0',
+    BANDS: [['#EAF3FB', '#2F6DB0'], ['#EAF4F1', '#0E7C7B'], ['#E8F0F8', '#1B3A5C'], ['#E9F5F0', '#1F7A5C'], ['#EDF3F8', '#3E5C76'], ['#EAF6F8', '#177E89']] },
+  v6: { CREAM: '#F3F5FA', BROWN: '#2B3350', BROWN_D: '#33477D', BEIGE: '#DCE3F2', LINE: '#CBD6EA', IG_ACC: '#33477D',
+    BANDS: [['#ECEFF7', '#33477D'], ['#E8F0F8', '#1B3A5C'], ['#EAF4F1', '#0E7C7B'], ['#EAF3FB', '#2F6DB0'], ['#E9F5F0', '#1F7A5C'], ['#EDF3F8', '#3E5C76']] },
+  v7: { CREAM: '#F3F8FC', BROWN: '#2F455A', BROWN_D: '#2F6DB0', BEIGE: '#DCEBF7', LINE: '#CFE0F0', IG_ACC: '#2F6DB0',
+    BANDS: [['#EAF2FB', '#2F5D9E'], ['#EAF4F1', '#0E7C7B'], ['#EFF6EF', '#1F7A5C'], ['#E8F0F8', '#1B3A5C'], ['#E9F5F0', '#177E70'], ['#EDF3F8', '#3E5C76']] }
 };
 const CAT_RULE = { '수치해석': 'v1', '음식': 'v2', '생활습관': 'v3', '검사예방': 'v4', '증상': 'v5' };
-const VER_NAME = { v1: 'v1 브라운', v2: 'v2 코랄', v3: 'v3 그린', v4: 'v4 민트', v5: 'v5 옐로우', v6: 'v6 라벤더', v7: 'v7 스카이' };
+const VER_NAME = { v1: 'v1 네이비', v2: 'v2 민트', v3: 'v3 민트그린', v4: 'v4 딥민트', v5: 'v5 스카이', v6: 'v6 인디고', v7: 'v7 스카이블루' };
 function applyCategorySkin(cat) {
   const v = CAT_RULE[cat]; if (!v) return;
   $('f_skin').value = v; applySkin();
