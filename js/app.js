@@ -1000,9 +1000,155 @@
     };
   }
 
+  /* ---------- 월간 당첨 성과 보드 (#exp 상단, v165) ---------- */
+  function wbClip(t, n) {
+    const s = String(t || '');
+    return s.length > n ? s.slice(0, n - 1).trim().replace(/[\s·]+$/, '') + '…' : s;
+  }
+
+  function wbShortTitle(title, channel) {
+    let t = String(title || '');
+    if (expChannelTone(channel) === 'gold') t = t.replace(/^[^·]{1,20}·\s*/, '');
+    return wbClip(t, 26);
+  }
+
+  function renderWinBoard() {
+    const tr = typeof HQ_WIN_TRACKER !== 'undefined' ? HQ_WIN_TRACKER : null;
+    const host = $('#winBoardBody');
+    if (!host) return;
+    if (!tr) {
+      host.innerHTML = '';
+      return;
+    }
+
+    const exp = HQ_EXPERIENCE || {};
+    const apps = exp.applications || [];
+    const mm = String(tr.month || '').slice(5, 7);
+    const monthApps = apps.filter((a) => String(a.date || '').slice(0, 3) === mm + '-');
+
+    const wins = (tr.wins || []).filter(Boolean);
+    const winCount = wins.length;
+    const winValue = wins.reduce((sum, w) => sum + (Number(w.value) || 0), 0);
+    const goalMin = Number(tr.goal && tr.goal.min) || 0;
+    const goalMax = Number(tr.goal && tr.goal.max) || 0;
+    const goalPct = goalMax ? Math.min(100, (winCount / goalMax) * 100) : 0;
+    const goalTick = goalMax ? Math.min(97, (goalMin / goalMax) * 100) : 0;
+    const toGoal = Math.max(0, goalMin - winCount);
+
+    const paceMin = Number(tr.pace && tr.pace.appsMin) || 0;
+    const paceMax = Number(tr.pace && tr.pace.appsMax) || 0;
+    const pacePct = paceMax ? Math.min(100, (monthApps.length / paceMax) * 100) : 0;
+    const paceTick = paceMax ? Math.min(97, (paceMin / paceMax) * 100) : 0;
+    const paceOfMin = paceMin ? Math.round((monthApps.length / paceMin) * 100) : 0;
+
+    /* 목표 분해 — 당첨 대장의 channel로 설문·퀴즈 / 배송형을 나눕니다 */
+    const parts = (tr.goal.parts || [])
+      .map((p) => {
+        const isTrial = p.key === 'trial';
+        const n = wins.filter((w) => (isTrial ? expChannelTone(w.channel) === 'gold' : expChannelTone(w.channel) !== 'gold')).length;
+        return (
+          '<span class="wb-part ' + esc(p.tone || '') + '">' +
+          '<em>' + esc(p.label) + '</em>' +
+          '<span class="wb-pv"><b>' + n + '</b><i>/ ' + p.min + '~' + p.max + '건</i></span>' +
+          '</span>'
+        );
+      })
+      .join('');
+
+    /* 발표일 타임라인 — 응모 대장의 발표일을 가까운 순으로 묶음 */
+    const horizon = Number(tr.timeline && tr.timeline.days) || 14;
+    const maxRows = Number(tr.timeline && tr.timeline.max) || 5;
+    const groups = [];
+    const seen = {};
+    let upcomingAll = 0;
+    expUpcoming().forEach((r) => {
+      upcomingAll += 1;
+      if (r.info.diff < 1 || r.info.diff > horizon) return;
+      const key = r.info.md;
+      if (!seen[key]) {
+        seen[key] = { md: key, diff: r.info.diff, label: r.info.label, count: 0, trials: [], first: '' };
+        groups.push(seen[key]);
+      }
+      const g = seen[key];
+      g.count += 1;
+      if (!g.first) g.first = r.app.title;
+      if (expChannelTone(r.app.channel) === 'gold' && g.trials.length < 2) g.trials.push(r.app.title);
+    });
+    groups.sort((a, b) => a.diff - b.diff);
+    const shown = groups.slice(0, maxRows);
+    const moreDays = groups.length - shown.length;
+
+    const tlRows = shown.length
+      ? shown
+          .map((g) => {
+            const isTrial = g.trials.length > 0;
+            const head = isTrial ? wbShortTitle(g.trials[0], '체험단') : wbClip(g.first, 26);
+            const sub = isTrial
+              ? '발표 ' + g.count + '건 · 배송형 ' + g.trials.length + '건'
+              : '설문·퀴즈 ' + g.count + '건';
+            return (
+              '<div class="wb-tl-row' + (isTrial ? ' is-trial' : '') + '">' +
+              '<span class="wb-tl-date">' + esc(g.md) + '<em class="wb-dday">' + esc(g.label) + '</em></span>' +
+              '<span class="wb-tl-body"><b>' + esc(head) + '</b><span>' + esc(sub) + '</span></span>' +
+              '</div>'
+            );
+          })
+          .join('')
+      : '<div class="wb-tl-empty">예정된 발표일이 없습니다</div>';
+
+    const lastWin = tr.lastWin
+      ? '<span class="wb-note">직전 당첨 ' + esc(tr.lastWin.date) + ' ' + esc(wbShortTitle(tr.lastWin.title, tr.lastWin.channel)) +
+        ' · 이번 달 집계 제외</span>'
+      : '';
+
+    host.innerHTML =
+      '<div class="wb-hero">' +
+        '<div class="wb-stat gold">' +
+          '<span class="wb-k">' + esc(tr.monthLabel || '이번 달') + ' 당첨</span>' +
+          '<span class="wb-v">' + winCount + '<em>건</em></span>' +
+          '<span class="wb-s">목표 ' + goalMin + '~' + goalMax + '건 · ' +
+            (toGoal > 0 ? '최소까지 ' + toGoal + '건' : '최소 목표 달성') + '</span>' +
+        '</div>' +
+        '<div class="wb-stat">' +
+          '<span class="wb-k">' + esc(tr.monthLabel || '이번 달') + ' 누적 당첨 금액</span>' +
+          '<span class="wb-v">' + winValue.toLocaleString('ko-KR') + '<em>원</em></span>' +
+          '<span class="wb-s">' + (winCount ? '당첨 ' + winCount + '건 합산' : '첫 당첨 대기 중') + '</span>' +
+        '</div>' +
+      '</div>' +
+      (lastWin ? '<div class="wb-notes">' + lastWin + '</div>' : '') +
+      '<div class="wb-block">' +
+        '<div class="wb-row-top"><span class="wb-lb">MONTHLY GOAL</span>' +
+          '<b class="wb-val">' + winCount + ' / ' + goalMax + '건</b></div>' +
+        '<div class="wb-bar"><i style="width:' + goalPct.toFixed(1) + '%"></i>' +
+          '<span class="wb-tick" style="left:' + goalTick.toFixed(1) + '%"></span></div>' +
+        '<div class="wb-scale"><span>0</span><span>최소 ' + goalMin + '건</span><span>최대 ' + goalMax + '건</span></div>' +
+        '<div class="wb-parts">' + parts + '</div>' +
+      '</div>' +
+      '<div class="wb-block">' +
+        '<div class="wb-row-top"><span class="wb-lb">APPLICATION PACE</span>' +
+          '<b class="wb-val">' + monthApps.length + '건 응모</b></div>' +
+        '<div class="wb-bar cyan"><i style="width:' + pacePct.toFixed(1) + '%"></i>' +
+          '<span class="wb-tick" style="left:' + paceTick.toFixed(1) + '%"></span></div>' +
+        '<div class="wb-scale"><span>' + esc(tr.monthLabel || '') + ' 응모 ' + monthApps.length + '건</span>' +
+          '<span>최소 ' + paceMin + '건 대비 ' + paceOfMin + '%</span><span>최대 ' + paceMax + '건</span></div>' +
+      '</div>' +
+      '<div class="wb-block">' +
+        '<div class="wb-row-top"><span class="wb-lb">' + esc((tr.timeline && tr.timeline.title) || '발표일 타임라인') + '</span>' +
+          '<b class="wb-val">발표일 확정 ' + upcomingAll + '건</b></div>' +
+        '<div class="wb-tl">' + tlRows + '</div>' +
+        '<div class="wb-foot">' + esc((tr.timeline && tr.timeline.note) || '') +
+          (moreDays > 0 ? ' · 이후 ' + moreDays + '일 더' : '') + '</div>' +
+      '</div>';
+
+    const monthHint = $('#winBoardMonth');
+    if (monthHint) monthHint.textContent = (tr.monthLabel || '') + ' · ' + (tr.updated || '집계 중');
+  }
+
   function renderExperience() {
     const exp = HQ_EXPERIENCE;
     if (!exp) return;
+
+    renderWinBoard();
 
     const kpi = $('#expKpi');
     if (kpi) {
