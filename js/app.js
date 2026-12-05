@@ -1158,14 +1158,17 @@
      수치는 모두 HQ_WIN_TRACKER / HQ_EXPERIENCE 대장에서 계산합니다. */
   function wsRing(pct, minPct, tone) {
     const C = 2 * Math.PI * 50;
-    const dash = (Math.max(0, Math.min(100, pct)) / 100) * C;
+    const p = Math.max(0, Math.min(100, pct));
+    const dash = (p / 100) * C;
     const tick = Math.max(0, Math.min(100, minPct)) * 3.6;
     return (
       '<svg class="ws-ring" viewBox="0 0 120 120" aria-hidden="true">' +
         '<circle class="ws-tr" cx="60" cy="60" r="50"/>' +
-        '<circle class="ws-pg ' + tone + '" cx="60" cy="60" r="50" stroke-dasharray="' +
-          dash.toFixed(2) + ' ' + C.toFixed(2) + '"/>' +
-        '<line class="ws-tick" x1="60" y1="5" x2="60" y2="15" transform="rotate(' +
+        (p > 0
+          ? '<circle class="ws-pg ' + tone + '" cx="60" cy="60" r="50" stroke-dasharray="' +
+            dash.toFixed(2) + ' ' + C.toFixed(2) + '"/>'
+          : '') +
+        '<line class="ws-tick" x1="60" y1="1" x2="60" y2="13" transform="rotate(' +
           tick.toFixed(1) + ' 60 60)"/>' +
       '</svg>'
     );
