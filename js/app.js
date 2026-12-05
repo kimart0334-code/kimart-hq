@@ -1012,6 +1012,14 @@
     return wbClip(t, 26);
   }
 
+  /* 날짜에 붙일 요일 — 발표일 D-day(오늘 기준 일수)에서 계산 */
+  const WD_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+  function weekdayFromDiff(diff) {
+    const t = kstToday();
+    const d = new Date(Date.UTC(t.y, t.m - 1, t.d + (Number(diff) || 0)));
+    return WD_LABELS[d.getUTCDay()];
+  }
+
   function renderWinBoard(hostSel, monthSel) {
     const tr = typeof HQ_WIN_TRACKER !== 'undefined' ? HQ_WIN_TRACKER : null;
     const host = $(hostSel || '#winBoardBody');
@@ -1066,7 +1074,7 @@
       if (r.info.diff < 1 || r.info.diff > horizon) return;
       const key = r.info.md;
       if (!seen[key]) {
-        seen[key] = { md: key, diff: r.info.diff, label: r.info.label, count: 0, trials: [], first: '' };
+        seen[key] = { md: key, diff: r.info.diff, label: r.info.label, count: 0, trials: [], first: '', wd: weekdayFromDiff(r.info.diff) };
         groups.push(seen[key]);
       }
       const g = seen[key];
@@ -1088,7 +1096,8 @@
               : '설문·퀴즈 ' + g.count + '건';
             return (
               '<div class="wb-tl-row' + (isTrial ? ' is-trial' : '') + '">' +
-              '<span class="wb-tl-date">' + esc(g.md) + '<em class="wb-dday">' + esc(g.label) + '</em></span>' +
+              '<span class="wb-tl-date"><span class="wb-tl-day">' + esc(g.md) + '<em class="wb-wd">(' + esc(g.wd || '') + ')</em></span>' +
+                '<em class="wb-dday">' + esc(g.label) + '</em></span>' +
               '<span class="wb-tl-body"><b>' + esc(head) + '</b><span>' + esc(sub) + '</span></span>' +
               '</div>'
             );
@@ -1214,7 +1223,7 @@
       if (r.info.diff < 1) return;
       const key = r.info.md;
       if (!seen[key]) {
-        seen[key] = { md: key, diff: r.info.diff, label: r.info.label, count: 0, trial: 0 };
+        seen[key] = { md: key, diff: r.info.diff, label: r.info.label, count: 0, trial: 0, wd: weekdayFromDiff(r.info.diff) };
         groups.push(seen[key]);
       }
       seen[key].count += 1;
@@ -1262,7 +1271,7 @@
       .map((g) => (
         '<div class="ws-chip' + (g.diff <= 3 ? ' hot' : '') + '">' +
           '<span class="ws-cd">' + esc(g.label) + '</span>' +
-          '<span class="ws-cm">' + esc(g.md) + '</span>' +
+          '<span class="ws-cm">' + esc(g.md) + '(' + esc(g.wd || '') + ')</span>' +
           '<span class="ws-cc">' + g.count + '건' + (g.trial ? ' · 배송 ' + g.trial : '') + '</span>' +
         '</div>'
       ))

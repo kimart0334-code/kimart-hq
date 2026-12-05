@@ -4219,3 +4219,37 @@ body.win-modal-open { overflow: hidden; }
   .ws-chip { padding: 4px 6px 5px; }
   .ws-cd { font-size: 9.5px; }
 }
+
+/* v168 — 발표일 앞뒤 요일 표기 (곧 발표 칩 · 발표일 타임라인) */
+.wb-tl-day {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #8FF6FF;
+}
+.wb-tl-row.is-trial .wb-tl-day { color: #FFD79A; }
+.wb-wd {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #7E9CB5;
+  margin-left: 1px;
+}
+.wb-tl-row.is-trial .wb-wd { color: #C9A46A; }
+.wb-tl-row { grid-template-columns: 58px minmax(0, 1fr); }
+
+@media (max-width: 420px) {
+  .wb-tl-row { grid-template-columns: 54px minmax(0, 1fr); gap: 6px; }
+  .wb-tl-day { font-size: 10.5px; }
+  .wb-wd { font-size: 8px; }
+}
+
+/* 요일이 붙은 칩 날짜 */
+.ws-cm { white-space: nowrap; }
