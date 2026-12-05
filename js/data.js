@@ -123,14 +123,14 @@ const HQ_META = {
    신청 건은 일일이 나열하지 않고 건수만 집계합니다.
    당첨 → 리뷰 대기 → 리뷰 완료만 추적 목록에 남깁니다. */
 const HQ_EXPERIENCE = {
-  updated: '12/5 08:50 기준',
+  updated: '12/5 09:50 기준',
   kpi: [
     {
       key: 'apps',
       label: '누적 신청 (체험단·설문)',
-      value: '132',
+      value: '137',
       unit: '건',
-      sub: '오늘 12/5 +9건(피클 7·원장님 2, 경기 핫 뉴스레터 구독 완료 포함) · 어제 +44건(피클 40·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
+      sub: '오늘 12/5 +14건(피클 12·원장님 2, 스타일씨·링블 블로그 체험단 5건 포함) · 어제 +44건(피클 40·부이 4) · 건별 수행 에이전트 표시 · 보류 7건 별도',
       tone: 'cyan'
     },
     {
@@ -161,6 +161,11 @@ const HQ_EXPERIENCE = {
   /* 실제 신청·응모 대장(공공 웹설문·퀴즈 notes + 무료체험단 notes) 기준, 최신순.
      개인정보(실명·연락처·이메일·계정 ID·파일 경로)는 넣지 않습니다. */
   applications: [
+    { date: '12-05', channel: '체험단', title: '스타일씨 · 커먼해빗 인덕션 클리닝 페이스트', prize: '본품 무료 (30명 모집)', resultDate: '12/10', status: '신청 완료', agent: '피클' },
+    { date: '12-05', channel: '체험단', title: '스타일씨 · 페리덤 덴토락 구강 유산균 껌', prize: '본품 무료 (5명 모집)', resultDate: '12/11', status: '신청 완료', agent: '피클' },
+    { date: '12-05', channel: '체험단', title: '스타일씨 · 닥터X 정담김 코끼리 와우 미니롤', prize: '본품 무료 (5명 모집)', resultDate: '12/11', status: '신청 완료', agent: '피클' },
+    { date: '12-05', channel: '체험단', title: '링블 · 텐션업 에너지 트위스트샷', prize: '본품 무료 (20명 모집)', resultDate: '12/09', status: '신청 완료', agent: '피클' },
+    { date: '12-05', channel: '체험단', title: '링블 · 미니 가습기 휴미디 2차 (차량용)', prize: '본품 무료 (3명 모집)', resultDate: '12/10', status: '신청 완료', agent: '피클' },
     { date: '12-05', channel: '공공 퀴즈', title: '금융감독원 · FFSZINE 독자 퀴즈 (정답 관계중독·스미싱)', prize: '커피 기프티콘 1만원 5명', resultDate: '미확인', status: '제출 완료', agent: '원장님' },
     { date: '12-05', channel: '공공 이벤트', title: '교육부 · 청년의 오늘이 더 빛날 수 있도록 공익캠페인', prize: '아메리카노 100명', resultDate: '12/31', status: '제출 완료', agent: '원장님' },
     { date: '12-05', channel: '공공 투표', title: '서울시·다음 · 2026 서울 인플루언서 어워즈 온라인 투표', prize: '커피 쿠폰 500명', resultDate: '12/10', status: '제출 완료', agent: '피클' },
