@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-05 22:00 실측 · 공개 98글(모카 43·테디 40·호야 15)',
+    updated: '2026-12-06 공개 글 기준',
     blogs: [
-      { name: '모카', count: 43, today: 4, nbToday: 0, nbTotal: 71, approved: true },
-      { name: '호야', count: 15, today: 2, nbToday: 0, nbTotal: 39 },
-      { name: '테디', count: 40, today: 2, nbToday: 0, nbTotal: 46 }
+      { name: '모카', count: 43, today: 0, nbToday: 0, nbTotal: 71, approved: true },
+      { name: '호야', count: 15, today: 0, nbToday: 0, nbTotal: 39 },
+      { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
   hotTopics: {
@@ -70,7 +70,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-5(못산템 0/1) · 오늘 발행 8편 · 공개 98글(모카43·테디40·호야15)'
+    text: 'D-4(못산템 0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/5) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
@@ -512,7 +512,7 @@ const DIVISIONS = [
     links: [
       { label: '크리에이터샵 · 모카의 한입노트', url: 'https://cshop.naver.com/mokashop' }
     ],
-    progress: { label: '오늘 블로그 목표', value: 3, max: 3, unit: '편' }
+    progress: { label: '오늘 블로그 목표', value: 0, max: 3, unit: '편' }
   },
   {
     id: 'div-03',
@@ -632,7 +632,7 @@ const DIVISIONS = [
     agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크', '월·수·금 14:00 카카오 체험단'],
     links: [],
-    progress: { label: '오늘 리워드·체험단', value: 17, max: 40, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 0, max: 40, unit: '건' }
   }
 ];
 
