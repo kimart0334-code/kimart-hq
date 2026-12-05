@@ -1156,22 +1156,77 @@
   /* ---------- 아크 원자로 모달 요약 보드 (v167) ----------
      3등분 원형 게이지 + 목표 진행 3줄 + 곧 발표 6칩.
      수치는 모두 HQ_WIN_TRACKER / HQ_EXPERIENCE 대장에서 계산합니다. */
+  const WS_C = 2 * Math.PI * 50; /* 링 둘레 — 0을 비우고 끝까지 채우는 단위 */
+
   function wsRing(pct, minPct, tone) {
-    const C = 2 * Math.PI * 50;
+    const C = WS_C;
     const p = Math.max(0, Math.min(100, pct));
-    const dash = (p / 100) * C;
+    const rest = C - (p / 100) * C; /* 실제 수치 자리 (0건이면 C = 아무것도 안 보임) */
     const tick = Math.max(0, Math.min(100, minPct)) * 3.6;
     return (
       '<svg class="ws-ring" viewBox="0 0 120 120" aria-hidden="true">' +
         '<circle class="ws-tr" cx="60" cy="60" r="50"/>' +
-        (p > 0
-          ? '<circle class="ws-pg ' + tone + '" cx="60" cy="60" r="50" stroke-dasharray="' +
-            dash.toFixed(2) + ' ' + C.toFixed(2) + '"/>'
-          : '') +
+        '<circle class="ws-pg ' + tone + '" cx="60" cy="60" r="50"' +
+          ' stroke-dasharray="' + C.toFixed(2) + ' ' + C.toFixed(2) + '"' +
+          ' stroke-dashoffset="' + rest.toFixed(2) + '"' +
+          ' data-off="' + rest.toFixed(2) + '" data-pct="' + p.toFixed(1) + '"/>' +
         '<line class="ws-tick" x1="60" y1="1" x2="60" y2="13" transform="rotate(' +
           tick.toFixed(1) + ' 60 60)"/>' +
       '</svg>'
     );
+  }
+
+  /* ---------- 자동차 계기판 시동 세리머니 (v170) ----------
+     열릴 때마다 3개 링이 동시에: 0 → 100% 400ms 쫙 / 80ms 피크 정지 /
+     실제 수치 자리로 450ms 안착. 총 930ms, 모달이 뜬 뒤 90ms에 시동. */
+  const WS_IGN = { rise: 400, hold: 80, settle: 450, delay: 90 };
+  const WS_IGN_TOTAL = WS_IGN.rise + WS_IGN.hold + WS_IGN.settle;
+
+  function wsSweep(hostSel) {
+    const host = $(hostSel || '#winModalBody');
+    if (!host) return;
+    const rings = host.querySelectorAll('.ws-pg');
+    if (!rings.length) return;
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const canAnim = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
+    const atRise = WS_IGN.rise / WS_IGN_TOTAL;
+    const atHold = (WS_IGN.rise + WS_IGN.hold) / WS_IGN_TOTAL;
+
+    Array.prototype.forEach.call(rings, (el) => {
+      let rest = Number(el.getAttribute('data-off'));
+      if (!isFinite(rest)) rest = WS_C;
+      const restPx = rest.toFixed(2) + 'px';
+      const emptyPx = WS_C.toFixed(2) + 'px';
+
+      /* 재열기 — 이전 모션은 취소하고 처음부터 다시 */
+      if (el._wsAnim) { try { el._wsAnim.cancel(); } catch (e) {} el._wsAnim = null; }
+
+      if (reduce || !canAnim) {
+        el.style.strokeDashoffset = restPx;
+        return;
+      }
+
+      el.style.strokeDashoffset = emptyPx; /* 시동 전 바늘 = 0 */
+      try {
+        const anim = el.animate(
+          [
+            { strokeDashoffset: emptyPx, offset: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            { strokeDashoffset: '0px', offset: atRise, easing: 'linear' },
+            { strokeDashoffset: '0px', offset: atHold, easing: 'cubic-bezier(0.32, 0, 0.2, 1)' },
+            { strokeDashoffset: restPx, offset: 1 }
+          ],
+          { duration: WS_IGN_TOTAL, delay: WS_IGN.delay, fill: 'both' }
+        );
+        el._wsAnim = anim;
+        anim.onfinish = () => {
+          el.style.strokeDashoffset = restPx; /* 정착값을 실제 값으로 고정 */
+          try { anim.cancel(); } catch (e) {}
+          if (el._wsAnim === anim) el._wsAnim = null;
+        };
+      } catch (e) {
+        el.style.strokeDashoffset = restPx;
+      }
+    });
   }
 
   function wsGauge(o) {
@@ -1312,6 +1367,7 @@
     if (!modal) return;
 
     renderWinSummary('#winModalBody', '#winModalMonth');
+    wsSweep('#winModalBody');
 
     winModalFocus = document.activeElement;
     modal.classList.add('is-open');
