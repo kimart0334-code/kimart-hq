@@ -3776,7 +3776,7 @@ button.jc-reactor:focus-visible { outline: 1px solid rgba(124, 243, 255, 0.8); o
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   padding: 0;
-  border: 1px dashed rgba(255, 200, 97, 0.30);
+  border: 1px dashed rgba(255, 200, 97, 0.42);
   border-radius: 50%;
   background: none;
   cursor: pointer;
@@ -3794,7 +3794,7 @@ button.jc-reactor:focus-visible { outline: 1px solid rgba(124, 243, 255, 0.8); o
 }
 .fb-core-btn:active { border-color: #FFD79A; }
 @keyframes fbCoreBreath {
-  0%, 100% { opacity: 0.55; }
+  0%, 100% { opacity: 0.6; }
   50% { opacity: 1; }
 }
 
