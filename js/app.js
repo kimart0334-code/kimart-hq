@@ -2449,9 +2449,12 @@
   if (upd) upd.textContent = '업데이트 ' + HQ_LIVE.updated.slice(5).replace('-', '/');
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var runCnt = HQ_LIVE.jobs.filter(function (j) { return j.state === 'run'; }).length;
-  var html = '<div class="live-status"><span class="live-arc" aria-hidden="true"></span>' +
+  var reactor = '<span class="live-reactor' + (runCnt ? ' on' : '') + '" aria-hidden="true">' +
+    '<svg viewBox="0 0 48 48"><circle class="lr-o" cx="24" cy="24" r="21"/><circle class="lr-m" cx="24" cy="24" r="15.5"/><circle class="lr-i" cx="24" cy="24" r="10"/><circle class="lr-c" cx="24" cy="24" r="4.6"/></svg>' +
+    '<span class="live-sweep"></span></span>';
+  var html = '<div class="live-status">' + reactor +
     (runCnt
-      ? '<span class="live-dot run"></span><b>작업 중 ' + runCnt + '건 진행</b><span class="live-st-sub">말씀하시면 바로 처리할게요</span>'
+      ? '<span class="live-dot run"></span><b>작업 중 ' + runCnt + '건 진행</b><span class="live-st-sub">써칭 중 · 말씀하시면 바로 처리할게요</span>'
       : '<span class="live-dot"></span><b>STANDBY</b><span class="live-st-sub">대기 중 · 진행 중인 작업이 없어요</span>') +
     '</div>';
   HQ_LIVE.jobs.forEach(function (j) {
@@ -2460,7 +2463,7 @@
       return '<span class="live-step ' + cls + '">' + s + '</span>' + (i < HQ_LIVE.stages.length - 1 ? '<span class="live-arrow">›</span>' : '');
     }).join('');
     var stateLab = j.state === 'run' ? '작업 중' : (j.state === 'done' ? '완료' : '대기');
-    html += '<div class="live-job">' +
+    html += '<div class="live-job ' + j.state + '">' +
       '<div class="live-job-top"><span class="live-acct">' + esc(j.acct) + '</span>' +
       '<span class="live-title">' + esc(j.title) + '</span>' +
       '<span class="live-state ' + j.state + '">' + stateLab + '</span></div>' +
@@ -2474,4 +2477,40 @@
     }).join('') + '</div>';
   }
   host.innerHTML = html;
+})();
+
+/* ============================================================
+   v196 · 부팅 인트로 — 접속 시 자비스 로그인 시퀀스 (세션당 1회, 탭하면 스킵)
+   ============================================================ */
+(function () {
+  var el = document.getElementById('bootIntro');
+  if (!el) return;
+  var seen = false;
+  try { seen = !!sessionStorage.getItem('hqBooted'); } catch (e) {}
+  if (seen) { el.remove(); return; }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  el.hidden = false;
+  var lines = ['KIMART HQ · JARVIS OPS', '사용자 인증 중…', '걱정원장님, 확인됐습니다', 'SYSTEM ONLINE'];
+  var box = document.getElementById('bootLines');
+  var timers = [];
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout);
+    try { sessionStorage.setItem('hqBooted', '1'); } catch (e) {}
+    el.classList.add('off');
+    setTimeout(function () { el.remove(); }, 600);
+  }
+  lines.forEach(function (txt, i) {
+    timers.push(setTimeout(function () {
+      var d = document.createElement('div');
+      d.className = 'boot-line' + (i === lines.length - 1 ? ' strong' : '');
+      d.textContent = txt;
+      box.appendChild(d);
+      requestAnimationFrame(function () { d.classList.add('show'); });
+    }, reduce ? 60 * (i + 1) : 420 * (i + 1)));
+  });
+  timers.push(setTimeout(finish, reduce ? 500 : 2350));
+  el.addEventListener('click', finish);
 })();
