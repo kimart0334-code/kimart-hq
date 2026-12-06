@@ -1828,36 +1828,43 @@
 
   /* ---------- boot ---------- */
   /* ============================================================
-     v174 — 아크 원자로 10칸 빈틈없는 풀차지
+     v175 — 아크 원자로: 10칸 풀차지(큰 코어) + 연속 스윕(작은 코어)
      · 자비스 가슴 코어(#jcReactor svg) + 전술 레이더 중앙 코어(.fb-svg)
      · 360°를 10등분: 한 칸이 36° 중 33.6°를 차지, 칸 사이는 2.4° 얇은 슬릿만
        → 10칸이 다 차면 동그라미 100%가 빈틈없이 꽉 찬 링
-     · 12시에서 시작해 시계방향, 650ms 마다 1칸씩 점등 → 6.5초에 풀차지
+     · 12시에서 시작해 시계방향: 1~9번은 650ms 간격(0.65~5.85초),
+       9번 뒤 1.35초 뜸을 들였다가(피칭 딜레이) 10번이 7.2초에 묵직하게 켜지며 100% 완충
+     · 자비스 가슴(작은 코어)은 끊지 않고 링이 연속으로 쭉— 차오르다가(90%까지 5.85초)
+       마지막 10%는 뜸을 들이며 7.2초에 100% — 두 코어 동일 타이밍
      · 작은 칸 → 큰 칸 느낌은 각도가 아니라 두께로 — 10번 100 기준
        1번 80 / 2번 82 / 3번 85 / 4번 88 / 5번 91 / 6번 93 / 7번 95 / 8번 97 / 9번 99 / 10번 100
-     · 10칸이 차는 순간 코어 + 링이 한 번 짠! 하고 밝아지는 0.5초 완충 플래시
+     · 10칸이 차는 순간(7.2초) 코어 + 링이 한 번 짠! 하고 밝아지는 0.5초 완충 플래시
        → 끝나면 아우라를 켠 채 그대로 유지 (리셋 없음)
      ============================================================ */
   const ARC_NS = 'http://www.w3.org/2000/svg';
-  const ARC_STEP_MS = 650;
+  const ARC_STEP_MS = 650;            /* 1~9번 칸 간격 */
+  const ARC_BRACE_MS = 1350;          /* 9번 뒤 변신 직전 뜸 들이는 시간 (10번 칸 지연) */
   const ARC_COUNT = 10;
   const ARC_SLOT = 360 / ARC_COUNT;   /* 칸 하나의 몫 36° */
   const ARC_GAP = 2.4;                /* 칸 사이 슬릿 2.4° → 한 칸 33.6° */
   const ARC_FLASH_MS = 500;           /* 완충 플래시 길이 */
+  const ARC_SWEEP_MS = ARC_STEP_MS * (ARC_COUNT - 1) + ARC_BRACE_MS;  /* 5850 + 1350 = 7200ms */
   /* 10번 칸 두께 = 1.00 기준으로 1~10번 상대 두께 (1·2번도 튼실하게 시작) */
   const ARC_THICK_RATIO = [0.80, 0.82, 0.85, 0.88, 0.91, 0.93, 0.95, 0.97, 0.99, 1.00];
 
   const ARC_CORES = [
-    { /* 자비스 가슴 코어 — viewBox 400×400 */
+    { /* 자비스 가슴 코어 — viewBox 400×400 · 작아서 끊지 않고 7.2초 연속 스윕 */
       sel: '#jcReactor > svg',
       uid: 'jc',
+      mode: 'sweep',
       cx: 200, cy: 200,
-      rOut: 148, thickMax: 26,
+      rOut: 148, sweepR: 135, sweepW: 21,
       auraW: 12
     },
-    { /* 전술 레이더 중앙 코어 — viewBox 1200×800 */
+    { /* 전술 레이더 중앙 코어 — viewBox 1200×800 · 빈틈없는 10칸 단계 충전 */
       sel: '.floor-board > .fb-svg',
       uid: 'fb',
+      mode: 'segments',
       cx: 600, cy: 400,
       rOut: 148, thickMax: 28,
       auraW: 10
@@ -1912,39 +1919,29 @@
   }
 
   function arcChargeMarkup(cfg) {
+    return arcChargeFrame(cfg, chargeBody(cfg));
+  }
+
+  /* 코어 공통 겉틀(아우라·플래시) + 모드별 충전 몸통 */
+  function arcChargeFrame(cfg, body) {
     const uid = cfg.uid;
-    const halfOut = (ARC_SLOT - ARC_GAP) / 2;   /* 16.8° → 한 칸 33.6° */
-    const halfIn = halfOut - 0.45;              /* 안쪽 슬릿만 살짝 넓혀 입체감 */
-    const segs = [];
-    for (let i = 0; i < ARC_COUNT; i++) {
-      const th = cfg.thickMax * ARC_THICK_RATIO[i];
-      const rOut = cfg.rOut;
-      const rIn = rOut - th;
-      const rad = Math.min(th * 0.30, 1.8);
-      const rot = i * ARC_SLOT;
-      const d = arcSectorPath(cfg.cx, cfg.cy, rOut, rIn, rot, halfOut, halfIn, rad);
-      const rimHalf = Math.max(halfOut - (0.95 / rOut) * 57.29578, halfOut * 0.62);
-      const rim = arcLinePath(cfg.cx, cfg.cy, rOut - 0.9, rot, rimHalf);
-      const mid = arcLinePath(cfg.cx, cfg.cy, rOut - th * 0.46, rot, halfIn * 0.86);
-      segs.push(
-        '<g class="as" data-i="' + (i + 1) + '">' +
-          '<path class="as-slot" d="' + d + '"/>' +
-          '<path class="as-lit" d="' + d + '" fill="url(#asFill_' + uid + ')"/>' +
-          '<path class="as-rim" d="' + rim + '"/>' +
-          '<path class="as-mid" d="' + mid + '"/>' +
-        '</g>'
-      );
-    }
+    const isSweep = cfg.mode === 'sweep';
     const bloomR = cfg.rOut + 8;
-    const flashRingR = cfg.rOut - cfg.thickMax * 0.45;
+    const flashRingR = isSweep ? cfg.sweepR : cfg.rOut - cfg.thickMax * 0.45;
+    const braceR = isSweep ? cfg.sweepR : cfg.rOut - 1;
     return '' +
       '<defs>' +
-        '<linearGradient id="asFill_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<radialGradient id="asFill_' + uid + '" gradientUnits="userSpaceOnUse" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + cfg.rOut + '">' +
+          '<stop offset="0.72" stop-color="#22D3EE" stop-opacity="0.55"/>' +
+          '<stop offset="0.86" stop-color="#7CF3FF" stop-opacity="0.78"/>' +
+          '<stop offset="0.945" stop-color="#DFFCFF" stop-opacity="0.92"/>' +
+          '<stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="swLite_' + uid + '" x1="0.18" y1="0" x2="0.82" y2="1">' +
           '<stop offset="0%" stop-color="#FFFFFF"/>' +
-          '<stop offset="16%" stop-color="#EAFDFF"/>' +
-          '<stop offset="46%" stop-color="#7CF3FF"/>' +
-          '<stop offset="78%" stop-color="#22D3EE"/>' +
-          '<stop offset="100%" stop-color="#2BD4EE"/>' +
+          '<stop offset="32%" stop-color="#EAFDFF"/>' +
+          '<stop offset="70%" stop-color="#7CF3FF"/>' +
+          '<stop offset="100%" stop-color="#22D3EE"/>' +
         '</linearGradient>' +
         '<radialGradient id="asBloom_' + uid + '" cx="50%" cy="50%" r="50%">' +
           '<stop offset="0%" stop-color="#DFFCFF" stop-opacity="0.16"/>' +
@@ -1964,14 +1961,19 @@
           '<stop offset="78%" stop-color="#38E1FF" stop-opacity="0.14"/>' +
           '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>' +
         '</radialGradient>' +
+        '<filter id="swBlur_' + uid + '" x="-40%" y="-40%" width="180%" height="180%">' +
+          '<feGaussianBlur stdDeviation="4"/>' +
+        '</filter>' +
       '</defs>' +
-      '<g class="arc-charge" data-core="' + uid + '" aria-hidden="true">' +
+      '<g class="arc-charge" data-core="' + uid + '" data-mode="' + cfg.mode + '" aria-hidden="true">' +
         '<circle class="as-bloom" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + bloomR + '" fill="url(#asBloom_' + uid + ')"/>' +
         '<circle class="as-aura-glow" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + cfg.auraW * 0.7) +
           '" fill="none" stroke="#38E1FF" stroke-width="' + cfg.auraW + '" opacity="0"/>' +
         '<circle class="as-aura-core" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut * 0.62) +
           '" fill="none" stroke="#7CF3FF" stroke-width="2" opacity="0"/>' +
-        segs.join('') +
+        body +
+        '<circle class="as-brace-ring" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + braceR +
+          '" fill="none" stroke="#DFFCFF" stroke-width="1.6" opacity="0"/>' +
         '<circle class="as-flash" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 10) +
           '" fill="url(#asBurst_' + uid + ')" opacity="0"/>' +
         '<circle class="as-flash-halo" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 46) +
@@ -1983,6 +1985,70 @@
       '</g>';
   }
 
+  /* 모드별 충전 몸통 — segments(큰 코어 10칸) / sweep(작은 코어 연속 링) */
+  function chargeBody(cfg) {
+    if (cfg.mode === 'sweep') return sweepBody(cfg);
+
+    const uid = cfg.uid;
+    const halfOut = (ARC_SLOT - ARC_GAP) / 2;   /* 16.8° → 한 칸 33.6° */
+    const halfIn = halfOut - 0.45;              /* 안쪽 슬릿만 살짝 넓혀 입체감 */
+    const segs = [];
+    for (let i = 0; i < ARC_COUNT; i++) {
+      const th = cfg.thickMax * ARC_THICK_RATIO[i];
+      const rOut = cfg.rOut;
+      const rIn = rOut - th;
+      const rad = Math.min(th * 0.30, 1.8);
+      const rot = i * ARC_SLOT;
+      const d = arcSectorPath(cfg.cx, cfg.cy, rOut, rIn, rot, halfOut, halfIn, rad);
+      const rimHalf = Math.max(halfOut - (0.95 / rOut) * 57.29578, halfOut * 0.62);
+      const rim = arcLinePath(cfg.cx, cfg.cy, rOut - 0.9, rot, rimHalf);
+      const mid = arcLinePath(cfg.cx, cfg.cy, rOut - th * 0.44, rot, halfIn * 0.84);
+      const midIn = arcLinePath(cfg.cx, cfg.cy, rOut - th + 1.6, rot, halfIn * 0.9);
+      segs.push(
+        '<g class="as" data-i="' + (i + 1) + '">' +
+          '<path class="as-slot" d="' + d + '"/>' +
+          '<path class="as-lit" d="' + d + '" fill="url(#asFill_' + uid + ')"/>' +
+          '<path class="as-edge" d="' + d + '"/>' +
+          '<path class="as-rim" d="' + rim + '"/>' +
+          '<path class="as-mid" d="' + mid + '"/>' +
+          '<path class="as-mid as-mid-in" d="' + midIn + '"/>' +
+        '</g>'
+      );
+    }
+    return segs.join('');
+  }
+
+  /* 작은 코어 — 360° 링이 5.85초에 90%까지 쭉 이어지고, 마지막 10%는 뜸을 들이며 7.2초 완성 */
+  function sweepBody(cfg) {
+    const uid = cfg.uid;
+    const r = cfg.sweepR, w = cfg.sweepW;
+    const C = +(2 * Math.PI * r).toFixed(2);
+    const MID = +(C * 0.1).toFixed(2);
+    const dash = 'stroke-dasharray:' + C + ';stroke-dashoffset:' + C +
+      ';--sw-len:' + C + ';--sw-mid:' + MID +
+      ';animation-duration:' + (ARC_SWEEP_MS / 1000) + 's';
+    const tr = ' transform="rotate(-90 ' + cfg.cx + ' ' + cfg.cy + ')"';
+    const arc = (cls, extra) =>
+      '<circle class="' + cls + '" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + r +
+      '" fill="none" ' + extra + ' style="' + dash + '"' + tr + '/>';
+    return '' +
+      '<g class="as-sweep">' +
+        '<circle class="sw-track" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + r +
+          '" fill="none" stroke="#061A26" stroke-width="' + (w + 2) + '" opacity="0.9"/>' +
+        '<circle class="sw-edge" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (r + w / 2 + 1.6) +
+          '" fill="none" stroke="rgba(56,224,255,0.24)" stroke-width="1"/>' +
+        '<circle class="sw-edge" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (r - w / 2 - 1.6) +
+          '" fill="none" stroke="rgba(56,224,255,0.18)" stroke-width="1"/>' +
+        arc('sw-glow', 'stroke="#22D3EE" stroke-width="' + (w + 7) + '" filter="url(#swBlur_' + uid + ')"') +
+        arc('sw-body', 'stroke="url(#swLite_' + uid + ')" stroke-width="' + w + '"') +
+        arc('sw-core', 'stroke="#F2FEFF" stroke-width="4.6"') +
+      '</g>' +
+      '<g class="sw-head-g" style="transform-origin:' + cfg.cx + 'px ' + cfg.cy + 'px;animation-duration:' + (ARC_SWEEP_MS / 1000) + 's">' +
+        '<circle class="sw-head-halo" cx="' + cfg.cx + '" cy="' + (cfg.cy - r) +
+          '" r="11" fill="#7CF3FF" opacity="0.55" filter="url(#swBlur_' + uid + ')"/>' +
+        '<circle class="sw-head" cx="' + cfg.cx + '" cy="' + (cfg.cy - r) + '" r="4.2" fill="#FFFFFF"/>' +
+      '</g>';
+  }
   function mountArcCharge(cfg) {
     const svg = document.querySelector(cfg.sel);
     if (!svg || svg.dataset.arcCharge === '1') return null;
@@ -2003,23 +2069,37 @@
     });
     if (!groups.length) return;
 
+    const segGroups = groups.filter((g) => g.dataset.mode === 'segments');
+
+    /* 100% 완충 — 코어·링이 한 번 짠! 밝아지는 완충 플래시 뒤 is-full 유지 */
+    const burst = () => {
+      groups.forEach((g) => {
+        g.classList.remove('is-bracing');
+        g.classList.add('is-full', 'is-flash');
+      });
+      setTimeout(() => {
+        groups.forEach((g) => g.classList.remove('is-flash'));
+      }, ARC_FLASH_MS + 80);
+    };
+
     let step = 0;
     const light = () => {
-      groups.forEach((g) => {
+      segGroups.forEach((g) => {
         const seg = g.querySelector('.as[data-i="' + (step + 1) + '"]');
         if (seg) seg.classList.add('is-on');
       });
       step += 1;
-      if (step >= ARC_COUNT) {
-        /* 10칸 완충 — 링이 꽉 차는 순간 코어·링이 한 번 짠! 밝아지는 완충 플래시 */
-        groups.forEach((g) => g.classList.add('is-full', 'is-flash'));
-        setTimeout(() => {
-          groups.forEach((g) => g.classList.remove('is-flash'));
-        }, ARC_FLASH_MS + 60);
+      if (step >= ARC_COUNT) { burst(); return; }
+      if (step === ARC_COUNT - 1) {
+        /* 9칸까지 차오름 — 마지막 10번 앞에서 에너지를 머금고 버티는 피칭 딜레이 */
+        groups.forEach((g) => g.classList.add('is-bracing'));
+        setTimeout(light, ARC_BRACE_MS);
         return;
       }
       setTimeout(light, ARC_STEP_MS);
     };
+
+    groups.forEach((g) => g.classList.add('is-charging'));
     setTimeout(light, ARC_STEP_MS);
   }
 
