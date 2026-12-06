@@ -4744,3 +4744,21 @@ body.win-modal-open { overflow: hidden; }
 .boot-reactor { width: 142px; height: 142px; }
 .boot-word { animation: bootHolo 2.6s linear infinite; }
 .boot-word span { color: #A5F3FC; text-shadow: 0 0 7px rgba(124,243,255,.95), 0 0 22px rgba(34,211,238,.6), 0 0 44px rgba(34,211,238,.3); }
+
+/* ===== v205 · 헤더 자비스 홀로그램 통일 ===== */
+.hq-header { position: relative; background: linear-gradient(180deg, rgba(10,35,51,.92), rgba(4,10,20,.94)); border-bottom: 1px solid rgba(34,211,238,.35); box-shadow: 0 6px 24px rgba(0,0,0,.45), 0 1px 0 rgba(124,243,255,.12); overflow: hidden; }
+.hq-header::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(34,211,238,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,.045) 1px, transparent 1px); background-size: 34px 34px; pointer-events: none; }
+.hq-header > * { position: relative; }
+.brand-mark-wrap::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1.6px dashed rgba(124,243,255,.75); animation: liveSpin 14s linear infinite; pointer-events: none; }
+.brand-mark-wrap::after { content: ''; position: absolute; inset: -11px; border-radius: 50%; border: 1px solid rgba(34,211,238,.28); border-top-color: rgba(165,243,252,.9); animation: liveSpinR 9s linear infinite; pointer-events: none; }
+.brand-mark { box-shadow: 0 0 16px rgba(34,211,238,.5); }
+.brand-title { color: #EAFDFF; text-shadow: 0 0 10px rgba(124,243,255,.55), 0 0 30px rgba(34,211,238,.3); letter-spacing: .06em; }
+.brand-sub { color: #8FD8F2; text-shadow: 0 0 8px rgba(34,211,238,.35); }
+.head-mid { color: rgba(165,243,252,.75); text-shadow: 0 0 9px rgba(34,211,238,.45); animation: bootHolo 4.5s linear infinite; }
+.clock { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #A5F3FC; text-shadow: 0 0 9px rgba(34,211,238,.6); border: 1px solid rgba(34,211,238,.35); background: rgba(8,30,46,.6); box-shadow: inset 0 0 12px rgba(34,211,238,.12); }
+.hud-btn { border: 1px solid rgba(124,243,255,.55); background: linear-gradient(180deg, rgba(14,60,86,.75), rgba(6,24,40,.85)); color: #D9F7FF; text-shadow: 0 0 7px rgba(124,243,255,.5); box-shadow: 0 0 12px rgba(34,211,238,.22), inset 0 0 10px rgba(34,211,238,.1); }
+.hud-btn.hoya { border-color: rgba(124,243,255,.55); }
+.gate-pill { border: 1px dashed rgba(233,196,107,.55); background: rgba(20,26,8,.35); box-shadow: inset 0 0 10px rgba(233,196,107,.07); }
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark-wrap::before, .brand-mark-wrap::after, .head-mid { animation: none; }
+}
