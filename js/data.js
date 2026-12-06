@@ -18,7 +18,7 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-06 공개 글 기준',
     blogs: [
-      { name: '모카', count: 45, today: 1, nbToday: 30, nbTotal: 71, approved: true },
+      { name: '모카', count: 45, today: 1, nbToday: 39, nbTotal: 71, approved: true },
       { name: '호야', count: 15, today: 0, nbToday: 0, nbTotal: 39 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
@@ -45,9 +45,9 @@ const HQ_META = {
     ]
   },
   drafts: {
-    updated: '2026-12-06 08:10 기준 · 모카 8편 조립 완료 후 미에로 발행 → 7편 대기 · 호야 3편 조립 중 (RSV 완료)',
+    updated: '2026-12-06 17:45 기준 · 모카 8편 (CU 리센느 신규 임시저장) · 호야 3편 조립 중 (RSV 완료)',
     blogs: [
-      { name: '모카', count: 7 },
+      { name: '모카', count: 8 },
       { name: '호야', count: 3 },
       { name: '테디', count: 10 }
     ]
@@ -76,6 +76,9 @@ const HQ_META = {
   todayTodos: {
     note: '오늘(12/6) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
     tasks: [
+      { text: '[뮤즈] 모카 CU 리센느 글 임시저장 완료 (사진 9장·빵 vs 도시락 비교표) — 오늘 19:00 원장님 발행 예정', done: true },
+      { text: '[뮤즈] 투썸 크리스마스 케이크 개행 교정 (수동 개행→문단형) 완료 · 재임시저장 — 내일(12/7) 발행 예정', done: true },
+      { text: '[뮤즈] 모카 이웃 9곳 추가 완료 (신청·댓글·공감) — 오늘 누적 39곳 · Thesoby 신청은 원장님 직접 처리', done: true },
       { text: '[뮤즈] 모카 임시저장 8편 조립 완료 (코스트코·투썸·메가 어묵탕·우지·삼진 어묵탕·맥도날드·저당밥솥·미에로) · 이웃 30곳 완료', done: true },
       { text: '[원장님] 모카 미에로화이바 발행 (오늘 1편 · 전체 45개)', done: true },
       { text: '[뮤즈] 저당밥솥 글 쿠팡 파트너스 링크+공정위 문구 삽입 · 코스트코·어묵탕 색상 교정 2건 완료', done: true },
