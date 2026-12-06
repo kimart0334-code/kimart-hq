@@ -4796,3 +4796,14 @@ body.win-modal-open { overflow: hidden; }
 /* ===== v214 · 새로고침 신호 버튼 상태 ===== */
 .gp-refresh.is-scanning { color: #0B1526; background: #2DE2C6; animation: liveCore 1.1s ease-in-out infinite; }
 .gp-refresh:disabled { opacity: .75; cursor: wait; }
+
+/* adpost strip: 모바일에서는 좌우를 위아래로 쌓아 겹침 방지 (2026-12-06 사용자 지시) */
+@media (max-width: 699px) {
+  .adpost-strip { flex-direction: column; }
+  .adpost-strip .ap-main { flex: none; width: 100%; }
+  .adpost-strip .ap-side {
+    flex: none; width: 100%;
+    border-left: 0; border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding-left: 0; padding-top: 7px; margin-top: 2px;
+  }
+}
