@@ -853,9 +853,10 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D-1', mood: '단발성', vol: '254,600', stars: 5 },
-        { name: '세븐일레븐 헬로키티 티라미수 예약', tag: 'D-1', mood: '단발성', vol: '630', stars: 2 },
-        { name: '메가MGC 깨먹 케이크 세트', tag: 'D-3', mood: '단발성', vol: '80 (출시 전)', stars: 2 }
+        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D-day', mood: '단발성', vol: '254,600', stars: 5 },
+        { name: '세븐일레븐 헬로키티 티라미수 예약', tag: 'D-day', mood: '단발성', vol: '630', stars: 2 },
+        { name: '메가MGC 깨먹 케이크 세트', tag: 'D-2', mood: '단발성', vol: '80 (출시 전)', stars: 2 },
+        { name: '세븐일레븐 덮픽한돈제육덮밥', tag: 'D-2', mood: '지속 가능', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -878,7 +879,7 @@ const HQ_GAUGES = {
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
-        { name: '국가건강검진 연말 마감', tag: 'D-25', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '국가건강검진 연말 마감', tag: 'D-24', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
         { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 }
