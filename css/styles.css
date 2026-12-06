@@ -3433,11 +3433,11 @@ button.jc-m {
 .ar-halo  { animation: rcHalo 5s ease-in-out infinite; }
 
 /* v131 — 작전 구역 센터 원자로 교체 (코일 + 블룸 글로우) */
-.fr-ticks { animation: rcSpin 120s linear infinite; }
-.fr-mech  { animation: rcSpinRev 90s linear infinite; }
-.fr-coils { animation: rcSpin 75s linear infinite; }
-.fr-glow  { animation: rcSpin 36s linear infinite; }
-.fr-inner { animation: rcSpinRev 22s linear infinite; }
+.fr-ticks { animation: rcSpin 80s linear infinite; }
+.fr-mech  { animation: rcSpinRev 60s linear infinite; }
+.fr-coils { animation: rcSpin 50s linear infinite; }
+.fr-glow  { animation: rcSpin 24s linear infinite; }
+.fr-inner { animation: rcSpinRev 14.7s linear infinite; }
 
 /* ============================================================
    v165 — 월간 당첨 성과 보드 (체험단 탭 상단)
