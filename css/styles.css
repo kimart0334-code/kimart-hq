@@ -4298,10 +4298,7 @@ body.win-modal-open { overflow: hidden; }
 
 /* 점등 — 칸이 제 자리에서 작게 탄착하되 이웃 칸을 침범하지 않는 폭 */
 .as.is-on { animation: asIgnite 0.44s cubic-bezier(0.18, 0.9, 0.24, 1) both; }
-.as.is-on .as-lit {
-  opacity: 1;
-  animation: asLitIn 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
+.as.is-on .as-lit { opacity: 1; }
 .as.is-on .as-slot {
   fill: rgba(14, 74, 96, 0.55);
   stroke: rgba(200, 251, 255, 0.62);
@@ -4313,10 +4310,6 @@ body.win-modal-open { overflow: hidden; }
   0% { transform: scale(0.975); }
   55% { transform: scale(1.012); }
   100% { transform: scale(1); }
-}
-@keyframes asLitIn {
-  0% { filter: brightness(2.2) drop-shadow(0 0 7px rgba(210, 253, 255, 0.95)); }
-  100% { filter: brightness(1) drop-shadow(0 0 2.2px rgba(120, 244, 255, 0.95)); }
 }
 
 /* 풀차지 아우라 — 은은한 펄스로 유지 */
