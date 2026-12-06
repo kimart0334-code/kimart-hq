@@ -4693,3 +4693,25 @@ body.win-modal-open { overflow: hidden; }
 .boot-word span.show { opacity: 1; transform: none; }
 .boot-lines { min-height: 60px; }
 @media (prefers-reduced-motion: reduce) { .boot-reactor .lr-tick { animation: none; } }
+
+/* ===== v198 · 인트로 폴리시 (펄스 링·코너 브래킷·완료 버스트) ===== */
+.boot-intro::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(34,211,238,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,.05) 1px, transparent 1px); background-size: 44px 44px; pointer-events: none; }
+.boot-corner { position: absolute; width: 26px; height: 26px; border: 2px solid rgba(103,232,249,.65); pointer-events: none; }
+.boot-corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+.boot-corner.tr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+.boot-corner.bl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+.boot-corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+.boot-reactor::before, .boot-reactor::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(124,243,255,.5); animation: bootPulse 2.4s ease-out infinite; pointer-events: none; }
+.boot-reactor::after { animation-delay: 1.2s; }
+@keyframes bootPulse { 0% { transform: scale(.72); opacity: .8; } 100% { transform: scale(1.45); opacity: 0; } }
+.boot-burst { position: absolute; left: 50%; top: 38%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 2.5px solid rgba(74,222,128,.0); pointer-events: none; }
+.boot-burst.go { animation: bootBurst .65s ease-out forwards; }
+@keyframes bootBurst { 0% { transform: scale(.6); border-color: rgba(74,222,128,.9); box-shadow: 0 0 34px rgba(74,222,128,.55); opacity: 1; } 100% { transform: scale(2.1); border-color: rgba(74,222,128,0); box-shadow: none; opacity: 0; } }
+.boot-word span:last-child.show { animation: bootFlicker .5s steps(2) 1; }
+@keyframes bootFlicker { 0% { opacity: .2; } 40% { opacity: 1; } 60% { opacity: .35; } 100% { opacity: 1; } }
+.live-status { position: relative; overflow: hidden; }
+.live-status::before { content: ''; position: absolute; inset: -60%; background: conic-gradient(from 0deg, transparent 0 78%, rgba(124,243,255,.07) 88%, transparent 96%); animation: liveSpin 7s linear infinite; pointer-events: none; }
+.live-status > * { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .boot-reactor::before, .boot-reactor::after, .live-status::before { animation: none; }
+}

@@ -2529,6 +2529,10 @@
       requestAnimationFrame(function () { d.classList.add('show'); });
     }, (1250 + 330 * i) * step));
   });
+  if (!reduce) timers.push(setTimeout(function () {
+    var b = document.getElementById('bootBurst');
+    if (b) b.classList.add('go');
+  }, 2050));
   timers.push(setTimeout(finish, reduce ? 600 : 2650));
   el.addEventListener('click', finish);
 })();
