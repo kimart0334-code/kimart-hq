@@ -4256,16 +4256,17 @@ body.win-modal-open { overflow: hidden; }
 .ws-cm { white-space: nowrap; }
 
 /* ============================================================
-   v173 — 아크 원자로 10칸 단계 충전 (부채꼴 게이지 세그먼트)
-   · 12시 시작 → 시계방향, 650ms 마다 한 칸씩 점등 / 6.5초 풀차지 유지
+   v174 — 아크 원자로 10칸 빈틈없는 풀차지 (360° 10등분 링 + 완충 플래시)
+   · 한 칸이 36° 중 33.6°, 칸 사이는 2.4° 얇은 슬릿 → 10칸이면 빈틈없는 완전한 링
+   · 650ms 마다 점등 / 6.5초 풀차지 / 마지막 칸에 0.5초 완충 플래시
    ============================================================ */
 .arc-charge { pointer-events: none; }
 
 /* 꺼진 슬롯 — 어두운 틸 + 가는 네온 테두리의 정갈한 계기판 */
 .as-slot {
-  fill: rgba(9, 32, 46, 0.72);
+  fill: rgba(6, 22, 33, 0.86);
   stroke: rgba(56, 224, 255, 0.22);
-  stroke-width: 0.85;
+  stroke-width: 0.7;
   stroke-linejoin: round;
   transition: fill 0.4s ease, stroke 0.4s ease;
 }
@@ -4273,7 +4274,7 @@ body.win-modal-open { overflow: hidden; }
 /* 켜진 슬롯 — 시안 네온 그라데이션 + 글로우 */
 .as-lit {
   opacity: 0;
-  transition: opacity 0.42s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
   filter: drop-shadow(0 0 2.2px rgba(120, 244, 255, 0.95));
 }
 .as-rim {
@@ -4281,7 +4282,7 @@ body.win-modal-open { overflow: hidden; }
   stroke: #FFFFFF;
   stroke-width: 0.9;
   stroke-linecap: round;
-  opacity: 0.16;
+  opacity: 0.12;
   transition: opacity 0.36s ease;
 }
 .as-mid {
@@ -4289,25 +4290,33 @@ body.win-modal-open { overflow: hidden; }
   stroke: #EAFDFF;
   stroke-width: 1.0;
   stroke-linecap: round;
-  opacity: 0.08;
+  opacity: 0.05;
   transition: opacity 0.36s ease 0.04s;
 }
 
 .arc-charge .as { transform-box: fill-box; transform-origin: center; }
 
-.as.is-on { animation: asIgnite 0.46s cubic-bezier(0.18, 0.9, 0.24, 1) both; }
-.as.is-on .as-lit { opacity: 1; }
+/* 점등 — 칸이 제 자리에서 작게 탄착하되 이웃 칸을 침범하지 않는 폭 */
+.as.is-on { animation: asIgnite 0.44s cubic-bezier(0.18, 0.9, 0.24, 1) both; }
+.as.is-on .as-lit {
+  opacity: 1;
+  animation: asLitIn 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
 .as.is-on .as-slot {
   fill: rgba(14, 74, 96, 0.55);
   stroke: rgba(200, 251, 255, 0.62);
 }
 .as.is-on .as-rim { opacity: 1; }
-.as.is-on .as-mid { opacity: 0.78; }
+.as.is-on .as-mid { opacity: 0.8; }
 
 @keyframes asIgnite {
-  0% { transform: scale(0.7); }
-  52% { transform: scale(1.13); }
+  0% { transform: scale(0.975); }
+  55% { transform: scale(1.012); }
   100% { transform: scale(1); }
+}
+@keyframes asLitIn {
+  0% { filter: brightness(2.2) drop-shadow(0 0 7px rgba(210, 253, 255, 0.95)); }
+  100% { filter: brightness(1) drop-shadow(0 0 2.2px rgba(120, 244, 255, 0.95)); }
 }
 
 /* 풀차지 아우라 — 은은한 펄스로 유지 */
@@ -4323,22 +4332,46 @@ body.win-modal-open { overflow: hidden; }
   animation: asBloomPulse 4.4s ease-in-out infinite;
 }
 .arc-charge.is-full .as-aura-glow {
-  opacity: 0.5;
+  opacity: 0.4;
   animation: asAuraPulse 3.6s ease-in-out infinite;
 }
 .arc-charge.is-full .as-aura-core {
-  opacity: 0.32;
+  opacity: 0.26;
   animation: asAuraPulse 3.6s ease-in-out infinite 0.5s;
 }
-.arc-charge.is-full .as-slot { fill: rgba(20, 92, 118, 0.42); }
+.arc-charge.is-full .as-slot { fill: rgba(16, 78, 100, 0.5); }
 
 @keyframes asBloomPulse {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 1; }
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.72; }
 }
 @keyframes asAuraPulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.62; }
+  0%, 100% { opacity: 0.26; }
+  50% { opacity: 0.5; }
+}
+
+/* 10칸 완충 플래시 — 꽉 차는 순간 코어 전체 + 링이 한 번 짠! (0.5초, 과하지 않게) */
+.as-flash, .as-flash-ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+.arc-charge.is-flash .as-flash { animation: asFlashBurst 0.5s ease-out both; }
+.arc-charge.is-flash .as-flash-ring { animation: asFlashRing 0.5s ease-out both; }
+.arc-charge.is-flash .as-lit { animation: asFlashLit 0.5s ease-out both; }
+
+@keyframes asFlashBurst {
+  0% { opacity: 0; transform: scale(0.66); }
+  22% { opacity: 0.85; }
+  62% { opacity: 0.26; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+@keyframes asFlashRing {
+  0% { opacity: 0; stroke-width: 1.2; transform: scale(0.93); }
+  20% { opacity: 0.92; stroke-width: 2.6; }
+  100% { opacity: 0; stroke-width: 0.7; transform: scale(1.035); }
+}
+@keyframes asFlashLit {
+  0% { filter: brightness(1) drop-shadow(0 0 2.2px rgba(120, 244, 255, 0.95)); }
+  20% { filter: brightness(2.15) drop-shadow(0 0 9px rgba(210, 253, 255, 1)); }
+  100% { filter: brightness(1.05) drop-shadow(0 0 3.2px rgba(120, 244, 255, 0.95)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4346,4 +4379,7 @@ body.win-modal-open { overflow: hidden; }
   .arc-charge.is-full .as-bloom,
   .arc-charge.is-full .as-aura-glow,
   .arc-charge.is-full .as-aura-core { animation: none; }
+  .arc-charge.is-flash .as-flash,
+  .arc-charge.is-flash .as-flash-ring,
+  .arc-charge.is-flash .as-lit { animation: none; }
 }

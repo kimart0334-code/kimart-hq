@@ -1828,30 +1828,39 @@
 
   /* ---------- boot ---------- */
   /* ============================================================
-     v173 — 아크 원자로 10칸 단계 충전
+     v174 — 아크 원자로 10칸 빈틈없는 풀차지
      · 자비스 가슴 코어(#jcReactor svg) + 전술 레이더 중앙 코어(.fb-svg)
-     · 12시에서 시작해 시계방향, 650ms 마다 1칸씩 점등 → 6.5초에 10칸 풀차지
-     · 1번(가장 얇고 짧은 칸) → 10번(가장 두껍고 긴 칸) 부채꼴 세그먼트
-     · 풀차지 뒤에는 아우라를 켠 채 그대로 유지 (리셋 없음)
+     · 360°를 10등분: 한 칸이 36° 중 33.6°를 차지, 칸 사이는 2.4° 얇은 슬릿만
+       → 10칸이 다 차면 동그라미 100%가 빈틈없이 꽉 찬 링
+     · 12시에서 시작해 시계방향, 650ms 마다 1칸씩 점등 → 6.5초에 풀차지
+     · 작은 칸 → 큰 칸 느낌은 각도가 아니라 두께로 — 10번 100 기준
+       1번 80 / 2번 82 / 3번 85 / 4번 88 / 5번 91 / 6번 93 / 7번 95 / 8번 97 / 9번 99 / 10번 100
+     · 10칸이 차는 순간 코어 + 링이 한 번 짠! 하고 밝아지는 0.5초 완충 플래시
+       → 끝나면 아우라를 켠 채 그대로 유지 (리셋 없음)
      ============================================================ */
   const ARC_NS = 'http://www.w3.org/2000/svg';
   const ARC_STEP_MS = 650;
   const ARC_COUNT = 10;
+  const ARC_SLOT = 360 / ARC_COUNT;   /* 칸 하나의 몫 36° */
+  const ARC_GAP = 2.4;                /* 칸 사이 슬릿 2.4° → 한 칸 33.6° */
+  const ARC_FLASH_MS = 500;           /* 완충 플래시 길이 */
+  /* 10번 칸 두께 = 1.00 기준으로 1~10번 상대 두께 (1·2번도 튼실하게 시작) */
+  const ARC_THICK_RATIO = [0.80, 0.82, 0.85, 0.88, 0.91, 0.93, 0.95, 0.97, 0.99, 1.00];
 
   const ARC_CORES = [
     { /* 자비스 가슴 코어 — viewBox 400×400 */
       sel: '#jcReactor > svg',
       uid: 'jc',
       cx: 200, cy: 200,
-      rOut: [142, 152], thick: [7, 24], half: [4.2, 10.8], taper: 0.70,
-      auraW: 12, glowBlur: 5
+      rOut: 148, thickMax: 26,
+      auraW: 12
     },
     { /* 전술 레이더 중앙 코어 — viewBox 1200×800 */
       sel: '.floor-board > .fb-svg',
       uid: 'fb',
       cx: 600, cy: 400,
-      rOut: [136, 148], thick: [10, 30], half: [4.2, 10.6], taper: 0.72,
-      auraW: 10, glowBlur: 4
+      rOut: 148, thickMax: 28,
+      auraW: 10
     }
   ];
 
@@ -1904,21 +1913,19 @@
 
   function arcChargeMarkup(cfg) {
     const uid = cfg.uid;
-    const rOutMax = cfg.rOut[1];
+    const halfOut = (ARC_SLOT - ARC_GAP) / 2;   /* 16.8° → 한 칸 33.6° */
+    const halfIn = halfOut - 0.45;              /* 안쪽 슬릿만 살짝 넓혀 입체감 */
     const segs = [];
     for (let i = 0; i < ARC_COUNT; i++) {
-      const e = Math.pow(i / (ARC_COUNT - 1), 0.82);
-      const rOut = cfg.rOut[0] + (cfg.rOut[1] - cfg.rOut[0]) * e;
-      const th = cfg.thick[0] + (cfg.thick[1] - cfg.thick[0]) * e;
+      const th = cfg.thickMax * ARC_THICK_RATIO[i];
+      const rOut = cfg.rOut;
       const rIn = rOut - th;
-      const h = cfg.half[0] + (cfg.half[1] - cfg.half[0]) * e;
-      const hi = h * cfg.taper;
-      const rad = Math.min(th * 0.32, 1.9);
-      const rot = i * 36;
-      const d = arcSectorPath(cfg.cx, cfg.cy, rOut, rIn, rot, h, hi, rad);
-      const rimHalf = Math.max(h - (0.95 / rOut) * 57.29578, h * 0.45);
-      const rim = arcLinePath(cfg.cx, cfg.cy, rOut - 0.85, rot, rimHalf);
-      const mid = arcLinePath(cfg.cx, cfg.cy, (rOut + rIn) / 2, rot, hi + (h - hi) * 0.42);
+      const rad = Math.min(th * 0.30, 1.8);
+      const rot = i * ARC_SLOT;
+      const d = arcSectorPath(cfg.cx, cfg.cy, rOut, rIn, rot, halfOut, halfIn, rad);
+      const rimHalf = Math.max(halfOut - (0.95 / rOut) * 57.29578, halfOut * 0.62);
+      const rim = arcLinePath(cfg.cx, cfg.cy, rOut - 0.9, rot, rimHalf);
+      const mid = arcLinePath(cfg.cx, cfg.cy, rOut - th * 0.46, rot, halfIn * 0.86);
       segs.push(
         '<g class="as" data-i="' + (i + 1) + '">' +
           '<path class="as-slot" d="' + d + '"/>' +
@@ -1928,7 +1935,8 @@
         '</g>'
       );
     }
-    const bloomR = rOutMax + 8;
+    const bloomR = cfg.rOut + 8;
+    const flashRingR = cfg.rOut - cfg.thickMax * 0.45;
     return '' +
       '<defs>' +
         '<linearGradient id="asFill_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
@@ -1944,14 +1952,24 @@
           '<stop offset="72%" stop-color="#38E1FF" stop-opacity="0.07"/>' +
           '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>' +
         '</radialGradient>' +
+        '<radialGradient id="asBurst_' + uid + '" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>' +
+          '<stop offset="34%" stop-color="#EAFDFF" stop-opacity="0.34"/>' +
+          '<stop offset="66%" stop-color="#7CF3FF" stop-opacity="0.14"/>' +
+          '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>' +
+        '</radialGradient>' +
       '</defs>' +
       '<g class="arc-charge" data-core="' + uid + '" aria-hidden="true">' +
         '<circle class="as-bloom" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + bloomR + '" fill="url(#asBloom_' + uid + ')"/>' +
-        '<circle class="as-aura-glow" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (rOutMax + cfg.auraW * 0.7) +
+        '<circle class="as-aura-glow" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + cfg.auraW * 0.7) +
           '" fill="none" stroke="#38E1FF" stroke-width="' + cfg.auraW + '" opacity="0"/>' +
-        '<circle class="as-aura-core" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (rOutMax * 0.62) +
+        '<circle class="as-aura-core" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut * 0.62) +
           '" fill="none" stroke="#7CF3FF" stroke-width="2" opacity="0"/>' +
         segs.join('') +
+        '<circle class="as-flash" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 10) +
+          '" fill="url(#asBurst_' + uid + ')" opacity="0"/>' +
+        '<circle class="as-flash-ring" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + flashRingR +
+          '" fill="none" stroke="#EAFDFF" stroke-width="2" opacity="0"/>' +
       '</g>';
   }
 
@@ -1983,7 +2001,11 @@
       });
       step += 1;
       if (step >= ARC_COUNT) {
-        groups.forEach((g) => g.classList.add('is-full'));
+        /* 10칸 완충 — 링이 꽉 차는 순간 코어·링이 한 번 짠! 밝아지는 완충 플래시 */
+        groups.forEach((g) => g.classList.add('is-full', 'is-flash'));
+        setTimeout(() => {
+          groups.forEach((g) => g.classList.remove('is-flash'));
+        }, ARC_FLASH_MS + 60);
         return;
       }
       setTimeout(light, ARC_STEP_MS);
