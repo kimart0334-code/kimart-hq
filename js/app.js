@@ -2267,7 +2267,7 @@
         '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
       '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald', ' data-rank="1"') +
         '<div class="gp-title">③ 주간 발행 순위</div>' + tabs() +
-        '<div class="gp-sub">' + (r ? 'AI 인용 ' + r.ai + '건 · 홈판 노출 ' + r.home + '건' : '집계 전') + '</div></div>' +
+        '<div class="gp-sub">' + (r ? (r.ai == null ? 'AI 인용 · 홈판 노출 확인 전' : 'AI 인용 ' + r.ai + '건 · 홈판 노출 ' + r.home + '건') : '집계 전') + '</div></div>' +
       '</div>';
 
     html += '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '</h4>';
@@ -2342,6 +2342,7 @@
       });
       rows = sorted.map(function (p) {
         var badge = p.rank == null ? '<span class="gp-rk none">확인 전</span>'
+          : p.rank === 0 ? '<span class="gp-rk none">10위 밖</span>'
           : '<span class="gp-rk' + (p.rank <= 10 ? ' in' : '') + '">' + p.rank + '위</span>';
         return '<div class="gp-rk-row">' + badge + '<div class="gp-rk-main"><div class="gp-rk-title">' +
           esc(p.title) + '</div>' + (p.keyword ? '<div class="gp-rk-kw">검색어 · ' + esc(p.keyword) + '</div>' : '') + '</div></div>';
