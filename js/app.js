@@ -2510,14 +2510,20 @@
     word.appendChild(s);
     timers.push(setTimeout(function () { s.classList.add('show'); }, 175 * step * (i + 1)));
   });
-  // 신원 확인 시퀀스 (사용자 지정 문구) — 홀로그램 타이핑
-  var lines = ['신원을 확인중입니다.', '스캔중', '걱정원장님 신원확인 - 입장가능합니다.'];
+  // 신원 확인 시퀀스 (사용자 지정 문구) — 홀로그램 타이핑 + 점 진행
+  var lines = [
+    { base: '신원을 확인중입니다.', dots: 4 },
+    { base: '스켄중', dots: 3 },
+    { base: '걱정원장님 신원확인 - 입장가능합니다.', dots: 0 }
+  ];
   var box = document.getElementById('bootLines');
   function typeLine(idx) {
     if (done || idx >= lines.length) return;
-    var txt = lines[idx];
+    var item = lines[idx];
+    var txt = item.base;
+    var full = txt + (item.dots ? ' ' + new Array(item.dots).fill('.').join(' ') : '');
     var d = document.createElement('div');
-    d.className = 'boot-line type' + (idx === 0 ? ' strong' : '');
+    d.className = 'boot-line type' + (idx === lines.length - 1 ? ' strong' : '');
     var span = document.createElement('span');
     var cur = document.createElement('span');
     cur.className = 'boot-cursor';
@@ -2526,7 +2532,7 @@
     box.appendChild(d);
     d.classList.add('show');
     if (reduce) {
-      span.textContent = txt;
+      span.textContent = full;
       cur.remove();
       timers.push(setTimeout(function () { typeLine(idx + 1); }, 90));
       if (idx === lines.length - 1) timers.push(setTimeout(finish, 350));
@@ -2539,18 +2545,30 @@
       span.textContent = txt.slice(0, ci);
       if (ci >= txt.length) {
         clearInterval(iv);
-        span.textContent = txt;
-        cur.remove();
-        timers.push(setTimeout(function () { typeLine(idx + 1); }, 170));
-        if (idx === lines.length - 1) {
-          timers.push(setTimeout(function () {
-            var b = document.getElementById('bootBurst');
-            if (b) b.classList.add('go');
-          }, 350));
-          timers.push(setTimeout(finish, 950));
+        var di = 0;
+        function dotStep() {
+          if (done) return;
+          if (di < item.dots) {
+            di++;
+            span.textContent = txt + ' ' + new Array(di).fill('.').join(' ');
+            timers.push(setTimeout(dotStep, 300));
+          } else {
+            span.textContent = full;
+            cur.remove();
+            timers.push(setTimeout(function () { typeLine(idx + 1); }, 200));
+            if (idx === lines.length - 1) {
+              timers.push(setTimeout(function () {
+                var b = document.getElementById('bootBurst');
+                if (b) b.classList.add('go');
+              }, 350));
+              timers.push(setTimeout(finish, 1000));
+            }
+          }
         }
+        if (item.dots) timers.push(setTimeout(dotStep, 300));
+        else dotStep();
       }
-    }, 26);
+    }, 30);
     timers.push(iv);
   }
   timers.push(setTimeout(function () { typeLine(0); }, reduce ? 200 : 1450));
