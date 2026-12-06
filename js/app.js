@@ -471,7 +471,7 @@
       .map((d) => {
         const isRoom = !!d.goto;
         const kind = isRoom ? 'room' : 'div';
-        const dotClass = d.status === '준비 중' ? 'status-dot warn' : 'status-dot';
+        const dotClass = (d.status === '준비 중' || d.status === '보류') ? 'status-dot warn' : 'status-dot';
         let bar = '';
         if (d.progress) {
           const pct = Math.round((d.progress.value / d.progress.max) * 100);
@@ -769,7 +769,7 @@
     if (!sheet || !body) return;
 
     const checks = readStore(LS_CHECKS, {});
-    const dotClass = item.status === '준비 중' ? 'status-dot warn' : 'status-dot';
+    const dotClass = (item.status === '준비 중' || item.status === '보류') ? 'status-dot warn' : 'status-dot';
 
     let html = '';
 
