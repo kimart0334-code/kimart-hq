@@ -862,7 +862,14 @@ const HQ_GAUGES = {
     '호야': {
       visit: { value: 34, goal: 1000, posts: 16, neighbors: 39 },
       adpost: { value: null, note: '애드포스트 심사 중' },
-      rank: null, hot: [], weekly: null
+      rank: null,
+      hot: [
+        { name: '국가건강검진 연말 마감', tag: 'D-25', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
+        { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
+        { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 }
+      ],
+      weekly: null
     }
   }
 };
@@ -874,7 +881,7 @@ const HQ_GAUGES = {
    - state: run(작업 중) · wait(대기) · done(완료)
    ============================================================ */
 const HQ_LIVE = {
-  updated: '2026-12-06 20:34',
+  updated: '2026-12-06 21:47',
   stages: ['기획', '원고', '이미지', '조립', '임시저장'],
   jobs: [
     { acct: '모카', title: '투썸 크리스마스 케이크', stage: 4, pct: 100, state: 'wait', note: '임시저장 완료 · 12월 7일 발행 대기' },
@@ -883,6 +890,7 @@ const HQ_LIVE = {
     { acct: '호야', title: '스킨 교체 + 방문자 위젯 켜기', stage: 0, pct: 5, state: 'wait', note: '오늘 20:53 자동 실행 예정' }
   ],
   log: [
+    { t: '21:47', msg: '호야 지금 뜨는 것 새로고침 — 신규 소재 4건 반영' },
     { t: '19:00', msg: '수치 갱신 완료 — 모카 글 47개 · 방문자 142명' },
     { t: '18:39', msg: '모카 신상·상품리뷰 카테고리 앨범형(정방형) 전환' },
     { t: '18:13', msg: '모카 CU 리센느 글 발행 완료' },
