@@ -2510,17 +2510,8 @@
     word.appendChild(s);
     timers.push(setTimeout(function () { s.classList.add('show'); }, 175 * step * (i + 1)));
   });
-  // 상태 체크 + 오늘 할 일 (실데이터) — 홀로그램 타이핑
-  var now = new Date();
-  var hh = ('0' + now.getHours()).slice(-2), mm = ('0' + now.getMinutes()).slice(-2);
-  var runN = 0, waitN = 0, runJob = null;
-  if (typeof HQ_LIVE !== 'undefined') HQ_LIVE.jobs.forEach(function (j) {
-    if (j.state === 'run') { runN++; if (!runJob) runJob = j; }
-    else if (j.state === 'wait') waitN++;
-  });
-  var lines = ['SYSTEMS ONLINE · ' + hh + ':' + mm, '오늘 할 일 · 진행 ' + runN + '건 · 대기 ' + waitN + '건'];
-  if (runJob) lines.push('▸ ' + runJob.acct + ' · ' + runJob.title + ' — ' + HQ_LIVE.stages[runJob.stage] + ' ' + runJob.pct + '%');
-  lines.push('걱정원장님, 확인됐습니다');
+  // 신원 확인 시퀀스 (사용자 지정 문구) — 홀로그램 타이핑
+  var lines = ['신원을 확인중입니다.', '스캔중', '걱정원장님 신원확인 - 입장가능합니다.'];
   var box = document.getElementById('bootLines');
   function typeLine(idx) {
     if (done || idx >= lines.length) return;
@@ -2535,7 +2526,7 @@
     box.appendChild(d);
     d.classList.add('show');
     if (reduce) {
-      span.textContent = txt + ' ✓';
+      span.textContent = txt;
       cur.remove();
       timers.push(setTimeout(function () { typeLine(idx + 1); }, 90));
       if (idx === lines.length - 1) timers.push(setTimeout(finish, 350));
@@ -2548,7 +2539,7 @@
       span.textContent = txt.slice(0, ci);
       if (ci >= txt.length) {
         clearInterval(iv);
-        span.textContent = txt + ' ✓';
+        span.textContent = txt;
         cur.remove();
         timers.push(setTimeout(function () { typeLine(idx + 1); }, 170));
         if (idx === lines.length - 1) {

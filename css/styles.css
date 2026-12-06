@@ -4739,3 +4739,8 @@ body.win-modal-open { overflow: hidden; }
 .boot-cursor { color: #7CF3FF; text-shadow: 0 0 10px rgba(124,243,255,.9); animation: bootBlink .55s steps(1) infinite; }
 @keyframes bootBlink { 0%,55% { opacity: 1; } 56%,100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .boot-lines { animation: none; } .boot-cursor { animation: none; } }
+
+/* ===== v201 · 인트로 아이콘 확대 + 자비스 글자 홀로그램 ===== */
+.boot-reactor { width: 142px; height: 142px; }
+.boot-word { animation: bootHolo 2.6s linear infinite; }
+.boot-word span { color: #A5F3FC; text-shadow: 0 0 7px rgba(124,243,255,.95), 0 0 22px rgba(34,211,238,.6), 0 0 44px rgba(34,211,238,.3); }
