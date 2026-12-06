@@ -1,5 +1,5 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v175 · 10칸 빈틈없는 링 + 완충 플래시 (2026-12-06) */
+/* build rev: v175-final · 10칸 빈틈없는 링 + 완충 플래시 (2026-12-06) */
 const CACHE = 'kimart-hq-v175';
 const SHELL = [
   './',

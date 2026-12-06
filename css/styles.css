@@ -4267,7 +4267,7 @@ body.win-modal-open { overflow: hidden; }
 
 /* 꺼진 슬롯 — 어두운 틸 + 가는 네온 테두리의 정갈한 계기판 */
 .as-slot {
-  fill: rgba(6, 22, 33, 0.88);
+  fill: rgba(4, 15, 23, 0.95);
   stroke: rgba(56, 224, 255, 0.22);
   stroke-width: 0.7;
   stroke-linejoin: round;
