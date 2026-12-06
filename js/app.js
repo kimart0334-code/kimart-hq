@@ -2225,6 +2225,7 @@
    ============================================================ */
 (function () {
   var host = document.getElementById('gpBody');
+  var listsHost = document.getElementById('gpLists');
   if (!host || typeof HQ_GAUGES === 'undefined') return;
   var C = 2 * Math.PI * 50;
   var state = { acct: '모카', sel: {}, coupas: {} };
@@ -2270,27 +2271,27 @@
         '<div class="gp-sub">' + (r ? (r.ai == null ? 'AI 인용 · 홈판 노출 확인 전' : 'AI 인용 ' + r.ai + '건 · 홈판 노출 ' + r.home + '건') : '집계 전') + '</div></div>' +
       '</div>';
 
-    html += '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '</h4>';
-    if (!d.hot.length) html += '<div class="gp-empty">준비 중이에요</div>';
+    var listsHtml = '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '</h4>';
+    if (!d.hot.length) listsHtml += '<div class="gp-empty">준비 중이에요</div>';
     d.hot.forEach(function (h) {
       var id = 'hot:' + h.name;
-      html += '<div class="gp-row"><div><div class="gp-name">' + esc(h.name) +
+      listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(h.name) +
         '<span class="gp-tag">' + esc(h.tag) + '</span><span class="gp-tag' + (h.mood === '단발성' ? ' gold' : '') + '">' + h.mood + '</span></div>' +
         '<div class="gp-ksub">월 검색량 ' + h.vol + ' · ' + stars(h.stars) + '</div></div>' +
         '<span class="gp-chks">' + chk(id, !!state.sel[id]) + '</span></div>';
     });
-    html += '</div>';
+    listsHtml += '</div>';
 
-    html += '<div class="gp-card"><h4>주간 검색량 · ' + state.acct + '</h4>';
-    if (!d.weekly) html += '<div class="gp-empty">준비 중이에요</div>';
+    listsHtml += '<div class="gp-card"><h4>주간 검색량 · ' + state.acct + '</h4>';
+    if (!d.weekly) listsHtml += '<div class="gp-empty">준비 중이에요</div>';
     else {
-      html += '<div class="gp-period">집계 기간 · ' + esc(d.weekly.period) + '</div>';
+      listsHtml += '<div class="gp-period">집계 기간 · ' + esc(d.weekly.period) + '</div>';
       d.weekly.keywords.forEach(function (k) {
         var id = 'kw:' + k.name;
         var chks = '';
         if (k.coupas) chks += chk('cp:' + k.name, !!state.coupas[id], true, '쿠파스');
         chks += chk(id, !!state.sel[id], false, k.coupas ? '발행' : '');
-        html += '<div class="gp-row"><div><div class="gp-name">' + esc(k.name) +
+        listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(k.name) +
           (k.empty ? '<span class="gp-tag">빈집</span>' : '') +
           '<span class="gp-tag' + (k.mood === '단발성' ? ' gold' : '') + '">' + k.mood + '</span></div>' +
           '<div class="gp-ksub">월 검색량 ' + k.vol + ' · ' + stars(k.stars) +
@@ -2300,11 +2301,12 @@
     }
     var nSel = Object.keys(state.sel).filter(function (k) { return state.sel[k]; }).length;
     var nCp = Object.keys(state.coupas).filter(function (k) { return state.coupas[k]; }).length;
-    html += '<div class="gp-bar"><span class="gp-count">선택 ' + nSel + '개' +
+    listsHtml += '<div class="gp-bar"><span class="gp-count">선택 ' + nSel + '개' +
       (nCp ? ' · 쿠파스 ' + nCp + '개는 공정위 문구 포함' : '') +
       '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 발행하기</button></div></div>';
-    html += '<div class="gp-note">탭을 바꾸면 계정별 현황·키워드로 교체 · 검색량은 검색광고 API 실측</div>';
+    listsHtml += '<div class="gp-note">탭을 바꾸면 계정별 현황·키워드로 교체 · 검색량은 검색광고 API 실측</div>';
     host.innerHTML = html;
+    if (listsHost) listsHost.innerHTML = listsHtml;
     bind();
   }
 
@@ -2382,7 +2384,7 @@
     host.querySelectorAll('.gp-tab').forEach(function (b) {
       b.addEventListener('click', function () { state.acct = b.getAttribute('data-acct'); render(); });
     });
-    host.querySelectorAll('.gp-chk').forEach(function (b) {
+    (listsHost || host).querySelectorAll('.gp-chk').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-chk');
         if (id.indexOf('cp:') === 0) { var k = 'kw:' + id.slice(3); state.coupas[k] = !state.coupas[k]; if (state.coupas[k]) state.sel[k] = true; }

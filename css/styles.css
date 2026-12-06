@@ -4765,3 +4765,7 @@ body.win-modal-open { overflow: hidden; }
 
 /* ===== v206 · 공장 버튼·절대규칙 하단 이동 ===== */
 #view-ops .head-ops { margin: 16px 2px 26px; justify-content: center; }
+
+/* ===== v208 · 게이지/소재 목록 분리 배치 ===== */
+.gp-lists-panel { padding-top: 14px; }
+.gp-lists-panel .gp-card:first-child { margin-top: 0; }
