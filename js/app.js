@@ -2315,12 +2315,13 @@
       if (reduce || !el.animate) { el.style.strokeDashoffset = rest; return; }
       if (el._gpAnim) { try { el._gpAnim.cancel(); } catch (e) {} }
       el.style.strokeDashoffset = C;
+      /* 풀 스윕 세리머니: 9시 출발 → 시계방향 한 바퀴(9시 복귀) → 원위치 → 실제 수치로 */
       var anim = el.animate([
         { strokeDashoffset: C + 'px', offset: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        { strokeDashoffset: '0px', offset: 0.55, easing: 'linear' },
-        { strokeDashoffset: '0px', offset: 0.62, easing: 'cubic-bezier(0.32, 0, 0.2, 1)' },
+        { strokeDashoffset: '0px', offset: 0.42, easing: 'cubic-bezier(0.32, 0, 0.2, 1)' },
+        { strokeDashoffset: C + 'px', offset: 0.66, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
         { strokeDashoffset: rest + 'px', offset: 1 }
-      ], { duration: 1170, delay: 90, fill: 'both' });
+      ], { duration: 1550, delay: 90, fill: 'both' });
       el._gpAnim = anim;
       anim.onfinish = function () { el.style.strokeDashoffset = rest; try { anim.cancel(); } catch (e) {} };
     });
