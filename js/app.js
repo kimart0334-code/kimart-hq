@@ -2268,7 +2268,7 @@
         tabs() + '</div>' +
       '</div>';
 
-    var listsHtml = '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '</h4>';
+    var listsHtml = '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '<button type="button" class="gp-refresh" id="gpRefreshHot">↻ 새로고침</button></h4>';
     if (!d.hot.length) listsHtml += '<div class="gp-empty">준비 중이에요</div>';
     d.hot.forEach(function (h) {
       var id = 'hot:' + h.name;
@@ -2390,6 +2390,14 @@
       });
     });
     host.querySelectorAll('.gp-ringwrap').forEach(function (w) { w.addEventListener('click', function () { boost(); if (w.hasAttribute('data-rank')) openRank(); }); });
+    var rf = document.getElementById('gpRefreshHot');
+    if (rf) rf.addEventListener('click', function () {
+      var text = '상황실 지시: ' + state.acct + ' 블로그 \'지금 뜨는 것\' 목록을 지금 기준으로 새로 조사해서 상황실에 반영해줘. (검색량 실측·빈집 여부·별점 포함)';
+      copyText(text, function () {
+        toast('새로고침 지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 조사해요');
+        window.open('https://muse.ai', '_blank');
+      });
+    });
     var go = document.getElementById('gpGo');
     if (go) go.addEventListener('click', function () {
       boost();

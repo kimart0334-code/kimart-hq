@@ -4787,3 +4787,8 @@ body.win-modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .brand-radar .br-o, .brand-radar .br-m, .brand-radar .br-i, .br-sweep { animation: none; }
 }
+
+/* ===== v213 · 지금 뜨는 것 새로고침 버튼 ===== */
+.gp-card h4 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gp-refresh { flex: none; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #7DF9E8; background: rgba(45,226,198,.08); border: 1px solid rgba(45,226,198,.4); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.gp-refresh:active { background: rgba(45,226,198,.22); }
