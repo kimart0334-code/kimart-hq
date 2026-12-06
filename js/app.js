@@ -2321,7 +2321,7 @@
         { strokeDashoffset: '0px', offset: 0.42, easing: 'cubic-bezier(0.32, 0, 0.2, 1)' },
         { strokeDashoffset: C + 'px', offset: 0.66, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
         { strokeDashoffset: rest + 'px', offset: 1 }
-      ], { duration: 1550, delay: 90, fill: 'both' });
+      ], { duration: 1705, delay: 90, fill: 'both' });
       el._gpAnim = anim;
       anim.onfinish = function () { el.style.strokeDashoffset = rest; try { anim.cancel(); } catch (e) {} };
     });
