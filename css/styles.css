@@ -4547,3 +4547,58 @@ body.win-modal-open { overflow: hidden; }
 .gp-rk-kw { color: #5E8299; font-size: 11px; margin-top: 2px; }
 .gp-modal-foot { color: #5E8299; font-size: 10.5px; text-align: center; margin-top: 14px; }
 @media (max-width: 430px) { .gp-ringwrap { width: 104px; height: 104px; } .gp-num { font-size: 23px; } .gp-panel { padding: 14px 10px 12px; } }
+
+/* v189 — 아크 원자로 차징 시퀀스 (기 모으기 → 차징 1·2·3 파팟 → 풀차지, 9초 사이클) */
+.fr-glow { animation: rcSpin 24s linear infinite, frChargeGlow 9s linear infinite; }
+.ar-core { animation: rcCore 3.4s ease-in-out infinite, frChargeCore 9s linear infinite; }
+@keyframes frChargeGlow {
+  0% { filter: brightness(.8); }
+  27% { filter: brightness(1.12); }
+  30% { filter: brightness(1.55); }
+  33% { filter: brightness(1.18); }
+  47% { filter: brightness(1.3); }
+  50% { filter: brightness(1.9); }
+  53% { filter: brightness(1.35); }
+  67% { filter: brightness(1.5); }
+  70% { filter: brightness(2.4); }
+  74% { filter: brightness(1.6); }
+  88% { filter: brightness(1.35); }
+  100% { filter: brightness(.8); }
+}
+@keyframes frChargeCore {
+  0% { filter: brightness(.85) drop-shadow(0 0 6px rgba(124,243,255,.5)); }
+  27% { filter: brightness(1.1) drop-shadow(0 0 10px rgba(124,243,255,.6)); }
+  30% { filter: brightness(1.5) drop-shadow(0 0 18px rgba(124,243,255,.85)); }
+  33% { filter: brightness(1.15) drop-shadow(0 0 12px rgba(124,243,255,.65)); }
+  47% { filter: brightness(1.3) drop-shadow(0 0 16px rgba(124,243,255,.7)); }
+  50% { filter: brightness(1.8) drop-shadow(0 0 26px rgba(124,243,255,.95)); }
+  53% { filter: brightness(1.3) drop-shadow(0 0 16px rgba(124,243,255,.7)); }
+  67% { filter: brightness(1.5) drop-shadow(0 0 22px rgba(124,243,255,.85)); }
+  70% { filter: brightness(2.2) drop-shadow(0 0 42px rgba(184,248,255,1)); }
+  74% { filter: brightness(1.5) drop-shadow(0 0 24px rgba(124,243,255,.9)); }
+  88% { filter: brightness(1.25) drop-shadow(0 0 18px rgba(124,243,255,.8)); }
+  100% { filter: brightness(.85) drop-shadow(0 0 6px rgba(124,243,255,.5)); }
+}
+.fr-burst { transform-origin: 600px 400px; animation: frBurst 9s linear infinite; pointer-events: none; }
+@keyframes frBurst {
+  0%, 29% { transform: scale(.55); opacity: 0; }
+  30% { opacity: .95; }
+  38% { transform: scale(1.9); opacity: 0; }
+  39%, 49% { transform: scale(.55); opacity: 0; }
+  50% { opacity: .95; }
+  58% { transform: scale(2.3); opacity: 0; }
+  59%, 69% { transform: scale(.55); opacity: 0; }
+  70% { opacity: 1; }
+  80% { transform: scale(2.9); opacity: 0; }
+  81%, 100% { transform: scale(.55); opacity: 0; }
+}
+.fb-charge { left: 50%; transform: translateX(-50%); font-weight: 800; transition: color .18s ease, text-shadow .18s ease; }
+.fb-charge.s1 { color: rgba(124,243,255,.95); text-shadow: 0 0 8px rgba(124,243,255,.7); }
+.fb-charge.s2 { color: #B9F8FF; text-shadow: 0 0 12px rgba(124,243,255,.95); }
+.fb-charge.s3 { color: #FFFFFF; text-shadow: 0 0 18px rgba(160,248,255,1), 0 0 34px rgba(56,225,255,.8); }
+.fb-charge.full { color: #FFC861; text-shadow: 0 0 14px rgba(255,200,97,.85); }
+@media (prefers-reduced-motion: reduce) {
+  .fr-glow { animation: rcSpin 24s linear infinite; }
+  .ar-core { animation: rcCore 3.4s ease-in-out infinite; }
+  .fr-burst { animation: none; opacity: 0; }
+}

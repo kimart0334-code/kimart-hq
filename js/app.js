@@ -2416,3 +2416,23 @@
     io.observe(host);
   }
 })();
+
+/* v189 — 원자로 차징 라벨 사이클 (CSS 9초 사이클과 동기) */
+(function () {
+  var el = document.getElementById('fbCharge');
+  if (!el) return;
+  var steps = [
+    [0, 'CHARGING', ''],
+    [2700, 'CHARGING 1', 's1'],
+    [4500, 'CHARGING 2', 's2'],
+    [6300, 'CHARGING 3', 's3'],
+    [7400, 'FULL CHARGE', 'full']
+  ];
+  function run() {
+    steps.forEach(function (s) {
+      setTimeout(function () { el.textContent = s[1]; el.className = 'fb-tag fb-charge ' + s[2]; }, s[0]);
+    });
+  }
+  run();
+  setInterval(run, 9000);
+})();
