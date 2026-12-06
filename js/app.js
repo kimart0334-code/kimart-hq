@@ -1958,6 +1958,12 @@
           '<stop offset="66%" stop-color="#7CF3FF" stop-opacity="0.14"/>' +
           '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>' +
         '</radialGradient>' +
+        '<radialGradient id="asHalo_' + uid + '" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="#CFFBFF" stop-opacity="0.42"/>' +
+          '<stop offset="52%" stop-color="#7CF3FF" stop-opacity="0.30"/>' +
+          '<stop offset="78%" stop-color="#38E1FF" stop-opacity="0.14"/>' +
+          '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>' +
+        '</radialGradient>' +
       '</defs>' +
       '<g class="arc-charge" data-core="' + uid + '" aria-hidden="true">' +
         '<circle class="as-bloom" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + bloomR + '" fill="url(#asBloom_' + uid + ')"/>' +
@@ -1968,8 +1974,10 @@
         segs.join('') +
         '<circle class="as-flash" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 10) +
           '" fill="url(#asBurst_' + uid + ')" opacity="0"/>' +
-        '<circle class="as-flash-halo" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 36) +
-          '" fill="url(#asBurst_' + uid + ')" opacity="0"/>' +
+        '<circle class="as-flash-halo" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 46) +
+          '" fill="url(#asHalo_' + uid + ')" opacity="0"/>' +
+        '<circle class="as-flash-wave" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 4) +
+          '" fill="none" stroke="#D9FDFF" stroke-width="2.4" opacity="0"/>' +
         '<circle class="as-flash-ring" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + flashRingR +
           '" fill="none" stroke="#EAFDFF" stroke-width="2" opacity="0"/>' +
       '</g>';

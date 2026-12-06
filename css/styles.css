@@ -4332,29 +4332,30 @@ body.win-modal-open { overflow: hidden; }
   animation: asBloomPulse 4.4s ease-in-out infinite;
 }
 .arc-charge.is-full .as-aura-glow {
-  opacity: 0.4;
+  opacity: 0.34;
   animation: asAuraPulse 3.6s ease-in-out infinite;
 }
 .arc-charge.is-full .as-aura-core {
-  opacity: 0.26;
+  opacity: 0.24;
   animation: asAuraPulse 3.6s ease-in-out infinite 0.5s;
 }
 .arc-charge.is-full .as-slot { fill: rgba(16, 78, 100, 0.5); }
 
 @keyframes asBloomPulse {
-  0%, 100% { opacity: 0.42; }
-  50% { opacity: 0.72; }
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.52; }
 }
 @keyframes asAuraPulse {
-  0%, 100% { opacity: 0.26; }
-  50% { opacity: 0.5; }
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.42; }
 }
 
 /* 10칸 완충 플래시 — 꽉 차는 순간 코어 전체 + 링이 한 번 짠! (0.5초, 과하지 않게) */
-.as-flash, .as-flash-ring, .as-flash-halo { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.as-flash, .as-flash-ring, .as-flash-halo, .as-flash-wave { opacity: 0; transform-box: fill-box; transform-origin: center; }
 
 .arc-charge.is-flash .as-flash { animation: asFlashBurst 0.5s ease-out both; }
 .arc-charge.is-flash .as-flash-halo { animation: asFlashHalo 0.5s ease-out both; }
+.arc-charge.is-flash .as-flash-wave { animation: asFlashWave 0.5s cubic-bezier(0.16, 0.8, 0.28, 1) both; }
 .arc-charge.is-flash .as-flash-ring { animation: asFlashRing 0.5s ease-out both; }
 .arc-charge.is-flash .as-lit { animation: asFlashLit 0.5s ease-out both; }
 
@@ -4365,9 +4366,13 @@ body.win-modal-open { overflow: hidden; }
   100% { opacity: 0; transform: scale(1.06); }
 }
 @keyframes asFlashHalo {
-  0% { opacity: 0; transform: scale(0.78); }
-  20% { opacity: 0.6; }
-  100% { opacity: 0; transform: scale(1.16); }
+  0% { opacity: 0; transform: scale(0.72); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+@keyframes asFlashWave {
+  0% { opacity: 0.9; transform: scale(0.97); }
+  100% { opacity: 0; transform: scale(1.24); }
 }
 @keyframes asFlashRing {
   0% { opacity: 0; stroke-width: 1.2; transform: scale(0.93); }
@@ -4387,6 +4392,7 @@ body.win-modal-open { overflow: hidden; }
   .arc-charge.is-full .as-aura-core { animation: none; }
   .arc-charge.is-flash .as-flash,
   .arc-charge.is-flash .as-flash-halo,
+  .arc-charge.is-flash .as-flash-wave,
   .arc-charge.is-flash .as-flash-ring,
   .arc-charge.is-flash .as-lit { animation: none; }
 }
