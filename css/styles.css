@@ -4762,3 +4762,6 @@ body.win-modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .brand-mark-wrap::before, .brand-mark-wrap::after, .head-mid { animation: none; }
 }
+
+/* ===== v206 · 공장 버튼·절대규칙 하단 이동 ===== */
+#view-ops .head-ops { margin: 16px 2px 26px; justify-content: center; }
