@@ -2450,7 +2450,8 @@
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var runCnt = HQ_LIVE.jobs.filter(function (j) { return j.state === 'run'; }).length;
   var reactor = '<span class="live-reactor' + (runCnt ? ' on' : '') + '" aria-hidden="true">' +
-    '<svg viewBox="0 0 48 48"><circle class="lr-o" cx="24" cy="24" r="21"/><circle class="lr-m" cx="24" cy="24" r="15.5"/><circle class="lr-i" cx="24" cy="24" r="10"/><circle class="lr-c" cx="24" cy="24" r="4.6"/></svg>' +
+    '<svg viewBox="0 0 48 48"><defs><radialGradient id="lrCoreGrad"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#A5F3FC"/><stop offset="100%" stop-color="rgba(34,211,238,.15)"/></radialGradient></defs>' +
+    '<circle class="lr-o" cx="24" cy="24" r="21.5"/><circle class="lr-h" cx="24" cy="24" r="18"/><circle class="lr-m" cx="24" cy="24" r="14.5"/><circle class="lr-i" cx="24" cy="24" r="9.5"/><circle class="lr-c" cx="24" cy="24" r="4.4" fill="url(#lrCoreGrad)"/></svg>' +
     '<span class="live-sweep"></span></span>';
   var html = '<div class="live-status">' + reactor +
     (runCnt
@@ -2507,7 +2508,7 @@
     var s = document.createElement('span');
     s.textContent = ch;
     word.appendChild(s);
-    timers.push(setTimeout(function () { s.classList.add('show'); }, 130 * step * (i + 1)));
+    timers.push(setTimeout(function () { s.classList.add('show'); }, 175 * step * (i + 1)));
   });
   // 상태 체크 라인 (실데이터)
   var now = new Date();
@@ -2527,12 +2528,12 @@
       d.textContent = txt;
       box.appendChild(d);
       requestAnimationFrame(function () { d.classList.add('show'); });
-    }, (1250 + 330 * i) * step));
+    }, (1700 + 450 * i) * step));
   });
   if (!reduce) timers.push(setTimeout(function () {
     var b = document.getElementById('bootBurst');
     if (b) b.classList.add('go');
-  }, 2050));
-  timers.push(setTimeout(finish, reduce ? 600 : 2650));
+  }, 3050));
+  timers.push(setTimeout(finish, reduce ? 600 : 3650));
   el.addEventListener('click', finish);
 })();
