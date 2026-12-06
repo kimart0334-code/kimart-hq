@@ -2435,10 +2435,33 @@
         if (state.sel['kw:' + k.name]) lines.push('- ' + k.name + ' (주간 검색량)' + (state.coupas['kw:' + k.name] ? ' · 쿠파스 포함 — 공정위 문구를 넣어 작성' : ''));
       });
       if (!lines.length) { toast('선택한 소재가 없어요 — 먼저 체크해주세요'); return; }
-      var text = '상황실 지시: ' + state.acct + ' 블로그 소재 ' + lines.length + '개 발행을 준비해줘.\n' + lines.join('\n');
-      copyText(text, function () {
-        toast('지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요');
-        window.open('https://muse.ai', '_blank');
+      var text = '[상황실 발행주문] @뮤즈 ' + state.acct + ' 블로그 소재 ' + lines.length + '개 발행 준비해줘\n' + lines.join('\n');
+      var hookUrl = null;
+      try { hookUrl = localStorage.getItem('hqSignalWebhook'); } catch (e) {}
+      if (!hookUrl) {
+        hookUrl = window.prompt('신호를 보낼 웹훅 주소를 한 번만 붙여넣어 주세요 (모카 공장에 넣어둔 주소와 같은 것)');
+        if (hookUrl) { try { localStorage.setItem('hqSignalWebhook', hookUrl.trim()); } catch (e) {} hookUrl = hookUrl.trim(); }
+      }
+      if (!hookUrl) {
+        copyText(text.replace('[상황실 발행주문] @뮤즈 ', '상황실 지시: '), function () {
+          toast('지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요');
+          window.open('https://muse.ai', '_blank');
+        });
+        return;
+      }
+      go.disabled = true;
+      var oldLbl = go.textContent;
+      go.textContent = '신호 보내는 중…';
+      fetch(hookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }) }).then(function (res) {
+        if (!res.ok) throw new Error('bad status');
+        go.textContent = '주문 접수됨 · 준비 중';
+        toast('발행 주문을 슬랙에 보냈어요 — 준비되면 알려드릴게요');
+        setTimeout(function () { go.disabled = false; go.textContent = oldLbl; }, 4000);
+      }).catch(function () {
+        try { localStorage.removeItem('hqSignalWebhook'); } catch (e) {}
+        go.disabled = false;
+        go.textContent = oldLbl;
+        toast('신호 전송이 안 됐어요 — 다시 누르면 주소를 다시 물어봐요');
       });
     });
   }
