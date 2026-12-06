@@ -18,8 +18,8 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-06 공개 글 기준',
     blogs: [
-      { name: '모카', count: 45, today: 1, nbToday: 39, nbTotal: 71, approved: true },
-      { name: '호야', count: 15, today: 0, nbToday: 0, nbTotal: 39 },
+      { name: '모카', count: 47, today: 3, nbToday: 39, nbTotal: 71, approved: true },
+      { name: '호야', count: 16, today: 1, nbToday: 0, nbTotal: 39 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
@@ -818,7 +818,7 @@ const HQ_GAUGES = {
   updated: '2026-12-06',
   accounts: {
     '모카': {
-      visit: { value: 78, goal: 1000, posts: 45, neighbors: 71 },
+      visit: { value: 142, goal: 1000, posts: 47, neighbors: 71 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -860,7 +860,7 @@ const HQ_GAUGES = {
       rank: null, hot: [], weekly: null
     },
     '호야': {
-      visit: { value: null, goal: 1000, posts: 17, neighbors: 39 },
+      visit: { value: 34, goal: 1000, posts: 16, neighbors: 39 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [], weekly: null
     }
