@@ -1,6 +1,6 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v234 · K-Zen 보류 반영 (2026-12-07) */
-const CACHE = 'kimart-hq-v234';
+/* build rev: v235 · 체험단·설문 누적 152건 (2026-12-07) */
+const CACHE = 'kimart-hq-v235';
 const SHELL = [
   './',
   './index.html',
