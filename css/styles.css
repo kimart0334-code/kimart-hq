@@ -4494,7 +4494,7 @@ body.win-modal-open { overflow: hidden; }
 .gp-ringwrap { position: relative; width: 118px; height: 118px; margin: 0 auto; cursor: pointer; }
 .gp-ringwrap svg { display: block; }
 .gp-track { fill: none; stroke: rgba(34,211,238,.14); stroke-width: 9; }
-.gp-val { fill: none; stroke: #22D3EE; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(34,211,238,.65)); }
+.gp-val { fill: none; stroke: #22D3EE; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(34,211,238,.65)); transform: rotate(180deg); transform-origin: 59px 59px; }
 .gp-val.gold { stroke: #FFC861; filter: drop-shadow(0 0 6px rgba(255,200,97,.65)); }
 .gp-val.emerald { stroke: #34D399; filter: drop-shadow(0 0 6px rgba(52,211,153,.65)); }
 .gp-ringwrap.tone-gold .gp-lab { color: #FFC861; }

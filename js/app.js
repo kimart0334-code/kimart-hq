@@ -2239,7 +2239,7 @@
     return '<div class="gp-ringwrap tone-' + (tone || 'cyan') + '" role="button" aria-label="게이지 부스터">' +
       '<svg viewBox="0 0 118 118" width="100%" height="100%">' +
       '<circle class="gp-track" cx="59" cy="59" r="50"></circle>' +
-      '<circle class="gp-val ' + (tone || 'cyan') + '" cx="59" cy="59" r="50" transform="rotate(-90 59 59)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off + '" data-off="' + off + '"></circle></svg>' +
+      '<circle class="gp-val ' + (tone || 'cyan') + '" cx="59" cy="59" r="50" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off + '" data-off="' + off + '"></circle></svg>' +
       '<div class="gp-center"><div class="gp-lab">' + lab + '</div><div class="gp-num">' + num + '</div><div class="gp-cap">' + cap + '</div></div></div>';
   }
   function tabs(activeFirst) {
