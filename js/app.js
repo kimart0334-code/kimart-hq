@@ -2261,12 +2261,11 @@
     var rFrac = r ? r.inCnt / r.total : 0;
     var html = '<div class="gp-gauges">' +
       '<div class="gp-g">' + ring(vFrac, 'VISIT · ' + state.acct, v.value == null ? '—' : v.value.toLocaleString(), '일 방문 / 목표 ' + v.goal.toLocaleString(), 'gold') +
-        '<div class="gp-title">① 일 방문자</div>' + tabs() + '</div>' +
+        tabs() + '</div>' +
       '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30', 'cyan') +
-        '<div class="gp-title">② 애드포스트 수익</div>' +
         '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
       '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald', ' data-rank="1"') +
-        '<div class="gp-title">③ 주간 발행 순위</div>' + tabs() + '</div>' +
+        tabs() + '</div>' +
       '</div>';
 
     var listsHtml = '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '</h4>';
