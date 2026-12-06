@@ -818,7 +818,7 @@ const HQ_GAUGES = {
   accounts: {
     '모카': {
       visit: { value: 78, goal: 1000, posts: 45, neighbors: 71 },
-      adpost: { value: 226, note: '오늘 수익 집계 전' },
+      adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 3, total: 7, ai: 1, home: 2 },
       hot: [
         { name: '답례품 검색 급상승', tag: '▲ 8→4위', mood: '지속 가능', vol: '101,300', stars: 4 },
