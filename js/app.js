@@ -2392,10 +2392,37 @@
     host.querySelectorAll('.gp-ringwrap').forEach(function (w) { w.addEventListener('click', function () { boost(); if (w.hasAttribute('data-rank')) openRank(); }); });
     var rf = document.getElementById('gpRefreshHot');
     if (rf) rf.addEventListener('click', function () {
-      var text = '상황실 지시: ' + state.acct + ' 블로그 \'지금 뜨는 것\' 목록을 지금 기준으로 새로 조사해서 상황실에 반영해줘. (검색량 실측·빈집 여부·별점 포함)';
-      copyText(text, function () {
-        toast('새로고침 지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 조사해요');
-        window.open('https://muse.ai', '_blank');
+      var hookUrl = null;
+      try { hookUrl = localStorage.getItem('hqSignalWebhook'); } catch (e) {}
+      if (!hookUrl) {
+        hookUrl = window.prompt('신호를 보낼 웹훅 주소를 한 번만 붙여넣어 주세요 (모카 공장에 넣어둔 주소와 같은 것)');
+        if (!hookUrl) return;
+        try { localStorage.setItem('hqSignalWebhook', hookUrl.trim()); } catch (e) {}
+        hookUrl = hookUrl.trim();
+      }
+      var msg = '[상황실 새로고침] @뮤즈 ' + state.acct + ' 지금 뜨는 것 새로고침해줘';
+      rf.disabled = true;
+      rf.textContent = '신호 보내는 중…';
+      fetch(hookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: msg }) }).then(function (res) {
+        if (!res.ok) throw new Error('bad status');
+        toast('신호 보냈어요 — 스캔이 끝나면 이 화면이 자동으로 바뀌어요');
+        rf.textContent = '↻ 스캔 중…';
+        rf.classList.add('is-scanning');
+        var base = null;
+        var tries = 0;
+        var poll = setInterval(function () {
+          tries++;
+          fetch('js/data.js?poll=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (txt) {
+            if (base === null) { base = txt; return; }
+            if (txt !== base) { clearInterval(poll); location.reload(); }
+            if (tries > 18) { clearInterval(poll); rf.textContent = '↻ 새로고침'; rf.classList.remove('is-scanning'); rf.disabled = false; }
+          }).catch(function () {});
+        }, 20000);
+      }).catch(function () {
+        try { localStorage.removeItem('hqSignalWebhook'); } catch (e) {}
+        rf.disabled = false;
+        rf.textContent = '↻ 새로고침';
+        toast('신호 전송이 안 됐어요 — 버튼을 다시 누르면 주소를 다시 물어봐요');
       });
     });
     var go = document.getElementById('gpGo');
