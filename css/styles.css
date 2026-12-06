@@ -4254,3 +4254,96 @@ body.win-modal-open { overflow: hidden; }
 
 /* 요일이 붙은 칩 날짜 */
 .ws-cm { white-space: nowrap; }
+
+/* ============================================================
+   v173 — 아크 원자로 10칸 단계 충전 (부채꼴 게이지 세그먼트)
+   · 12시 시작 → 시계방향, 650ms 마다 한 칸씩 점등 / 6.5초 풀차지 유지
+   ============================================================ */
+.arc-charge { pointer-events: none; }
+
+/* 꺼진 슬롯 — 어두운 틸 + 가는 네온 테두리의 정갈한 계기판 */
+.as-slot {
+  fill: rgba(9, 32, 46, 0.72);
+  stroke: rgba(56, 224, 255, 0.22);
+  stroke-width: 0.85;
+  stroke-linejoin: round;
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+/* 켜진 슬롯 — 시안 네온 그라데이션 + 글로우 */
+.as-lit {
+  opacity: 0;
+  transition: opacity 0.42s cubic-bezier(0.22, 0.61, 0.36, 1);
+  filter: drop-shadow(0 0 2.2px rgba(120, 244, 255, 0.95));
+}
+.as-rim {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.16;
+  transition: opacity 0.36s ease;
+}
+.as-mid {
+  fill: none;
+  stroke: #EAFDFF;
+  stroke-width: 1.0;
+  stroke-linecap: round;
+  opacity: 0.08;
+  transition: opacity 0.36s ease 0.04s;
+}
+
+.arc-charge .as { transform-box: fill-box; transform-origin: center; }
+
+.as.is-on { animation: asIgnite 0.46s cubic-bezier(0.18, 0.9, 0.24, 1) both; }
+.as.is-on .as-lit { opacity: 1; }
+.as.is-on .as-slot {
+  fill: rgba(14, 74, 96, 0.55);
+  stroke: rgba(200, 251, 255, 0.62);
+}
+.as.is-on .as-rim { opacity: 1; }
+.as.is-on .as-mid { opacity: 0.78; }
+
+@keyframes asIgnite {
+  0% { transform: scale(0.7); }
+  52% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+
+/* 풀차지 아우라 — 은은한 펄스로 유지 */
+.as-bloom, .as-aura-glow, .as-aura-core {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.as-aura-glow { filter: blur(4px); }
+.as-aura-core { filter: blur(6px); }
+
+.arc-charge.is-full .as-bloom {
+  opacity: 1;
+  animation: asBloomPulse 4.4s ease-in-out infinite;
+}
+.arc-charge.is-full .as-aura-glow {
+  opacity: 0.5;
+  animation: asAuraPulse 3.6s ease-in-out infinite;
+}
+.arc-charge.is-full .as-aura-core {
+  opacity: 0.32;
+  animation: asAuraPulse 3.6s ease-in-out infinite 0.5s;
+}
+.arc-charge.is-full .as-slot { fill: rgba(20, 92, 118, 0.42); }
+
+@keyframes asBloomPulse {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+@keyframes asAuraPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.62; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as.is-on { animation: none; }
+  .arc-charge.is-full .as-bloom,
+  .arc-charge.is-full .as-aura-glow,
+  .arc-charge.is-full .as-aura-core { animation: none; }
+}

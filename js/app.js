@@ -1827,6 +1827,170 @@
   }
 
   /* ---------- boot ---------- */
+  /* ============================================================
+     v173 — 아크 원자로 10칸 단계 충전
+     · 자비스 가슴 코어(#jcReactor svg) + 전술 레이더 중앙 코어(.fb-svg)
+     · 12시에서 시작해 시계방향, 650ms 마다 1칸씩 점등 → 6.5초에 10칸 풀차지
+     · 1번(가장 얇고 짧은 칸) → 10번(가장 두껍고 긴 칸) 부채꼴 세그먼트
+     · 풀차지 뒤에는 아우라를 켠 채 그대로 유지 (리셋 없음)
+     ============================================================ */
+  const ARC_NS = 'http://www.w3.org/2000/svg';
+  const ARC_STEP_MS = 650;
+  const ARC_COUNT = 10;
+
+  const ARC_CORES = [
+    { /* 자비스 가슴 코어 — viewBox 400×400 */
+      sel: '#jcReactor > svg',
+      uid: 'jc',
+      cx: 200, cy: 200,
+      rOut: [142, 152], thick: [7, 24], half: [4.2, 10.8], taper: 0.70,
+      auraW: 12, glowBlur: 5
+    },
+    { /* 전술 레이더 중앙 코어 — viewBox 1200×800 */
+      sel: '.floor-board > .fb-svg',
+      uid: 'fb',
+      cx: 600, cy: 400,
+      rOut: [136, 148], thick: [10, 30], half: [4.2, 10.6], taper: 0.72,
+      auraW: 10, glowBlur: 4
+    }
+  ];
+
+  function arcPt(cx, cy, r, deg) {
+    const a = (deg * Math.PI) / 180;
+    return { x: cx + r * Math.sin(a), y: cy - r * Math.cos(a) };
+  }
+
+  /* 둥근 모서리의 부채꼴 사다리꼴 — 바깥 호가 길 안쪽 호가 짧은 베벨 형태
+     (그룹 rotate 대신 좌표 자체를 돌려 그립니다 — 코어 CSS의 transform-origin 영향을 받지 않게) */
+  function arcSectorPath(cx, cy, rOut, rIn, rot, halfOut, halfIn, rad) {
+    const A = arcPt(cx, cy, rOut, rot - halfOut);
+    const B = arcPt(cx, cy, rOut, rot + halfOut);
+    const C = arcPt(cx, cy, rIn, rot + halfIn);
+    const D = arcPt(cx, cy, rIn, rot - halfIn);
+    const dAo = (rad / rOut) * 57.29578;
+    const dAi = (rad / rIn) * 57.29578;
+    const A1 = arcPt(cx, cy, rOut, rot - halfOut + dAo);
+    const B1 = arcPt(cx, cy, rOut, rot + halfOut - dAo);
+    const C2 = arcPt(cx, cy, rIn, rot + halfIn - dAi);
+    const D1 = arcPt(cx, cy, rIn, rot - halfIn + dAi);
+    const unit = (p, q) => {
+      const dx = q.x - p.x, dy = q.y - p.y;
+      const l = Math.hypot(dx, dy) || 1;
+      return { x: dx / l, y: dy / l };
+    };
+    const uBC = unit(B, C), uCB = unit(C, B), uDA = unit(D, A), uAD = unit(A, D);
+    const B2 = { x: B.x + uBC.x * rad, y: B.y + uBC.y * rad };
+    const C1 = { x: C.x + uCB.x * rad, y: C.y + uCB.y * rad };
+    const D2 = { x: D.x + uDA.x * rad, y: D.y + uDA.y * rad };
+    const A2 = { x: A.x + uAD.x * rad, y: A.y + uAD.y * rad };
+    const f = (p) => p.x.toFixed(2) + ' ' + p.y.toFixed(2);
+    return 'M ' + f(A1) +
+      ' A ' + rOut + ' ' + rOut + ' 0 0 1 ' + f(B1) +
+      ' Q ' + f(B) + ' ' + f(B2) +
+      ' L ' + f(C1) +
+      ' Q ' + f(C) + ' ' + f(C2) +
+      ' A ' + rIn + ' ' + rIn + ' 0 0 0 ' + f(D1) +
+      ' Q ' + f(D) + ' ' + f(D2) +
+      ' L ' + f(A2) +
+      ' Q ' + f(A) + ' ' + f(A1) + ' Z';
+  }
+
+  function arcLinePath(cx, cy, r, rot, half) {
+    const a = arcPt(cx, cy, r, rot - half);
+    const b = arcPt(cx, cy, r, rot + half);
+    return 'M ' + a.x.toFixed(2) + ' ' + a.y.toFixed(2) +
+      ' A ' + r + ' ' + r + ' 0 0 1 ' + b.x.toFixed(2) + ' ' + b.y.toFixed(2);
+  }
+
+  function arcChargeMarkup(cfg) {
+    const uid = cfg.uid;
+    const rOutMax = cfg.rOut[1];
+    const segs = [];
+    for (let i = 0; i < ARC_COUNT; i++) {
+      const e = Math.pow(i / (ARC_COUNT - 1), 0.82);
+      const rOut = cfg.rOut[0] + (cfg.rOut[1] - cfg.rOut[0]) * e;
+      const th = cfg.thick[0] + (cfg.thick[1] - cfg.thick[0]) * e;
+      const rIn = rOut - th;
+      const h = cfg.half[0] + (cfg.half[1] - cfg.half[0]) * e;
+      const hi = h * cfg.taper;
+      const rad = Math.min(th * 0.32, 1.9);
+      const rot = i * 36;
+      const d = arcSectorPath(cfg.cx, cfg.cy, rOut, rIn, rot, h, hi, rad);
+      const rimHalf = Math.max(h - (0.95 / rOut) * 57.29578, h * 0.45);
+      const rim = arcLinePath(cfg.cx, cfg.cy, rOut - 0.85, rot, rimHalf);
+      const mid = arcLinePath(cfg.cx, cfg.cy, (rOut + rIn) / 2, rot, hi + (h - hi) * 0.42);
+      segs.push(
+        '<g class="as" data-i="' + (i + 1) + '">' +
+          '<path class="as-slot" d="' + d + '"/>' +
+          '<path class="as-lit" d="' + d + '" fill="url(#asFill_' + uid + ')"/>' +
+          '<path class="as-rim" d="' + rim + '"/>' +
+          '<path class="as-mid" d="' + mid + '"/>' +
+        '</g>'
+      );
+    }
+    const bloomR = rOutMax + 8;
+    return '' +
+      '<defs>' +
+        '<linearGradient id="asFill_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#FFFFFF"/>' +
+          '<stop offset="16%" stop-color="#EAFDFF"/>' +
+          '<stop offset="46%" stop-color="#7CF3FF"/>' +
+          '<stop offset="78%" stop-color="#22D3EE"/>' +
+          '<stop offset="100%" stop-color="#2BD4EE"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="asBloom_' + uid + '" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="#DFFCFF" stop-opacity="0.16"/>' +
+          '<stop offset="42%" stop-color="#7CF0FF" stop-opacity="0.10"/>' +
+          '<stop offset="72%" stop-color="#38E1FF" stop-opacity="0.07"/>' +
+          '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>' +
+        '</radialGradient>' +
+      '</defs>' +
+      '<g class="arc-charge" data-core="' + uid + '" aria-hidden="true">' +
+        '<circle class="as-bloom" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + bloomR + '" fill="url(#asBloom_' + uid + ')"/>' +
+        '<circle class="as-aura-glow" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (rOutMax + cfg.auraW * 0.7) +
+          '" fill="none" stroke="#38E1FF" stroke-width="' + cfg.auraW + '" opacity="0"/>' +
+        '<circle class="as-aura-core" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (rOutMax * 0.62) +
+          '" fill="none" stroke="#7CF3FF" stroke-width="2" opacity="0"/>' +
+        segs.join('') +
+      '</g>';
+  }
+
+  function mountArcCharge(cfg) {
+    const svg = document.querySelector(cfg.sel);
+    if (!svg || svg.dataset.arcCharge === '1') return null;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = '<svg xmlns="' + ARC_NS + '">' + arcChargeMarkup(cfg) + '</svg>';
+    const src = tpl.content.firstElementChild;
+    if (!src) return null;
+    while (src.firstChild) svg.appendChild(src.firstChild);
+    svg.dataset.arcCharge = '1';
+    return svg.querySelector('.arc-charge');
+  }
+
+  function initArcCharge() {
+    const groups = [];
+    ARC_CORES.forEach((cfg) => {
+      const g = mountArcCharge(cfg);
+      if (g) groups.push(g);
+    });
+    if (!groups.length) return;
+
+    let step = 0;
+    const light = () => {
+      groups.forEach((g) => {
+        const seg = g.querySelector('.as[data-i="' + (step + 1) + '"]');
+        if (seg) seg.classList.add('is-on');
+      });
+      step += 1;
+      if (step >= ARC_COUNT) {
+        groups.forEach((g) => g.classList.add('is-full'));
+        return;
+      }
+      setTimeout(light, ARC_STEP_MS);
+    };
+    setTimeout(light, ARC_STEP_MS);
+  }
+
   function boot() {
     initHeader();
     renderJarvisCore();
@@ -1836,6 +2000,7 @@
     renderSos();
     renderHot();
     renderMap();
+    initArcCharge();
     renderCards();
     renderNextOp();
     renderSchedule();
