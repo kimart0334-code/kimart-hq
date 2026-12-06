@@ -2560,8 +2560,8 @@
               timers.push(setTimeout(function () {
                 var b = document.getElementById('bootBurst');
                 if (b) b.classList.add('go');
-              }, 350));
-              timers.push(setTimeout(finish, 1000));
+              }, 200));
+              timers.push(setTimeout(finish, 500));
             }
           }
         }
