@@ -2437,3 +2437,41 @@
   run();
   setInterval(run, 9000);
 })();
+
+/* ============================================================
+   v195 · 자비스 작업 모니터 — 블로그 글 작업 라이브 현황
+   - HQ_LIVE(jobs·log)를 자비스 HUD 결로 렌더. 블로그 작업만 표시.
+   ============================================================ */
+(function () {
+  var host = document.getElementById('liveBody');
+  if (!host || typeof HQ_LIVE === 'undefined') return;
+  var upd = document.getElementById('liveUpdated');
+  if (upd) upd.textContent = '업데이트 ' + HQ_LIVE.updated.slice(5).replace('-', '/');
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var runCnt = HQ_LIVE.jobs.filter(function (j) { return j.state === 'run'; }).length;
+  var html = '<div class="live-status"><span class="live-arc" aria-hidden="true"></span>' +
+    (runCnt
+      ? '<span class="live-dot run"></span><b>작업 중 ' + runCnt + '건 진행</b><span class="live-st-sub">말씀하시면 바로 처리할게요</span>'
+      : '<span class="live-dot"></span><b>STANDBY</b><span class="live-st-sub">대기 중 · 진행 중인 작업이 없어요</span>') +
+    '</div>';
+  HQ_LIVE.jobs.forEach(function (j) {
+    var steps = HQ_LIVE.stages.map(function (s, i) {
+      var cls = i < j.stage ? 'done' : (i === j.stage ? (j.state === 'wait' && j.pct >= 100 ? 'done' : 'now') : '');
+      return '<span class="live-step ' + cls + '">' + s + '</span>' + (i < HQ_LIVE.stages.length - 1 ? '<span class="live-arrow">›</span>' : '');
+    }).join('');
+    var stateLab = j.state === 'run' ? '작업 중' : (j.state === 'done' ? '완료' : '대기');
+    html += '<div class="live-job">' +
+      '<div class="live-job-top"><span class="live-acct">' + esc(j.acct) + '</span>' +
+      '<span class="live-title">' + esc(j.title) + '</span>' +
+      '<span class="live-state ' + j.state + '">' + stateLab + '</span></div>' +
+      '<div class="live-steps">' + steps + '</div>' +
+      '<div class="live-bar"><i style="width:' + Math.max(0, Math.min(100, j.pct)) + '%"></i></div>' +
+      '<div class="live-note"><span>' + esc(j.note) + '</span><b>' + j.pct + '%</b></div></div>';
+  });
+  if (HQ_LIVE.log && HQ_LIVE.log.length) {
+    html += '<div class="live-log"><div class="live-log-h">JARVIS LOG</div>' + HQ_LIVE.log.map(function (l) {
+      return '<div class="live-log-row"><span class="live-log-t">' + esc(l.t) + '</span><span>' + esc(l.msg) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  host.innerHTML = html;
+})();
