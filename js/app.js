@@ -2234,12 +2234,12 @@
   function stars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
-  function ring(frac, lab, num, cap) {
+  function ring(frac, lab, num, cap, tone) {
     var off = (C * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2);
-    return '<div class="gp-ringwrap" role="button" aria-label="게이지 부스터">' +
+    return '<div class="gp-ringwrap tone-' + (tone || 'cyan') + '" role="button" aria-label="게이지 부스터">' +
       '<svg viewBox="0 0 118 118" width="100%" height="100%">' +
       '<circle class="gp-track" cx="59" cy="59" r="50"></circle>' +
-      '<circle class="gp-val" cx="59" cy="59" r="50" transform="rotate(-90 59 59)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off + '" data-off="' + off + '"></circle></svg>' +
+      '<circle class="gp-val ' + (tone || 'cyan') + '" cx="59" cy="59" r="50" transform="rotate(-90 59 59)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off + '" data-off="' + off + '"></circle></svg>' +
       '<div class="gp-center"><div class="gp-lab">' + lab + '</div><div class="gp-num">' + num + '</div><div class="gp-cap">' + cap + '</div></div></div>';
   }
   function tabs(activeFirst) {
@@ -2259,13 +2259,13 @@
     var aFrac = a.value == null ? 0 : a.value / 300000;
     var rFrac = r ? r.inCnt / r.total : 0;
     var html = '<div class="gp-gauges">' +
-      '<div class="gp-g">' + ring(vFrac, 'VISIT · ' + state.acct, v.value == null ? '—' : v.value.toLocaleString(), '일 방문 / 목표 ' + v.goal.toLocaleString()) +
+      '<div class="gp-g">' + ring(vFrac, 'VISIT · ' + state.acct, v.value == null ? '—' : v.value.toLocaleString(), '일 방문 / 목표 ' + v.goal.toLocaleString(), 'gold') +
         '<div class="gp-title">① 일 방문자</div>' + tabs() +
         '<div class="gp-sub">공개 글 ' + v.posts + ' · 이웃 ' + v.neighbors + '명</div></div>' +
-      '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30') +
+      '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30', 'cyan') +
         '<div class="gp-title">② 애드포스트 수익</div>' +
         '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
-      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행') +
+      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald') +
         '<div class="gp-title">③ 주간 발행 순위</div>' + tabs() +
         '<div class="gp-sub">' + (r ? 'AI 인용 ' + r.ai + '건 · 홈판 노출 ' + r.home + '건' : '집계 전') + '</div></div>' +
       '</div>';
