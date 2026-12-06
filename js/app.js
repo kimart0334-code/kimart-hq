@@ -389,7 +389,11 @@
 
     const subEl = $('#jcSub');
     if (subEl) {
-      subEl.textContent = '모든 시스템 정상 · ' + DIVISIONS.length + '개 작전 국 가동 중';
+      const activeDiv = DIVISIONS.filter((d) => d.status === '가동 중').length;
+      const pausedDiv = DIVISIONS.filter((d) => d.status === '보류').length;
+      subEl.textContent =
+        '작전 국 ' + DIVISIONS.length + '개 · 가동 ' + activeDiv + '개' +
+        (pausedDiv ? ' · 보류 ' + pausedDiv + '개' : '');
     }
   }
 
