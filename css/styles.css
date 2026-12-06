@@ -4730,3 +4730,12 @@ body.win-modal-open { overflow: hidden; }
 .boot-reactor .lr-m { stroke-width: 2.6; stroke-dasharray: 10 5; }
 .boot-reactor .lr-i { stroke-width: 1.1; stroke-dasharray: 2 2; }
 .boot-sweep { background: conic-gradient(from 0deg, rgba(165,243,252,.55), rgba(124,243,255,.12) 12%, transparent 24%); }
+
+/* ===== v200 · 홀로그램 타이핑 ===== */
+.boot-lines { animation: bootHolo 3.2s linear infinite; }
+@keyframes bootHolo { 0%,100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
+.boot-line.type { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: .06em; color: #A5F3FC; text-shadow: 0 0 9px rgba(34,211,238,.65); white-space: nowrap; }
+.boot-line.type.strong { color: #EAFDFF; }
+.boot-cursor { color: #7CF3FF; text-shadow: 0 0 10px rgba(124,243,255,.9); animation: bootBlink .55s steps(1) infinite; }
+@keyframes bootBlink { 0%,55% { opacity: 1; } 56%,100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .boot-lines { animation: none; } .boot-cursor { animation: none; } }

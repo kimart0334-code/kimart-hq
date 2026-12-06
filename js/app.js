@@ -2510,30 +2510,58 @@
     word.appendChild(s);
     timers.push(setTimeout(function () { s.classList.add('show'); }, 175 * step * (i + 1)));
   });
-  // 상태 체크 라인 (실데이터)
+  // 상태 체크 + 오늘 할 일 (실데이터) — 홀로그램 타이핑
   var now = new Date();
   var hh = ('0' + now.getHours()).slice(-2), mm = ('0' + now.getMinutes()).slice(-2);
-  var runN = 0, waitN = 0;
-  if (typeof HQ_LIVE !== 'undefined') HQ_LIVE.jobs.forEach(function (j) { if (j.state === 'run') runN++; else if (j.state === 'wait') waitN++; });
-  var lines = [
-    'SYSTEMS ONLINE · ' + hh + ':' + mm,
-    '작업 큐 동기화 · 진행 ' + runN + '건 · 대기 ' + waitN + '건 ✓',
-    '걱정원장님, 확인됐습니다 ✓'
-  ];
-  var box = document.getElementById('bootLines');
-  lines.forEach(function (txt, i) {
-    timers.push(setTimeout(function () {
-      var d = document.createElement('div');
-      d.className = 'boot-line' + (i === 0 ? ' strong' : '');
-      d.textContent = txt;
-      box.appendChild(d);
-      requestAnimationFrame(function () { d.classList.add('show'); });
-    }, (1700 + 450 * i) * step));
+  var runN = 0, waitN = 0, runJob = null;
+  if (typeof HQ_LIVE !== 'undefined') HQ_LIVE.jobs.forEach(function (j) {
+    if (j.state === 'run') { runN++; if (!runJob) runJob = j; }
+    else if (j.state === 'wait') waitN++;
   });
-  if (!reduce) timers.push(setTimeout(function () {
-    var b = document.getElementById('bootBurst');
-    if (b) b.classList.add('go');
-  }, 3050));
-  timers.push(setTimeout(finish, reduce ? 600 : 3650));
+  var lines = ['SYSTEMS ONLINE · ' + hh + ':' + mm, '오늘 할 일 · 진행 ' + runN + '건 · 대기 ' + waitN + '건'];
+  if (runJob) lines.push('▸ ' + runJob.acct + ' · ' + runJob.title + ' — ' + HQ_LIVE.stages[runJob.stage] + ' ' + runJob.pct + '%');
+  lines.push('걱정원장님, 확인됐습니다');
+  var box = document.getElementById('bootLines');
+  function typeLine(idx) {
+    if (done || idx >= lines.length) return;
+    var txt = lines[idx];
+    var d = document.createElement('div');
+    d.className = 'boot-line type' + (idx === 0 ? ' strong' : '');
+    var span = document.createElement('span');
+    var cur = document.createElement('span');
+    cur.className = 'boot-cursor';
+    cur.textContent = '▌';
+    d.appendChild(span); d.appendChild(cur);
+    box.appendChild(d);
+    d.classList.add('show');
+    if (reduce) {
+      span.textContent = txt + ' ✓';
+      cur.remove();
+      timers.push(setTimeout(function () { typeLine(idx + 1); }, 90));
+      if (idx === lines.length - 1) timers.push(setTimeout(finish, 350));
+      return;
+    }
+    var ci = 0;
+    var iv = setInterval(function () {
+      if (done) { clearInterval(iv); return; }
+      ci++;
+      span.textContent = txt.slice(0, ci);
+      if (ci >= txt.length) {
+        clearInterval(iv);
+        span.textContent = txt + ' ✓';
+        cur.remove();
+        timers.push(setTimeout(function () { typeLine(idx + 1); }, 170));
+        if (idx === lines.length - 1) {
+          timers.push(setTimeout(function () {
+            var b = document.getElementById('bootBurst');
+            if (b) b.classList.add('go');
+          }, 350));
+          timers.push(setTimeout(finish, 950));
+        }
+      }
+    }, 26);
+    timers.push(iv);
+  }
+  timers.push(setTimeout(function () { typeLine(0); }, reduce ? 200 : 1450));
   el.addEventListener('click', finish);
 })();
