@@ -2490,8 +2490,6 @@
   if (seen) { el.remove(); return; }
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   el.hidden = false;
-  var lines = ['KIMART HQ · JARVIS OPS', '사용자 인증 중…', '걱정원장님, 확인됐습니다', 'SYSTEM ONLINE'];
-  var box = document.getElementById('bootLines');
   var timers = [];
   var done = false;
   function finish() {
@@ -2502,15 +2500,35 @@
     el.classList.add('off');
     setTimeout(function () { el.remove(); }, 600);
   }
+  var step = reduce ? 40 : 1;
+  // 글자 조립 J.A.R.V.I.S
+  var word = document.getElementById('bootWord');
+  'J.A.R.V.I.S'.split('').forEach(function (ch, i) {
+    var s = document.createElement('span');
+    s.textContent = ch;
+    word.appendChild(s);
+    timers.push(setTimeout(function () { s.classList.add('show'); }, 130 * step * (i + 1)));
+  });
+  // 상태 체크 라인 (실데이터)
+  var now = new Date();
+  var hh = ('0' + now.getHours()).slice(-2), mm = ('0' + now.getMinutes()).slice(-2);
+  var runN = 0, waitN = 0;
+  if (typeof HQ_LIVE !== 'undefined') HQ_LIVE.jobs.forEach(function (j) { if (j.state === 'run') runN++; else if (j.state === 'wait') waitN++; });
+  var lines = [
+    'SYSTEMS ONLINE · ' + hh + ':' + mm,
+    '작업 큐 동기화 · 진행 ' + runN + '건 · 대기 ' + waitN + '건 ✓',
+    '걱정원장님, 확인됐습니다 ✓'
+  ];
+  var box = document.getElementById('bootLines');
   lines.forEach(function (txt, i) {
     timers.push(setTimeout(function () {
       var d = document.createElement('div');
-      d.className = 'boot-line' + (i === lines.length - 1 ? ' strong' : '');
+      d.className = 'boot-line' + (i === 0 ? ' strong' : '');
       d.textContent = txt;
       box.appendChild(d);
       requestAnimationFrame(function () { d.classList.add('show'); });
-    }, reduce ? 60 * (i + 1) : 420 * (i + 1)));
+    }, (1250 + 330 * i) * step));
   });
-  timers.push(setTimeout(finish, reduce ? 500 : 2350));
+  timers.push(setTimeout(finish, reduce ? 600 : 2650));
   el.addEventListener('click', finish);
 })();
