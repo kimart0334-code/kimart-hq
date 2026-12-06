@@ -4484,3 +4484,49 @@ body.win-modal-open { overflow: hidden; }
   .arc-charge.is-flash .as-lit,
   .arc-charge.is-flash .as-sweep { animation: none; }
 }
+
+/* ============================================================
+   v176 · 게이지 3종 + 지금 뜨는 것 + 주간 검색량 (개편안 B)
+   ============================================================ */
+.gp-panel { padding: 18px 16px 14px; }
+.gp-gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gp-g { text-align: center; min-width: 0; }
+.gp-ringwrap { position: relative; width: 118px; height: 118px; margin: 0 auto; cursor: pointer; }
+.gp-ringwrap svg { display: block; }
+.gp-track { fill: none; stroke: rgba(34,211,238,.14); stroke-width: 9; }
+.gp-val { fill: none; stroke: #22D3EE; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(34,211,238,.65)); }
+.gp-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; pointer-events: none; padding: 0 5px; }
+.gp-lab { font-size: 9.5px; letter-spacing: .12em; color: #7DD3FC; font-weight: 700; }
+.gp-num { font-size: 27px; font-weight: 800; color: #fff; line-height: 1.05; }
+.gp-num small { font-size: 13px; color: #9FC9DE; font-weight: 700; }
+.gp-cap { font-size: 8.5px; color: #9FC9DE; white-space: nowrap; letter-spacing: -0.02em; }
+.gp-title { margin-top: 9px; font-size: 13.5px; font-weight: 800; color: #E6F7FF; }
+.gp-sub { margin-top: 3px; font-size: 10.5px; color: #7FA8BF; }
+.gp-tabs { display: flex; gap: 4px; justify-content: center; margin-top: 6px; flex-wrap: nowrap; }
+.gp-tab { border: 1px solid rgba(34,211,238,.45); background: transparent; color: #7DD3FC; font-size: 10px; font-weight: 700; border-radius: 99px; padding: 3px 7px; cursor: pointer; white-space: nowrap; }
+.gp-tab.on { background: #22D3EE; color: #04222E; box-shadow: 0 0 10px rgba(34,211,238,.5); }
+.gp-card { margin-top: 14px; background: rgba(8,30,46,.72); border: 1px solid rgba(34,211,238,.28); border-radius: 14px; padding: 13px 14px 11px; }
+.gp-card h4 { margin: 0 0 6px; font-size: 13.5px; color: #7DD3FC; letter-spacing: .02em; }
+.gp-period { font-size: 10.5px; color: #7FA8BF; margin: -2px 0 6px; }
+.gp-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(34,211,238,.12); }
+.gp-row:last-of-type { border-bottom: none; }
+.gp-name { font-size: 12.5px; color: #E6F7FF; }
+.gp-ksub { font-size: 10.5px; color: #7FA8BF; margin-top: 2px; }
+.gp-tag { display: inline-block; background: rgba(125,211,252,.9); color: #06283A; font-size: 9.5px; font-weight: 800; border-radius: 5px; padding: 1.5px 6px; margin-left: 5px; vertical-align: 1px; }
+.gp-tag.gold { background: #FFB86B; color: #231600; }
+.gp-gold { color: #FFB86B; }
+.gp-chks { display: flex; gap: 6px; align-items: center; flex: none; }
+.gp-chk-lab { font-size: 9px; color: #7DD3FC; }
+.gp-chk-lab.gold { color: #FFB86B; }
+.gp-chk { width: 21px; height: 21px; border-radius: 5px; border: 1.5px solid rgba(34,211,238,.6); background: transparent; color: #04222E; font-size: 14px; font-weight: 900; line-height: 1; cursor: pointer; padding: 0; flex: none; }
+.gp-chk.on { background: #22D3EE; box-shadow: 0 0 10px rgba(34,211,238,.55); }
+.gp-chk.gold { border-color: rgba(255,184,107,.65); color: #231600; }
+.gp-chk.gold.on { background: #FFB86B; box-shadow: 0 0 10px rgba(255,184,107,.5); }
+.gp-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 11px; }
+.gp-count { font-size: 11.5px; color: #9FC9DE; }
+.gp-go { background: #22D3EE; color: #04222E; font-size: 12.5px; font-weight: 800; border: none; border-radius: 99px; padding: 8px 17px; cursor: pointer; box-shadow: 0 0 14px rgba(34,211,238,.5); }
+.gp-note { margin-top: 10px; text-align: center; font-size: 10.5px; color: #5E8299; }
+.gp-empty { padding: 10px 0 6px; font-size: 11.5px; color: #7FA8BF; }
+.gp-toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(16px); background: rgba(6,32,48,.96); border: 1px solid rgba(34,211,238,.55); color: #E6F7FF; font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 9px 18px; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 999; box-shadow: 0 6px 24px rgba(0,0,0,.45); max-width: 92vw; text-align: center; }
+.gp-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 430px) { .gp-ringwrap { width: 104px; height: 104px; } .gp-num { font-size: 23px; } .gp-panel { padding: 14px 10px 12px; } }

@@ -807,3 +807,45 @@ const ROADMAP = [
     points: ['앱·게임 직접 개발 및 배포']
   }
 ];
+
+/* ============================================================
+   HQ_GAUGES · 게이지 3종 + 지금 뜨는 것 + 주간 검색량 (개편안 B, v176)
+   - 검색량은 검색광고 API 실측. 순위·AI 인용·홈판 노출은 주간 점검 때 수동 갱신.
+   - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
+   ============================================================ */
+const HQ_GAUGES = {
+  updated: '2026-12-06',
+  accounts: {
+    '모카': {
+      visit: { value: 200, goal: 1000, posts: 45, neighbors: 71 },
+      adpost: { value: 226, note: '오늘 수익 집계 전' },
+      rank: { inCnt: 3, total: 7, ai: 1, home: 2 },
+      hot: [
+        { name: '답례품 검색 급상승', tag: '▲ 8→4위', mood: '지속 가능', vol: '101,300', stars: 4 },
+        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D-1', mood: '단발성', vol: '254,600', stars: 5 },
+        { name: '세븐일레븐 헬로키티 티라미수 예약', tag: 'D-1', mood: '단발성', vol: '630', stars: 2 },
+        { name: '메가MGC 깨먹 케이크 세트', tag: 'D-3', mood: '단발성', vol: '80 (출시 전)', stars: 2 }
+      ],
+      weekly: {
+        period: '11월 30일(월) ~ 12월 6일(일)',
+        keywords: [
+          { name: '맥도날드신메뉴', empty: true, mood: '단발성', vol: '19,960', stars: 5 },
+          { name: '저당밥솥', mood: '지속 가능', vol: '24,190', stars: 5, coupas: true },
+          { name: '스타벅스신메뉴', empty: true, mood: '단발성', vol: '6,880', stars: 4 },
+          { name: '뚜레쥬르할인', mood: '지속 가능', vol: '29,400', stars: 3 },
+          { name: '성수카페', mood: '지속 가능', vol: '29,820', stars: 3 }
+        ]
+      }
+    },
+    '테디': {
+      visit: { value: null, goal: 1000, posts: 40, neighbors: 46 },
+      adpost: { value: null, note: '애드포스트 심사 중' },
+      rank: null, hot: [], weekly: null
+    },
+    '호야': {
+      visit: { value: null, goal: 1000, posts: 15, neighbors: 39 },
+      adpost: { value: null, note: '애드포스트 심사 중' },
+      rank: null, hot: [], weekly: null
+    }
+  }
+};

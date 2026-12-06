@@ -2217,3 +2217,169 @@
     boot();
   }
 })();
+
+/* ============================================================
+   v176 · 게이지 3종 + 지금 뜨는 것 + 주간 검색량 (개편안 B)
+   - 부스터(자동차 계기판 시동 세리머니): 스크롤 진입 1회 · 게이지 터치 · 발행 버튼
+     게이지마다 180ms 딜레이를 두고 순차 구동
+   ============================================================ */
+(function () {
+  var host = document.getElementById('gpBody');
+  if (!host || typeof HQ_GAUGES === 'undefined') return;
+  var C = 2 * Math.PI * 50;
+  var state = { acct: '모카', sel: {}, coupas: {} };
+  var NAMES = ['모카', '테디', '호야'];
+  var monthLbl = (new Date().getMonth() + 1) + '월';
+
+  function stars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  function ring(frac, lab, num, cap) {
+    var off = (C * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2);
+    return '<div class="gp-ringwrap" role="button" aria-label="게이지 부스터">' +
+      '<svg viewBox="0 0 118 118" width="100%" height="100%">' +
+      '<circle class="gp-track" cx="59" cy="59" r="50"></circle>' +
+      '<circle class="gp-val" cx="59" cy="59" r="50" transform="rotate(-90 59 59)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off + '" data-off="' + off + '"></circle></svg>' +
+      '<div class="gp-center"><div class="gp-lab">' + lab + '</div><div class="gp-num">' + num + '</div><div class="gp-cap">' + cap + '</div></div></div>';
+  }
+  function tabs(activeFirst) {
+    return '<div class="gp-tabs">' + NAMES.map(function (n) {
+      return '<button type="button" class="gp-tab' + (state.acct === n ? ' on' : '') + '" data-acct="' + n + '">' + n + '</button>';
+    }).join('') + '</div>';
+  }
+  function chk(id, on, gold, lab) {
+    return (lab ? '<span class="gp-chk-lab' + (gold ? ' gold' : '') + '">' + lab + '</span>' : '') +
+      '<button type="button" class="gp-chk' + (gold ? ' gold' : '') + (on ? ' on' : '') + '" data-chk="' + id + '" aria-pressed="' + !!on + '">' + (on ? '✓' : '') + '</button>';
+  }
+
+  function render() {
+    var d = HQ_GAUGES.accounts[state.acct];
+    var v = d.visit, a = d.adpost, r = d.rank;
+    var vFrac = v.value == null ? 0 : v.value / v.goal;
+    var aFrac = a.value == null ? 0 : a.value / 300000;
+    var rFrac = r ? r.inCnt / r.total : 0;
+    var html = '<div class="gp-gauges">' +
+      '<div class="gp-g">' + ring(vFrac, 'VISIT · ' + state.acct, v.value == null ? '—' : v.value.toLocaleString(), '일 방문 / 목표 ' + v.goal.toLocaleString()) +
+        '<div class="gp-title">① 일 방문자</div>' + tabs() +
+        '<div class="gp-sub">공개 글 ' + v.posts + ' · 이웃 ' + v.neighbors + '명</div></div>' +
+      '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30') +
+        '<div class="gp-title">② 애드포스트 수익</div>' +
+        '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
+      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행') +
+        '<div class="gp-title">③ 주간 발행 순위</div>' + tabs() +
+        '<div class="gp-sub">' + (r ? 'AI 인용 ' + r.ai + '건 · 홈판 노출 ' + r.home + '건' : '집계 전') + '</div></div>' +
+      '</div>';
+
+    html += '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '</h4>';
+    if (!d.hot.length) html += '<div class="gp-empty">준비 중이에요</div>';
+    d.hot.forEach(function (h) {
+      var id = 'hot:' + h.name;
+      html += '<div class="gp-row"><div><div class="gp-name">' + esc(h.name) +
+        '<span class="gp-tag">' + esc(h.tag) + '</span><span class="gp-tag' + (h.mood === '단발성' ? ' gold' : '') + '">' + h.mood + '</span></div>' +
+        '<div class="gp-ksub">월 검색량 ' + h.vol + ' · ' + stars(h.stars) + '</div></div>' +
+        '<span class="gp-chks">' + chk(id, !!state.sel[id]) + '</span></div>';
+    });
+    html += '</div>';
+
+    html += '<div class="gp-card"><h4>주간 검색량 · ' + state.acct + '</h4>';
+    if (!d.weekly) html += '<div class="gp-empty">준비 중이에요</div>';
+    else {
+      html += '<div class="gp-period">집계 기간 · ' + esc(d.weekly.period) + '</div>';
+      d.weekly.keywords.forEach(function (k) {
+        var id = 'kw:' + k.name;
+        var chks = '';
+        if (k.coupas) chks += chk('cp:' + k.name, !!state.coupas[id], true, '쿠파스');
+        chks += chk(id, !!state.sel[id], false, k.coupas ? '발행' : '');
+        html += '<div class="gp-row"><div><div class="gp-name">' + esc(k.name) +
+          (k.empty ? '<span class="gp-tag">빈집</span>' : '') +
+          '<span class="gp-tag' + (k.mood === '단발성' ? ' gold' : '') + '">' + k.mood + '</span></div>' +
+          '<div class="gp-ksub">월 검색량 ' + k.vol + ' · ' + stars(k.stars) +
+          (k.coupas ? ' · <span class="gp-gold">쿠파스 가능</span>' : '') + '</div></div>' +
+          '<span class="gp-chks">' + chks + '</span></div>';
+      });
+    }
+    var nSel = Object.keys(state.sel).filter(function (k) { return state.sel[k]; }).length;
+    var nCp = Object.keys(state.coupas).filter(function (k) { return state.coupas[k]; }).length;
+    html += '<div class="gp-bar"><span class="gp-count">선택 ' + nSel + '개' +
+      (nCp ? ' · 쿠파스 ' + nCp + '개는 공정위 문구 포함' : '') +
+      '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 발행하기</button></div></div>';
+    html += '<div class="gp-note">탭을 바꾸면 계정별 현황·키워드로 교체 · 검색량은 검색광고 API 실측</div>';
+    host.innerHTML = html;
+    bind();
+  }
+
+  function boost() {
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    host.querySelectorAll('.gp-val').forEach(function (el, i) {
+      var rest = parseFloat(el.getAttribute('data-off'));
+      if (reduce || !el.animate) { el.style.strokeDashoffset = rest; return; }
+      if (el._gpAnim) { try { el._gpAnim.cancel(); } catch (e) {} }
+      el.style.strokeDashoffset = C;
+      var anim = el.animate([
+        { strokeDashoffset: C + 'px', offset: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        { strokeDashoffset: '0px', offset: 0.55, easing: 'linear' },
+        { strokeDashoffset: '0px', offset: 0.62, easing: 'cubic-bezier(0.32, 0, 0.2, 1)' },
+        { strokeDashoffset: rest + 'px', offset: 1 }
+      ], { duration: 1170, delay: 90 + i * 180, fill: 'both' });
+      el._gpAnim = anim;
+      anim.onfinish = function () { el.style.strokeDashoffset = rest; try { anim.cancel(); } catch (e) {} };
+    });
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('gpToast');
+    if (!t) { t = document.createElement('div'); t.id = 'gpToast'; t.className = 'gp-toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); }); }
+    else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 안 됐어요 — 채팅에 직접 적어주세요'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function bind() {
+    host.querySelectorAll('.gp-tab').forEach(function (b) {
+      b.addEventListener('click', function () { state.acct = b.getAttribute('data-acct'); render(); });
+    });
+    host.querySelectorAll('.gp-chk').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-chk');
+        if (id.indexOf('cp:') === 0) { var k = 'kw:' + id.slice(3); state.coupas[k] = !state.coupas[k]; if (state.coupas[k]) state.sel[k] = true; }
+        else state.sel[id] = !state.sel[id];
+        render();
+      });
+    });
+    host.querySelectorAll('.gp-ringwrap').forEach(function (w) { w.addEventListener('click', boost); });
+    var go = document.getElementById('gpGo');
+    if (go) go.addEventListener('click', function () {
+      boost();
+      var d = HQ_GAUGES.accounts[state.acct];
+      var lines = [];
+      d.hot.forEach(function (h) { if (state.sel['hot:' + h.name]) lines.push('- ' + h.name + ' (지금 뜨는 것)'); });
+      if (d.weekly) d.weekly.keywords.forEach(function (k) {
+        if (state.sel['kw:' + k.name]) lines.push('- ' + k.name + ' (주간 검색량)' + (state.coupas['kw:' + k.name] ? ' · 쿠파스 포함 — 공정위 문구를 넣어 작성' : ''));
+      });
+      if (!lines.length) { toast('선택한 소재가 없어요 — 먼저 체크해주세요'); return; }
+      var text = '상황실 지시: ' + state.acct + ' 블로그 소재 ' + lines.length + '개 발행을 준비해줘.\n' + lines.join('\n');
+      copyText(text, function () {
+        toast('지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요');
+        window.open('https://muse.ai', '_blank');
+      });
+    });
+  }
+
+  render();
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { boost(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(host);
+  }
+})();
