@@ -1968,6 +1968,8 @@
         segs.join('') +
         '<circle class="as-flash" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 10) +
           '" fill="url(#asBurst_' + uid + ')" opacity="0"/>' +
+        '<circle class="as-flash-halo" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + (cfg.rOut + 36) +
+          '" fill="url(#asBurst_' + uid + ')" opacity="0"/>' +
         '<circle class="as-flash-ring" cx="' + cfg.cx + '" cy="' + cfg.cy + '" r="' + flashRingR +
           '" fill="none" stroke="#EAFDFF" stroke-width="2" opacity="0"/>' +
       '</g>';

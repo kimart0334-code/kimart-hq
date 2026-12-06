@@ -4351,9 +4351,10 @@ body.win-modal-open { overflow: hidden; }
 }
 
 /* 10칸 완충 플래시 — 꽉 차는 순간 코어 전체 + 링이 한 번 짠! (0.5초, 과하지 않게) */
-.as-flash, .as-flash-ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.as-flash, .as-flash-ring, .as-flash-halo { opacity: 0; transform-box: fill-box; transform-origin: center; }
 
 .arc-charge.is-flash .as-flash { animation: asFlashBurst 0.5s ease-out both; }
+.arc-charge.is-flash .as-flash-halo { animation: asFlashHalo 0.5s ease-out both; }
 .arc-charge.is-flash .as-flash-ring { animation: asFlashRing 0.5s ease-out both; }
 .arc-charge.is-flash .as-lit { animation: asFlashLit 0.5s ease-out both; }
 
@@ -4363,6 +4364,11 @@ body.win-modal-open { overflow: hidden; }
   62% { opacity: 0.26; }
   100% { opacity: 0; transform: scale(1.06); }
 }
+@keyframes asFlashHalo {
+  0% { opacity: 0; transform: scale(0.78); }
+  20% { opacity: 0.6; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
 @keyframes asFlashRing {
   0% { opacity: 0; stroke-width: 1.2; transform: scale(0.93); }
   20% { opacity: 0.92; stroke-width: 2.6; }
@@ -4370,7 +4376,7 @@ body.win-modal-open { overflow: hidden; }
 }
 @keyframes asFlashLit {
   0% { filter: brightness(1) drop-shadow(0 0 2.2px rgba(120, 244, 255, 0.95)); }
-  20% { filter: brightness(2.15) drop-shadow(0 0 9px rgba(210, 253, 255, 1)); }
+  20% { filter: brightness(2.35) drop-shadow(0 0 9px rgba(214, 253, 255, 1)); }
   100% { filter: brightness(1.05) drop-shadow(0 0 3.2px rgba(120, 244, 255, 0.95)); }
 }
 
@@ -4380,6 +4386,7 @@ body.win-modal-open { overflow: hidden; }
   .arc-charge.is-full .as-aura-glow,
   .arc-charge.is-full .as-aura-core { animation: none; }
   .arc-charge.is-flash .as-flash,
+  .arc-charge.is-flash .as-flash-halo,
   .arc-charge.is-flash .as-flash-ring,
   .arc-charge.is-flash .as-lit { animation: none; }
 }
