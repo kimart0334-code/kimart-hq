@@ -2275,7 +2275,7 @@
       listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(h.name) +
         '<span class="gp-tag">' + esc(h.tag) + '</span><span class="gp-tag' + (h.mood === '단발성' ? ' gold' : '') + '">' + h.mood + '</span></div>' +
         '<div class="gp-ksub">월 검색량 ' + h.vol + ' · ' + stars(h.stars) + '</div></div>' +
-        '<span class="gp-chks">' + chk(id, !!state.sel[id]) + '</span></div>';
+        '<span class="gp-chks">' + chk(id, !!state.sel[state.acct + '|' + id]) + '</span></div>';
     });
     listsHtml += '</div>';
 
@@ -2286,8 +2286,8 @@
       d.weekly.keywords.forEach(function (k) {
         var id = 'kw:' + k.name;
         var chks = '';
-        if (k.coupas) chks += chk('cp:' + k.name, !!state.coupas[id], true, '쿠파스');
-        chks += chk(id, !!state.sel[id], false, k.coupas ? '발행' : '');
+        if (k.coupas) chks += chk('cp:' + k.name, !!state.coupas[state.acct + '|' + id], true, '쿠파스');
+        chks += chk(id, !!state.sel[state.acct + '|' + id], false, k.coupas ? '발행' : '');
         listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(k.name) +
           (k.empty ? '<span class="gp-tag">빈집</span>' : '') +
           '<span class="gp-tag' + (k.mood === '단발성' ? ' gold' : '') + '">' + k.mood + '</span></div>' +
@@ -2296,8 +2296,8 @@
           '<span class="gp-chks">' + chks + '</span></div>';
       });
     }
-    var nSel = Object.keys(state.sel).filter(function (k) { return state.sel[k]; }).length;
-    var nCp = Object.keys(state.coupas).filter(function (k) { return state.coupas[k]; }).length;
+    var nSel = Object.keys(state.sel).filter(function (k) { return state.sel[k] && k.indexOf(state.acct + '|') === 0; }).length;
+    var nCp = Object.keys(state.coupas).filter(function (k) { return state.coupas[k] && k.indexOf(state.acct + '|') === 0; }).length;
     listsHtml += '<div class="gp-bar"><span class="gp-count">선택 ' + nSel + '개' +
       (nCp ? ' · 쿠파스 ' + nCp + '개는 공정위 문구 포함' : '') +
       '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 발행하기</button></div></div>';
@@ -2384,8 +2384,8 @@
     (listsHost || host).querySelectorAll('.gp-chk').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-chk');
-        if (id.indexOf('cp:') === 0) { var k = 'kw:' + id.slice(3); state.coupas[k] = !state.coupas[k]; if (state.coupas[k]) state.sel[k] = true; }
-        else state.sel[id] = !state.sel[id];
+        if (id.indexOf('cp:') === 0) { var k = state.acct + '|kw:' + id.slice(3); state.coupas[k] = !state.coupas[k]; if (state.coupas[k]) state.sel[k] = true; }
+        else { var pk = state.acct + '|' + id; state.sel[pk] = !state.sel[pk]; }
         render();
       });
     });
@@ -2429,9 +2429,9 @@
       boost();
       var d = HQ_GAUGES.accounts[state.acct];
       var lines = [];
-      d.hot.forEach(function (h) { if (state.sel['hot:' + h.name]) lines.push('- ' + h.name + ' (지금 뜨는 것)'); });
+      d.hot.forEach(function (h) { if (state.sel[state.acct + '|hot:' + h.name]) lines.push('- ' + h.name + ' (지금 뜨는 것)'); });
       if (d.weekly) d.weekly.keywords.forEach(function (k) {
-        if (state.sel['kw:' + k.name]) lines.push('- ' + k.name + ' (주간 검색량)' + (state.coupas['kw:' + k.name] ? ' · 쿠파스 포함 — 공정위 문구를 넣어 작성' : ''));
+        if (state.sel[state.acct + '|kw:' + k.name]) lines.push('- ' + k.name + ' (주간 검색량)' + (state.coupas[state.acct + '|kw:' + k.name] ? ' · 쿠파스 포함 — 공정위 문구를 넣어 작성' : ''));
       });
       if (!lines.length) { toast('선택한 소재가 없어요 — 먼저 체크해주세요'); return; }
       var text = '[상황실 발행주문] @뮤즈 ' + state.acct + ' 블로그 소재 ' + lines.length + '개 발행 준비해줘\n' + lines.join('\n');
