@@ -1179,9 +1179,9 @@
   }
 
   /* ---------- 자동차 계기판 시동 세리머니 (v171) ----------
-     열릴 때마다 3개 링이 동시에: 0 → 100% 500ms 쫙(왼쪽→오른쪽) / 70ms 피크 정지 /
-     실제 수치 자리로 450ms 복귀(오른쪽→왼쪽). 총 1,020ms, 모달이 뜬 뒤 90ms에 시동. */
-  const WS_IGN = { rise: 500, hold: 70, settle: 450, delay: 90 };
+     열릴 때마다 3개 링이 동시에: 0 → 100% 650ms 쫙(왼쪽→오른쪽) / 70ms 피크 정지 /
+     실제 수치 자리로 450ms 복귀(오른쪽→왼쪽). 총 1,170ms, 모달이 뜬 뒤 90ms에 시동. */
+  const WS_IGN = { rise: 650, hold: 70, settle: 450, delay: 90 }; /* v172: rise 500→650 */
   const WS_IGN_TOTAL = WS_IGN.rise + WS_IGN.hold + WS_IGN.settle;
 
   function wsSweep(hostSel) {
