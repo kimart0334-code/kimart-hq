@@ -817,7 +817,7 @@ const HQ_GAUGES = {
   updated: '2026-12-06',
   accounts: {
     '모카': {
-      visit: { value: 200, goal: 1000, posts: 45, neighbors: 71 },
+      visit: { value: 78, goal: 1000, posts: 45, neighbors: 71 },
       adpost: { value: 226, note: '오늘 수익 집계 전' },
       rank: { inCnt: 3, total: 7, ai: 1, home: 2 },
       hot: [
@@ -843,7 +843,7 @@ const HQ_GAUGES = {
       rank: null, hot: [], weekly: null
     },
     '호야': {
-      visit: { value: null, goal: 1000, posts: 15, neighbors: 39 },
+      visit: { value: null, goal: 1000, posts: 17, neighbors: 39 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [], weekly: null
     }
