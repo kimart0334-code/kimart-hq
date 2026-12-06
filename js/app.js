@@ -2403,8 +2403,7 @@
       var msg = '[상황실 새로고침] @뮤즈 ' + state.acct + ' 지금 뜨는 것 새로고침해줘';
       rf.disabled = true;
       rf.textContent = '신호 보내는 중…';
-      fetch(hookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: msg }) }).then(function (res) {
-        if (!res.ok) throw new Error('bad status');
+      fetch(hookUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'payload=' + encodeURIComponent(JSON.stringify({ text: msg })) }).then(function () {
         toast('신호 보냈어요 — 스캔이 끝나면 이 화면이 자동으로 바뀌어요');
         rf.textContent = '↻ 스캔 중…';
         rf.classList.add('is-scanning');
@@ -2452,8 +2451,7 @@
       go.disabled = true;
       var oldLbl = go.textContent;
       go.textContent = '신호 보내는 중…';
-      fetch(hookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }) }).then(function (res) {
-        if (!res.ok) throw new Error('bad status');
+      fetch(hookUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'payload=' + encodeURIComponent(JSON.stringify({ text: text })) }).then(function () {
         go.textContent = '주문 접수됨 · 준비 중';
         toast('발행 주문을 슬랙에 보냈어요 — 준비되면 알려드릴게요');
         setTimeout(function () { go.disabled = false; go.textContent = oldLbl; }, 4000);
