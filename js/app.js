@@ -2234,9 +2234,9 @@
   function stars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
-  function ring(frac, lab, num, cap, tone) {
+  function ring(frac, lab, num, cap, tone, extra) {
     var off = (C * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2);
-    return '<div class="gp-ringwrap tone-' + (tone || 'cyan') + '" role="button" aria-label="게이지 부스터">' +
+    return '<div class="gp-ringwrap tone-' + (tone || 'cyan') + '" role="button" aria-label="게이지 부스터"' + (extra || '') + '>' +
       '<svg viewBox="0 0 118 118" width="100%" height="100%">' +
       '<circle class="gp-track" cx="59" cy="59" r="50"></circle>' +
       '<circle class="gp-val ' + (tone || 'cyan') + '" cx="59" cy="59" r="50" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off + '" data-off="' + off + '"></circle></svg>' +
@@ -2265,7 +2265,7 @@
       '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30', 'cyan') +
         '<div class="gp-title">② 애드포스트 수익</div>' +
         '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
-      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald') +
+      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald', ' data-rank="1"') +
         '<div class="gp-title">③ 주간 발행 순위</div>' + tabs() +
         '<div class="gp-sub">' + (r ? 'AI 인용 ' + r.ai + '건 · 홈판 노출 ' + r.home + '건' : '집계 전') + '</div></div>' +
       '</div>';
@@ -2327,6 +2327,38 @@
     });
   }
 
+  function openRank() {
+    var old = document.getElementById('gpModal');
+    if (old) old.remove();
+    var d = HQ_GAUGES.accounts[state.acct];
+    var r = d.rank;
+    var rows = '';
+    if (!r || !r.posts || !r.posts.length) {
+      rows = '<div class="gp-empty">아직 집계 전이에요</div>';
+    } else {
+      var sorted = r.posts.slice().sort(function (x, y) {
+        var rx = x.rank == null ? 9999 : x.rank, ry = y.rank == null ? 9999 : y.rank;
+        return rx - ry;
+      });
+      rows = sorted.map(function (p) {
+        var badge = p.rank == null ? '<span class="gp-rk none">확인 전</span>'
+          : '<span class="gp-rk' + (p.rank <= 10 ? ' in' : '') + '">' + p.rank + '위</span>';
+        return '<div class="gp-rk-row">' + badge + '<div class="gp-rk-main"><div class="gp-rk-title">' +
+          esc(p.title) + '</div>' + (p.keyword ? '<div class="gp-rk-kw">검색어 · ' + esc(p.keyword) + '</div>' : '') + '</div></div>';
+      }).join('');
+    }
+    var m = document.createElement('div');
+    m.id = 'gpModal'; m.className = 'gp-modal';
+    m.innerHTML = '<div class="gp-modal-card"><div class="gp-modal-head"><div><div class="gp-modal-title">이번 주 발행 순위 · ' +
+      state.acct + '</div><div class="gp-modal-period">' + (r && r.period ? esc(r.period) : '') +
+      (r ? ' · 순위권 ' + r.inCnt + '/' + r.total : '') + '</div></div>' +
+      '<button type="button" class="gp-modal-x" aria-label="닫기">✕</button></div>' + rows +
+      '<div class="gp-modal-foot">순위권 = 블로그 검색 10위 이내 · 주간 점검 때 실측해 채워요</div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) { if (e.target === m) m.remove(); });
+    m.querySelector('.gp-modal-x').addEventListener('click', function () { m.remove(); });
+  }
+
   function toast(msg) {
     var t = document.getElementById('gpToast');
     if (!t) { t = document.createElement('div'); t.id = 'gpToast'; t.className = 'gp-toast'; document.body.appendChild(t); }
@@ -2357,7 +2389,7 @@
         render();
       });
     });
-    host.querySelectorAll('.gp-ringwrap').forEach(function (w) { w.addEventListener('click', boost); });
+    host.querySelectorAll('.gp-ringwrap').forEach(function (w) { w.addEventListener('click', function () { boost(); if (w.hasAttribute('data-rank')) openRank(); }); });
     var go = document.getElementById('gpGo');
     if (go) go.addEventListener('click', function () {
       boost();

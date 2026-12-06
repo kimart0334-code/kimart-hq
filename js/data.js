@@ -819,7 +819,7 @@ const HQ_GAUGES = {
     '모카': {
       visit: { value: 78, goal: 1000, posts: 45, neighbors: 71 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
-      rank: { inCnt: 3, total: 7, ai: 1, home: 2 },
+      rank: { inCnt: 3, total: 7, ai: 1, home: 2, period: '12월 1일(월) ~ 12월 6일(토)', posts: [] },
       hot: [
         { name: '답례품 검색 급상승', tag: '▲ 8→4위', mood: '지속 가능', vol: '101,300', stars: 4 },
         { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D-1', mood: '단발성', vol: '254,600', stars: 5 },
