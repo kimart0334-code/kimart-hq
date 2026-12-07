@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-07 공개 글 기준',
+    updated: '2026-12-08 공개 글 기준',
     blogs: [
-      { name: '모카', count: 50, today: 3, nbToday: 19, nbTotal: 90, approved: true },
-      { name: '호야', count: 19, today: 3, nbToday: 11, nbTotal: 50 },
+      { name: '모카', count: 50, today: 0, nbToday: 0, nbTotal: 90, approved: true },
+      { name: '호야', count: 19, today: 0, nbToday: 0, nbTotal: 50 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
@@ -71,7 +71,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-3(못산템 0/1) · 오늘 발행 6편·공개 109글 · 사업자 전환 심사중'
+    text: 'D-2(못산템 0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/7) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
