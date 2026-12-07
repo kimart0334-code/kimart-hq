@@ -18,7 +18,7 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-07 공개 글 기준',
     blogs: [
-      { name: '모카', count: 47, today: 0, nbToday: 0, nbTotal: 71, approved: true },
+      { name: '모카', count: 47, today: 0, nbToday: 19, nbTotal: 90, approved: true },
       { name: '호야', count: 17, today: 1, nbToday: 11, nbTotal: 50 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
@@ -71,11 +71,12 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-3(못산템 0/1) · 호야 세션 완료 (조립 2편 임시저장 · 이웃 11곳)'
+    text: 'D-3(못산템 0/1) · 모카·호야 세션 완료 (헬로키티 보완 · 이웃 모카 19곳·호야 11곳)'
   },
   todayTodos: {
     note: '오늘(12/7) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
     tasks: [
+      { text: '[뮤즈] 모카 헬로키티 글 보완 완료 (12/4 발행 글에 리유저블컵 2차 증정 문단 추가·수정 저장 · 보완 전 순위 두 검색어 모두 10위 밖) + 이웃 19곳 완료 (신청 17곳 · 부분 2곳) — 세션 종료 게이트 4항목 충족', done: true },
       { text: '[뮤즈] 호야 오늘 조립 2편 임시저장 (국가건강검진·비타민D) + 이웃 11곳 완료 (후보 17곳 중 기준 충족 11곳 · 부분 불가 4곳 사유 기록) — 세션 종료 게이트 4항목 충족', done: true },
       { text: '[원장님] 모카 삼진어묵 어묵탕 글 발행 + 문단형 긴급 수정 완료 (오늘 2편 · 전체 46개)', done: true },
       { text: '[뮤즈] [부업] 1탄 원고 완성 (AI 팀 체험단 1주일 기록 · 143건 신청 실측) · 2탄 아크원자로 편 구성 확정', done: true },
@@ -839,7 +840,7 @@ const HQ_GAUGES = {
   updated: '2026-12-07',
   accounts: {
     '모카': {
-      visit: { value: 23, goal: 1000, posts: 47, neighbors: 71 },
+      visit: { value: 23, goal: 1000, posts: 47, neighbors: 90 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -902,9 +903,10 @@ const HQ_GAUGES = {
    - state: run(작업 중) · wait(대기) · done(완료)
    ============================================================ */
 const HQ_LIVE = {
-  updated: '2026-12-07 10:50',
+  updated: '2026-12-07 12:57',
   stages: ['기획', '원고', '이미지', '조립', '임시저장'],
   jobs: [
+    { acct: '모카', title: '스타벅스 헬로키티 글 보완 (리유저블컵 2차)', stage: 4, pct: 100, state: 'done', note: '보완 문단 추가·수정 저장 완료 · 보완 전 순위 두 검색어 모두 10위 밖 · 이웃 19곳 완료 — 세션 종료 게이트 충족' },
     { acct: '호야', title: '국가건강검진 연말 마감', stage: 4, pct: 100, state: 'done', note: '임시저장 완료 (08:22) · 이웃 11곳까지 완료 — 세션 종료 게이트 충족' },
     { acct: '호야', title: '비타민D 수치', stage: 4, pct: 100, state: 'done', note: '임시저장 완료 (08:42) · 이웃 11곳까지 완료 — 세션 종료 게이트 충족' },
     { acct: '모카', title: '투썸 크리스마스 케이크', stage: 4, pct: 100, state: 'wait', note: '임시저장 완료 · 12월 7일 발행 대기' },
@@ -913,6 +915,8 @@ const HQ_LIVE = {
     { acct: '호야', title: '스킨 교체 + 방문자 위젯 켜기', stage: 0, pct: 5, state: 'wait', note: '승인 대기 중 (20:53 예정 시각 경과 · QR 로그인 승인 필요)' }
   ],
   log: [
+    { t: '12:55', msg: '모카 이웃 19곳 완료 (신청 17곳 · 부분 2곳) — 세션 종료 게이트 4항목 충족' },
+    { t: '12:00', msg: '모카 헬로키티 글 보완 완료 — 리유저블컵 2차 증정 문단 추가·수정 저장 (보완 전 순위 10위 밖)' },
     { t: '10:50', msg: '호야 이웃 11곳 완료 (후보 17곳 중 기준 충족 11곳) — 세션 종료 게이트 4항목 충족' },
     { t: '08:42', msg: '호야 비타민D 임시저장 완료' },
     { t: '08:22', msg: '호야 국가건강검진 임시저장 완료' },
