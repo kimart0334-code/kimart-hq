@@ -780,7 +780,7 @@
     return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + title +
       '」의 제목을 빈집 키워드 「' + binKw + '」를 앞머리에 넣어 실제로 교체해줘.' +
       (targetKw ? ' (현재 타겟 키워드: ' + targetKw + ')' : '') +
-      ' 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+      ' 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 제목 교체 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
   function kwCandCmd(c) {
     const kw = kwCleanKw(c.kw);
@@ -790,13 +790,13 @@
     if (c.how.indexOf('임시저장') !== -1 || c.how.indexOf('발행') !== -1) {
       return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 임시저장 글 「' + c.post +
         '」의 제목 앞머리에 빈집 키워드 「' + kw + '」가 제대로 들어가 있는지 확인하고 발행 전 검수까지 진행해줘. 세부: ' + c.how +
-        '. 발행은 하지 마 — 발행은 원장님만 해. 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+        '. 발행은 하지 마 — 발행은 원장님만 해. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
     }
     if (c.how.indexOf('제목') !== -1) {
       return kwTitleCmd(c.post, kwTargetKwOf(c.post), kw);
     }
     return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + c.post +
-      '」에 다음 작업을 실제로 진행해줘: ' + c.how + '. 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+      '」에 다음 작업을 실제로 진행해줘: ' + c.how + '. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
   function kwRowCmd(r) {
     if (!r.fix) return '';
@@ -805,7 +805,7 @@
     }
     return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + r.title +
       '」의 키워드 「' + r.fix.kw + '」 순위를 재측정하고 선점 유지·보완까지 실제로 진행해줘.' +
-      ' (현재 타겟 키워드: ' + r.kw + ') 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+      ' (현재 타겟 키워드: ' + r.kw + ') 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
   function kwBadge(v) {
     if (v === 'yes') return '<span class="chip ok">빈집 있음</span>';
@@ -834,6 +834,12 @@
 
     const upd = $('#kwUpdated');
     if (upd) upd.textContent = L.updated + ' · ' + L.source;
+
+    const queueEl = $('#kwQueue');
+    if (queueEl) {
+      queueEl.textContent = '⏳ 제목 교체 대기 큐 ' + (L.queueCount || 0) +
+        '건 — 세션이 없을 때 실행한 요청이 쌓이는 곳 (title-fix-queue.md)';
+    }
 
     const top = $('#kwTop');
     if (top) {

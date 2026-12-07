@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v240 · 키워드 장부 탭 신설 — 모카 전수 대조표 49편·빈집 후보 10개 (2026-12-07) */
-const CACHE = 'kimart-hq-v240';
+/* build rev: v241 · 키워드 장부 실행 버튼에 대기 큐 등록 흐름 추가 + 큐 건수 표시 (2026-12-07) */
+const CACHE = 'kimart-hq-v241';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=240',
-  './js/data.js?v=240',
-  './js/app.js?v=240',
-  './manifest.json?v=240',
-  './assets/jarvis_hologram.png?v=240',
-  './assets/icon-192.png?v=240',
-  './assets/icon-512.png?v=240',
-  './assets/apple-touch-icon.png?v=240',
-  './assets/favicon-32.png?v=240'
+  './css/styles.css?v=241',
+  './js/data.js?v=241',
+  './js/app.js?v=241',
+  './manifest.json?v=241',
+  './assets/jarvis_hologram.png?v=241',
+  './assets/icon-192.png?v=241',
+  './assets/icon-512.png?v=241',
+  './assets/apple-touch-icon.png?v=241',
+  './assets/favicon-32.png?v=241'
 ];
 
 self.addEventListener('install', (event) => {
