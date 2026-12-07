@@ -232,6 +232,9 @@
     sosToast('복사가 안 돼서 지시문을 화면에 띄웠어요 — 길게 눌러 복사해 주세요');
   }
 
+  // 게이지 소재 발행 등 다른 섹션에서도 복사 실패 시 같은 수동 복사 모달을 재사용할 수 있게 공개한다
+  window.hqShowCmdModal = sosShowCmdModal;
+
   function renderSos() {
     const el = $('#sosBar');
     if (!el) return;
@@ -2585,15 +2588,19 @@
     t.textContent = msg; t.classList.add('show');
     clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
-  function copyText(text, done) {
+  function copyText(text, done, fail) {
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); }); }
     else fallback();
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 안 됐어요 — 채팅에 직접 적어주세요'); }
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
+      if (ok) done();
+      else if (fail) fail();
+      else toast('복사가 안 됐어요 — 채팅에 직접 적어주세요');
     }
   }
 
@@ -2658,14 +2665,17 @@
       var hookUrl = null;
       try { hookUrl = localStorage.getItem('hqSignalWebhook'); } catch (e) {}
       if (!hookUrl) {
-        hookUrl = window.prompt('신호를 보낼 웹훅 주소를 한 번만 붙여넣어 주세요 (모카 공장에 넣어둔 주소와 같은 것)');
-        if (hookUrl) { try { localStorage.setItem('hqSignalWebhook', hookUrl.trim()); } catch (e) {} hookUrl = hookUrl.trim(); }
-      }
-      if (!hookUrl) {
-        copyText(text.replace('[상황실 발행주문] @뮤즈 ', '상황실 지시: '), function () {
-          toast('지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요');
-          window.open('https://muse.ai', '_blank');
+        // 웹훅이 저장 안 된 기기에서는 프롬프트로 막지 않고, 지시문 복사 + 뮤즈 채팅 열기로 자동 전환한다.
+        // 모바일에서 새 탭을 먼저 열면 클립보드 권한이 끊길 수 있어 복사를 먼저 시작하고 채팅을 연다.
+        var cmdText = text.replace('[상황실 발행주문] @뮤즈 ', '상황실 지시: ');
+        copyText(cmdText, function () {
+          toast('웹훅이 없어서 지시문을 복사했어요 — 채팅에 붙여넣으면 시작해요');
+        }, function () {
+          // 복사까지 실패하면 키워드 장부와 같은 수동 복사 모달로 지시문을 띄운다
+          if (window.hqShowCmdModal) window.hqShowCmdModal(cmdText);
+          else toast('복사가 안 됐어요 — 채팅에 직접 적어주세요');
         });
+        window.open('https://muse.ai', '_blank');
         return;
       }
       go.disabled = true;
