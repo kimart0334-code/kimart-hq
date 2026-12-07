@@ -1,6 +1,6 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
 /* build rev: v244 · 19:00 수치 갱신 — 모카 49편·오늘 2편·방문자 183, 호야 18편·오늘 2편·방문자 41, 지금 뜨는 것 태그 교정 (2026-12-07) */
-const CACHE = 'kimart-hq-v248';
+const CACHE = 'kimart-hq-v249';
 const SHELL = [
   './',
   './index.html',
