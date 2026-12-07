@@ -750,6 +750,161 @@
     }
   }
 
+  /* ---------- keyword ledger (키워드 장부 · 모카 전수 대조표) ---------- */
+  function kwEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+  function kwVol(v) {
+    if (v == null) return null;
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function kwCmdAttr(cmd) {
+    return cmd.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  }
+  function kwRunBtn(cmd) {
+    return '<button type="button" class="kw-run" data-owner="muse" data-wake="' + SOS_WAKE_MUSE +
+      '" data-cmd="' + kwCmdAttr(cmd) + '" aria-label="뮤즈 실행 지시 복사">▶ 뮤즈</button>';
+  }
+  function kwCleanKw(kw) {
+    return String(kw || '').replace(/\s*\([^)]*\)\s*$/, '');
+  }
+  function kwTargetKwOf(postTitle) {
+    if (typeof HQ_KEYWORD_LEDGER === 'undefined' || !postTitle) return '';
+    const row = HQ_KEYWORD_LEDGER.rows.find((r) => r.title === postTitle);
+    return row ? row.kw : '';
+  }
+  function kwTitleCmd(title, targetKw, binKw) {
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + title +
+      '」의 제목을 빈집 키워드 「' + binKw + '」를 앞머리에 넣어 실제로 교체해줘.' +
+      (targetKw ? ' (현재 타겟 키워드: ' + targetKw + ')' : '') +
+      ' 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+  }
+  function kwCandCmd(c) {
+    const kw = kwCleanKw(c.kw);
+    if (!c.post) {
+      return '상황실 지시: 빈집 키워드 「' + kw + '」로 모카 신규 글 기획안 만들어줘. ' + c.how + '.';
+    }
+    if (c.how.indexOf('임시저장') !== -1 || c.how.indexOf('발행') !== -1) {
+      return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 임시저장 글 「' + c.post +
+        '」의 제목 앞머리에 빈집 키워드 「' + kw + '」가 제대로 들어가 있는지 확인하고 발행 전 검수까지 진행해줘. 세부: ' + c.how +
+        '. 발행은 하지 마 — 발행은 원장님만 해. 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+    }
+    if (c.how.indexOf('제목') !== -1) {
+      return kwTitleCmd(c.post, kwTargetKwOf(c.post), kw);
+    }
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + c.post +
+      '」에 다음 작업을 실제로 진행해줘: ' + c.how + '. 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+  }
+  function kwRowCmd(r) {
+    if (!r.fix) return '';
+    if (r.fix.mode === 'title') {
+      return kwTitleCmd(r.title, r.kw, r.fix.kw);
+    }
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + r.title +
+      '」의 키워드 「' + r.fix.kw + '」 순위를 재측정하고 선점 유지·보완까지 실제로 진행해줘.' +
+      ' (현재 타겟 키워드: ' + r.kw + ') 세션이 없으면 로그인 필요하다고 먼저 알려줘.';
+  }
+  function kwBadge(v) {
+    if (v === 'yes') return '<span class="chip ok">빈집 있음</span>';
+    if (v === 'no') return '<span class="chip">없음</span>';
+    return '<span class="chip warn">판단 보류</span>';
+  }
+  function kwRowsHtml(list) {
+    return list.map((r) => {
+      const vol = kwVol(r.vol);
+      return '<tr>' +
+        '<td class="kw-td-title"><span class="kw-title">' + kwEsc(r.title) + '</span>' +
+        (r.rel ? '<span class="kw-rel">연관: ' + kwEsc(r.rel) + '</span>' : '') + '</td>' +
+        '<td class="kw-td-kw">' + kwEsc(r.kw) + '</td>' +
+        '<td class="kw-td-vol">' + (vol ? '<b>' + vol + '</b>' : '<span class="kw-unknown">미확인</span>') +
+        (r.volNote ? '<span class="kw-note">' + kwEsc(r.volNote) + '</span>' : '') + '</td>' +
+        '<td class="kw-td-rank">' + kwEsc(r.rank) + '</td>' +
+        '<td class="kw-td-v">' + kwBadge(r.v) +
+        (r.vn ? '<span class="kw-vn">' + kwEsc(r.vn) + '</span>' : '') +
+        (r.fix ? '<span class="kw-fix">' + kwRunBtn(kwRowCmd(r)) + '</span>' : '') +
+        '</td></tr>';
+    }).join('');
+  }
+  function renderKeywordLedger() {
+    if (typeof HQ_KEYWORD_LEDGER === 'undefined') return;
+    const L = HQ_KEYWORD_LEDGER;
+
+    const upd = $('#kwUpdated');
+    if (upd) upd.textContent = L.updated + ' · ' + L.source;
+
+    const top = $('#kwTop');
+    if (top) {
+      const confirmed = L.candidates.filter((c) => c.confirmed);
+      top.innerHTML = '<div class="kw-top-grid">' + confirmed.map((c) => {
+        const vol = kwVol(c.vol);
+        return '<div class="kw-top-card">' +
+          '<div class="kw-top-head"><span class="chip gold">★ 확정 빈집 ' + c.rank + '순위</span>' +
+          '<span class="kw-top-kw">' + kwEsc(c.kw) + '</span></div>' +
+          '<div class="kw-top-vol">월 검색량 <b>' + (vol || '미확인') + '</b>' + (c.volNote ? ' <span class="kw-note">' + kwEsc(c.volNote) + '</span>' : '') + '</div>' +
+          '<div class="kw-top-basis">' + kwEsc(c.basis) + '</div>' +
+          '<div class="kw-top-how">→ ' + kwEsc(c.how) + '</div>' +
+          '<div class="kw-top-act">' + kwRunBtn(kwCandCmd(c)) + '</div>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
+    const cand = $('#kwCand');
+    if (cand) {
+      const rest = L.candidates.filter((c) => !c.confirmed);
+      cand.innerHTML = '<div class="kw-cand-head">빈집 후보 (우선순위 순)</div>' + rest.map((c) => {
+        const vol = kwVol(c.vol);
+        return '<div class="kw-cand-row">' +
+          '<span class="kw-cand-rank">' + c.rank + '</span>' +
+          '<span class="kw-cand-main"><span class="kw-cand-kw">' + kwEsc(c.kw) + '</span>' +
+          '<span class="kw-cand-vol">월 ' + (vol || '미확인') + (c.volNote ? ' (' + kwEsc(c.volNote) + ')' : '') + '</span>' +
+          '<span class="kw-cand-how">' + kwEsc(c.how) + '</span></span>' +
+          kwRunBtn(kwCandCmd(c)) +
+          '</div>';
+      }).join('');
+    }
+
+    const body = $('#kwBody');
+    if (body) {
+      body.innerHTML = '<div class="kw-table-wrap"><table class="kw-table"><thead><tr>' +
+        '<th>제목</th><th>타겟 키워드</th><th>월 검색량</th><th>순위</th><th>빈집 판정</th>' +
+        '</tr></thead><tbody id="kwTbody">' + kwRowsHtml(L.rows) + '</tbody></table></div>';
+    }
+
+    const cnt = $('#kwCount');
+    if (cnt) cnt.textContent = '총 ' + L.rows.length + '편';
+
+    const notes = $('#kwNotes');
+    if (notes && L.notes) {
+      notes.innerHTML = L.notes.map((n) => '<div>· ' + kwEsc(n) + '</div>').join('');
+    }
+
+    const view = document.getElementById('view-kw');
+    if (view && !view.dataset.kwBound) {
+      view.dataset.kwBound = '1';
+      view.addEventListener('click', (ev) => {
+        const btn = ev.target.closest ? ev.target.closest('.kw-run') : null;
+        if (!btn) return;
+        const wake = btn.getAttribute('data-wake');
+        if (wake) window.open(wake, '_blank');
+        sosCopy(btn.getAttribute('data-cmd'), btn);
+      });
+      const search = document.getElementById('kwSearch');
+      if (search) {
+        search.addEventListener('input', () => {
+          const q = search.value.trim().toLowerCase();
+          const list = !q ? L.rows : L.rows.filter((r) =>
+            (r.title + ' ' + r.kw + ' ' + (r.rel || '')).toLowerCase().indexOf(q) !== -1);
+          const tb = document.getElementById('kwTbody');
+          if (tb) tb.innerHTML = kwRowsHtml(list);
+          if (cnt) cnt.textContent = '총 ' + L.rows.length + '편 중 ' + list.length + '편';
+        });
+      }
+    }
+  }
+
   /* ---------- detail sheet ---------- */
   let sheetOpen = false;
   let lastFocus = null;
@@ -1799,6 +1954,7 @@
     if (name === 'schedule') renderSchedule();
     if (name === 'exp') renderExperience();
     if (name === 'it') renderIT();
+    if (name === 'kw') renderKeywordLedger();
   }
 
   /* ---------- PWA ---------- */
@@ -2190,7 +2346,7 @@
 
     // manifest shortcuts (#schedule / #exp / #it)
     const hash = (location.hash || '').replace('#', '');
-    if (hash === 'schedule' || hash === 'exp' || hash === 'it') switchView(hash);
+    if (hash === 'schedule' || hash === 'exp' || hash === 'it' || hash === 'kw') switchView(hash);
 
     const todoBtn = $('#todayTodoBtn');
     if (todoBtn) {
