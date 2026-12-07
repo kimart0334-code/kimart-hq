@@ -18,8 +18,8 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-07 공개 글 기준',
     blogs: [
-      { name: '모카', count: 47, today: 0, nbToday: 19, nbTotal: 90, approved: true },
-      { name: '호야', count: 17, today: 1, nbToday: 11, nbTotal: 50 },
+      { name: '모카', count: 49, today: 2, nbToday: 19, nbTotal: 90, approved: true },
+      { name: '호야', count: 18, today: 2, nbToday: 11, nbTotal: 50 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
@@ -840,7 +840,7 @@ const HQ_GAUGES = {
   updated: '2026-12-07',
   accounts: {
     '모카': {
-      visit: { value: 23, goal: 1000, posts: 47, neighbors: 90 },
+      visit: { value: 183, goal: 1000, posts: 49, neighbors: 90 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -862,8 +862,8 @@ const HQ_GAUGES = {
       hot: [
         { name: '최자 해장 와퍼', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '스키틀즈 클라우즈', tag: '오늘 출시', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '메가MGC 깨먹 케이크 세트', tag: 'D-1', mood: '단발성', vol: '80 (출시 전)', stars: 2 },
-        { name: '세븐일레븐 덮픽한돈제육덮밥', tag: 'D-1', mood: '지속 가능', vol: '확인 중', stars: 3 }
+        { name: '메가MGC 깨먹 케이크 세트', tag: '12/9 매장 판매', mood: '단발성', vol: '80 (출시 전)', stars: 2 },
+        { name: '세븐일레븐 덮픽한돈제육덮밥', tag: '12/9 출시', mood: '지속 가능', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -882,7 +882,7 @@ const HQ_GAUGES = {
       rank: null, hot: [], weekly: null
     },
     '호야': {
-      visit: { value: 34, goal: 1000, posts: 16, neighbors: 39 },
+      visit: { value: 41, goal: 1000, posts: 18, neighbors: 39 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
