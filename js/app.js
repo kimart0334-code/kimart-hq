@@ -164,35 +164,72 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  function sosCopy(text, btn) {
+  function sosCopy(text, btn, opts) {
+    opts = opts || {};
     const isPickle = btn && btn.getAttribute('data-owner') === 'pickle';
     const done = () => {
-      sosToast(isPickle
+      sosToast(opts.doneMsg || (isPickle
         ? '피클 지시문 복사 + 슬랙 채널을 열었어요 — 거기에 붙여넣으면 피클이 받아요'
-        : '지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요');
+        : '지시문 복사 + 뮤즈 채팅을 열었어요 — 붙여넣으면 바로 시작해요'));
       if (btn) {
         const old = btn.textContent;
         btn.textContent = '✓';
         setTimeout(() => { btn.textContent = old; }, 1600);
       }
     };
+    const fail = () => {
+      // 자동 복사가 끝내 실패하면 지시문 전체를 모달로 띄워 길게 눌러 복사할 수 있게 한다 (opts.manual 지정 시)
+      if (opts.manual) sosShowCmdModal(text);
+      else sosToast('복사가 안 됐어요 — 채팅에 직접 적어주세요');
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => sosFallbackCopy(text, done));
+      navigator.clipboard.writeText(text).then(done).catch(() => sosFallbackCopy(text, done, fail));
     } else {
-      sosFallbackCopy(text, done);
+      sosFallbackCopy(text, done, fail);
     }
   }
 
-  function sosFallbackCopy(text, done) {
+  function sosFallbackCopy(text, done, fail) {
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); done(); }
-    catch (e) { sosToast('복사가 안 됐어요 — 채팅에 직접 적어주세요'); }
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
+    if (ok) done();
+    else if (fail) fail();
+    else sosToast('복사가 안 됐어요 — 채팅에 직접 적어주세요');
+  }
+
+  function sosShowCmdModal(text) {
+    let m = document.getElementById('cmdModal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'cmdModal';
+      m.className = 'cmd-modal';
+      m.innerHTML =
+        '<div class="cmd-modal-panel">' +
+        '<div class="cmd-modal-title">복사가 자동으로 안 됐어요</div>' +
+        '<div class="cmd-modal-desc">아래 지시문을 길게 눌러 전체 복사한 뒤, 뮤즈 채팅에 붙여넣어 주세요.</div>' +
+        '<textarea class="cmd-modal-text" readonly aria-label="실행 지시문"></textarea>' +
+        '<button type="button" class="cmd-modal-close">닫기</button>' +
+        '</div>';
+      document.body.appendChild(m);
+      m.addEventListener('click', (ev) => {
+        if (ev.target === m || (ev.target && ev.target.classList && ev.target.classList.contains('cmd-modal-close'))) {
+          m.classList.remove('show');
+        }
+      });
+      const ta0 = m.querySelector('.cmd-modal-text');
+      if (ta0) ta0.addEventListener('click', () => { ta0.select(); });
+    }
+    const ta = m.querySelector('.cmd-modal-text');
+    if (ta) ta.value = text;
+    m.classList.add('show');
+    sosToast('복사가 안 돼서 지시문을 화면에 띄웠어요 — 길게 눌러 복사해 주세요');
   }
 
   function renderSos() {
@@ -776,7 +813,18 @@
     const row = HQ_KEYWORD_LEDGER.rows.find((r) => r.title === postTitle);
     return row ? row.kw : '';
   }
-  function kwTitleCmd(title, targetKw, binKw) {
+  function kwJosaIga(word) {
+    const ch = String(word || '').charAt(String(word || '').length - 1);
+    const code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return '가';
+    return (code - 0xAC00) % 28 === 0 ? '가' : '이';
+  }
+  function kwTitleCmd(title, targetKw, binKw, newTitle) {
+    if (newTitle) {
+      return '모카 블로그 글 「' + title + '」의 제목을 「' + newTitle + '」으로 교체해줘.' +
+        ' 첫 문단에 \'' + binKw + '\'' + kwJosaIga(binKw) + ' 없으면 자연스럽게 넣어 다듬어줘.' +
+        ' 발행은 하지 말고 수정 저장까지만. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
+    }
     return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + title +
       '」의 제목을 빈집 키워드 「' + binKw + '」를 앞머리에 넣어 실제로 교체해줘.' +
       (targetKw ? ' (현재 타겟 키워드: ' + targetKw + ')' : '') +
@@ -793,7 +841,7 @@
         '. 발행은 하지 마 — 발행은 원장님만 해. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
     }
     if (c.how.indexOf('제목') !== -1) {
-      return kwTitleCmd(c.post, kwTargetKwOf(c.post), kw);
+      return kwTitleCmd(c.post, kwTargetKwOf(c.post), c.fixKw || kw, c.newTitle);
     }
     return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + c.post +
       '」에 다음 작업을 실제로 진행해줘: ' + c.how + '. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
@@ -801,7 +849,7 @@
   function kwRowCmd(r) {
     if (!r.fix) return '';
     if (r.fix.mode === 'title') {
-      return kwTitleCmd(r.title, r.kw, r.fix.kw);
+      return kwTitleCmd(r.title, r.kw, r.fix.kw, r.fix.newTitle);
     }
     return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + r.title +
       '」의 키워드 「' + r.fix.kw + '」 순위를 재측정하고 선점 유지·보완까지 실제로 진행해줘.' +
@@ -824,7 +872,9 @@
         '<td class="kw-td-rank">' + (String(r.rank).indexOf('미확인') === 0 ? '<span class="kw-unknown">' + kwEsc(r.rank) + '</span>' : kwEsc(r.rank)) + '</td>' +
         '<td class="kw-td-v">' + kwBadge(r.v) +
         (r.vn ? '<span class="kw-vn">' + kwEsc(r.vn) + '</span>' : '') +
-        (r.fix ? '<span class="kw-fix">' + kwRunBtn(kwRowCmd(r)) + '</span>' : '') +
+        (r.fix ? '<span class="kw-fix">' +
+        (r.fix.newTitle ? '<span class="kw-fix-change">기존: ' + kwEsc(r.title) + ' → 변경: <b class="kw-new-title">' + kwEsc(r.fix.newTitle) + '</b></span>' : '') +
+        kwRunBtn(kwRowCmd(r)) + '</span>' : '') +
         '</td></tr>';
     }).join('');
   }
@@ -852,6 +902,7 @@
           '<div class="kw-top-vol">월 검색량 <b>' + (vol || '미확인') + '</b>' + (c.volNote ? ' <span class="kw-note">' + kwEsc(c.volNote) + '</span>' : '') + '</div>' +
           '<div class="kw-top-basis">' + kwEsc(c.basis) + '</div>' +
           '<div class="kw-top-how">→ ' + kwEsc(c.how) + '</div>' +
+          (c.post && c.newTitle ? '<div class="kw-top-fix"><span class="kw-fix-old">기존: ' + kwEsc(c.post) + '</span><span class="kw-fix-new">변경: <b>' + kwEsc(c.newTitle) + '</b></span></div>' : '') +
           '<div class="kw-top-act">' + kwRunBtn(kwCandCmd(c)) + '</div>' +
           '</div>';
       }).join('') + '</div>';
@@ -866,7 +917,9 @@
           '<span class="kw-cand-rank">' + c.rank + '</span>' +
           '<span class="kw-cand-main"><span class="kw-cand-kw">' + kwEsc(c.kw) + '</span>' +
           '<span class="kw-cand-vol">월 ' + (vol || '미확인') + (c.volNote ? ' (' + kwEsc(c.volNote) + ')' : '') + '</span>' +
-          '<span class="kw-cand-how">' + kwEsc(c.how) + '</span></span>' +
+          '<span class="kw-cand-how">' + kwEsc(c.how) + '</span>' +
+          (c.post && c.newTitle ? '<span class="kw-cand-fix">기존: ' + kwEsc(c.post) + ' → 변경: <b class="kw-new-title">' + kwEsc(c.newTitle) + '</b></span>' : '') +
+          '</span>' +
           kwRunBtn(kwCandCmd(c)) +
           '</div>';
       }).join('');
@@ -894,8 +947,9 @@
         const btn = ev.target.closest ? ev.target.closest('.kw-run') : null;
         if (!btn) return;
         const wake = btn.getAttribute('data-wake');
+        // 모바일에서 새 탭을 먼저 열면 클립보드 권한이 끊겨 복사가 실패하는 경우가 있어, 복사를 먼저 시작하고 채팅을 연다
+        sosCopy(btn.getAttribute('data-cmd'), btn, { manual: true, doneMsg: '지시문이 복사됐어요 — 채팅에 붙여넣어 주세요' });
         if (wake) window.open(wake, '_blank');
-        sosCopy(btn.getAttribute('data-cmd'), btn);
       });
       const search = document.getElementById('kwSearch');
       if (search) {

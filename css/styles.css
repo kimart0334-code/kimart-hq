@@ -4978,3 +4978,42 @@ body.win-modal-open { overflow: hidden; }
 
 /* 5. '미확인' 반복 완화 — 더 작고 옅게 눌러 실제 수치가 먼저 보이게 */
 .kw-unknown { font-size: 10.5px; color: rgba(138, 163, 186, 0.55); letter-spacing: 0.02em; }
+
+/* ---------------- 키워드 장부 지시문 구체화 (v243) ---------------- */
+/* 기존 제목 → 새 제목 표시: 새 제목은 시안 강조 */
+.kw-new-title { color: #6EE7FF; }
+.kw-top-fix { margin-top: 8px; font-size: 12px; line-height: 1.55; word-break: keep-all; }
+.kw-top-fix .kw-fix-old { display: block; color: var(--muted); }
+.kw-top-fix .kw-fix-new { display: block; margin-top: 2px; color: var(--text); }
+.kw-top-fix .kw-fix-new b { color: #6EE7FF; font-weight: 800; }
+.kw-cand-fix { font-size: 11.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.kw-cand-fix .kw-new-title { font-weight: 700; }
+.kw-fix-change { display: block; margin-bottom: 6px; font-size: 11px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.kw-fix-change .kw-new-title { font-weight: 700; }
+
+/* 복사 실패 시 지시문 수동 복사 모달 — 길게 눌러 복사할 수 있게 전체를 띄움 */
+.cmd-modal {
+  position: fixed; inset: 0; z-index: 9999; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(2, 8, 16, 0.78); padding: 18px;
+}
+.cmd-modal.show { display: flex; }
+.cmd-modal-panel {
+  width: 100%; max-width: 520px;
+  background: #0B1B2E; border: 1.5px solid rgba(34, 211, 238, 0.55); border-radius: 14px;
+  padding: 18px; box-shadow: 0 0 30px rgba(34, 211, 238, 0.25);
+}
+.cmd-modal-title { font-size: 15px; font-weight: 800; color: var(--text); }
+.cmd-modal-desc { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.cmd-modal-text {
+  width: 100%; height: 150px; margin-top: 12px; padding: 10px;
+  border-radius: 10px; border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(4, 18, 27, 0.85); color: #D9F7FF;
+  font-size: 12.5px; line-height: 1.55; resize: none;
+  -webkit-user-select: all; user-select: all;
+}
+.cmd-modal-close {
+  margin-top: 12px; width: 100%; height: 40px; border: none; border-radius: 10px;
+  background: linear-gradient(180deg, #8FEEFF, #22D3EE 55%, #0DA8CC);
+  color: #04121B; font-size: 13.5px; font-weight: 800;
+}
