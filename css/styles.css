@@ -4920,3 +4920,61 @@ body.win-modal-open { overflow: hidden; }
 .kw-notes { margin-top: 12px; font-size: 11px; line-height: 1.6; color: var(--muted-2); }
 
 .kw-queue-line { margin-top: 12px; font-size: 11.5px; color: var(--muted-2); }
+
+/* ---------------- 키워드 장부 디자인 다듬기 (v242) ---------------- */
+/* 하단 고정 탭바가 표 마지막 행을 가리지 않게 장부 뷰 하단 여백 확보 */
+#view-kw { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+
+/* 섹션 제목에 상단 홀로그램결과 같은 시안 글로우 */
+#view-kw .hud-label { color: #C9FBFF; text-shadow: 0 0 12px rgba(34, 211, 238, 0.38); }
+
+/* 1. 실행 버튼 — 채워진 시안 그라데이션 + 어두운 글자 + 은은한 글로우 */
+.kw-run {
+  min-width: 62px;
+  height: 26px;
+  background: linear-gradient(180deg, #8FEEFF, #22D3EE 55%, #0DA8CC);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #04121B;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 0 12px;
+}
+/* 확정 빈집 1·2순위 카드 버튼 — 더 크고 금색 포인트로 위계 부여 */
+.kw-top-card .kw-run {
+  min-width: 88px;
+  height: 32px;
+  background: linear-gradient(180deg, #FFEDB8, #FFC861 55%, #E8A83B);
+  box-shadow: 0 0 18px rgba(255, 200, 97, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #2A1A00;
+  font-size: 12.5px;
+  padding: 0 16px;
+}
+/* 표 내부 행의 중복 버튼 — 고스트로 톤을 낮춰 상단 후보 버튼과 구분 */
+.kw-table .kw-run {
+  min-width: 52px;
+  height: 22px;
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 9px;
+}
+
+/* 6. 확정 카드 vs 후보 리스트 위계 — 확정 카드는 한 단계 밝고 굵게 + 시안 글로우 */
+.kw-top-card {
+  border: 1.5px solid rgba(255, 200, 97, 0.8);
+  background: linear-gradient(160deg, rgba(233, 196, 107, 0.22), rgba(35, 50, 80, 0.8));
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.20), 0 0 16px rgba(255, 200, 97, 0.14), inset 0 0 18px rgba(233, 196, 107, 0.07);
+}
+.kw-cand-row { background: rgba(8, 16, 30, 0.38); }
+
+/* 2. 전수 대조표 — 지브라 줄무늬 + 행 호버 강조 + 숫자 열 우측 정렬 */
+.kw-table tbody tr:nth-child(even) { background: rgba(94, 160, 190, 0.055); }
+.kw-table tbody tr:hover { background: rgba(34, 211, 238, 0.10); }
+.kw-table th:nth-child(3), .kw-table th:nth-child(4) { text-align: right; }
+.kw-td-vol, .kw-td-rank { text-align: right; }
+
+/* 5. '미확인' 반복 완화 — 더 작고 옅게 눌러 실제 수치가 먼저 보이게 */
+.kw-unknown { font-size: 10.5px; color: rgba(138, 163, 186, 0.55); letter-spacing: 0.02em; }

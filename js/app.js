@@ -821,7 +821,7 @@
         '<td class="kw-td-kw">' + kwEsc(r.kw) + '</td>' +
         '<td class="kw-td-vol">' + (vol ? '<b>' + vol + '</b>' : '<span class="kw-unknown">미확인</span>') +
         (r.volNote ? '<span class="kw-note">' + kwEsc(r.volNote) + '</span>' : '') + '</td>' +
-        '<td class="kw-td-rank">' + kwEsc(r.rank) + '</td>' +
+        '<td class="kw-td-rank">' + (String(r.rank).indexOf('미확인') === 0 ? '<span class="kw-unknown">' + kwEsc(r.rank) + '</span>' : kwEsc(r.rank)) + '</td>' +
         '<td class="kw-td-v">' + kwBadge(r.v) +
         (r.vn ? '<span class="kw-vn">' + kwEsc(r.vn) + '</span>' : '') +
         (r.fix ? '<span class="kw-fix">' + kwRunBtn(kwRowCmd(r)) + '</span>' : '') +
