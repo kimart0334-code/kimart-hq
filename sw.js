@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v253 · 12/8 점심 핫이슈 체크 — GS25 딸기 디저트 추가 · 방문자 모카 76·호야 24 */
-const CACHE = 'kimart-hq-v253';
+/* build rev: v254 · 12/8 호야 5편 임시저장·이웃 20곳 반영 */
+const CACHE = 'kimart-hq-v254';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=253',
-  './js/data.js?v=253',
-  './js/app.js?v=253',
-  './manifest.json?v=253',
-  './assets/jarvis_hologram.png?v=253',
-  './assets/icon-192.png?v=253',
-  './assets/icon-512.png?v=253',
-  './assets/apple-touch-icon.png?v=253',
-  './assets/favicon-32.png?v=253'
+  './css/styles.css?v=254',
+  './js/data.js?v=254',
+  './js/app.js?v=254',
+  './manifest.json?v=254',
+  './assets/jarvis_hologram.png?v=254',
+  './assets/icon-192.png?v=254',
+  './assets/icon-512.png?v=254',
+  './assets/apple-touch-icon.png?v=254',
+  './assets/favicon-32.png?v=254'
 ];
 
 self.addEventListener('install', (event) => {
