@@ -18,8 +18,8 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-08 공개 글 기준',
     blogs: [
-      { name: '모카', count: 51, today: 1, nbToday: 0, nbTotal: 90, approved: true },
-      { name: '호야', count: 19, today: 0, nbToday: 20, nbTotal: 70 },
+      { name: '모카', count: 52, today: 2, nbToday: 0, nbTotal: 90, approved: true },
+      { name: '호야', count: 20, today: 1, nbToday: 20, nbTotal: 70 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
@@ -887,7 +887,7 @@ const HQ_GAUGES = {
   updated: '2026-12-08',
   accounts: {
     '모카': {
-      visit: { value: 76, goal: 1000, posts: 51, neighbors: 90 },
+      visit: { value: 150, goal: 1000, posts: 52, neighbors: 90 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -913,7 +913,8 @@ const HQ_GAUGES = {
         { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '메가MGC 깨먹 케이크 세트', tag: 'D-1', mood: '단발성', vol: '80 (출시 전)', stars: 2 },
         { name: '세븐일레븐 덮픽한돈제육덮밥', tag: 'D-1', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 헬로키티 하트 티라미수 2종', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '세븐일레븐 헬로키티 하트 티라미수 2종', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '빽다방 씨앗호떡·계란빵 2종', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 2 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -927,16 +928,16 @@ const HQ_GAUGES = {
       }
     },
     '테디': {
-      visit: { value: null, goal: 1000, posts: 40, neighbors: 46 },
+      visit: { value: 8, goal: 1000, posts: 40, neighbors: 46 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [], weekly: null
     },
     '호야': {
-      visit: { value: 24, goal: 1000, posts: 19, neighbors: 50 },
+      visit: { value: 47, goal: 1000, posts: 20, neighbors: 50 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
-        { name: '국가건강검진 연말 마감', tag: 'D-22', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '국가건강검진 연말 마감', tag: 'D-23', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
         { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 }
@@ -953,7 +954,7 @@ const HQ_GAUGES = {
    - state: run(작업 중) · wait(대기) · done(완료)
    ============================================================ */
 const HQ_LIVE = {
-  updated: '2026-12-08 15:10',
+  updated: '2026-12-08 19:03',
   stages: ['기획', '원고', '이미지', '조립', '임시저장'],
   jobs: [
     { acct: '모카', title: '스타벅스 헬로키티 글 보완 (리유저블컵 2차)', stage: 4, pct: 100, state: 'done', note: '보완 문단 추가·수정 저장 완료 · 보완 전 순위 두 검색어 모두 10위 밖 · 이웃 19곳 완료 — 세션 종료 게이트 충족' },
@@ -971,6 +972,7 @@ const HQ_LIVE = {
     { acct: '호야', title: '스킨 교체 + 방문자 위젯 켜기', stage: 0, pct: 5, state: 'wait', note: '승인 대기 중 (20:53 예정 시각 경과 · QR 로그인 승인 필요)' }
   ],
   log: [
+    { t: '19:03', msg: '수치 갱신 완료 — 모카 52편·오늘 2편·방문자 150, 호야 20편·오늘 1편·방문자 47, 테디 40편·방문자 8' },
     { t: '15:10', msg: '호야 이웃 20곳 완료 (우루사·슈우슈우·알로하 서로이웃 성립) — 세션 종료 게이트 충족' },
     { t: '15:10', msg: '호야 원고 5편 임시저장 완료 (TSH 갑상선·A형B형독감·타미플루·간수치 감마지티피·독감검사 음성)' },
     { t: '22:00', msg: '하루 마무리 점검 완료 — 오늘 발행 6편 · 공개 109글 (모카 50·호야 19·테디 40)' },
