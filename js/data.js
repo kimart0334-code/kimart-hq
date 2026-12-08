@@ -919,14 +919,16 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: 'GS25 딸기 디저트(복심이 샌드위치 등)', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '최자 해장 와퍼', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '스키틀즈 클라우즈', tag: 'D+1', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '메가MGC 깨먹 케이크 세트', tag: 'D-1', mood: '단발성', vol: '80 (출시 전)', stars: 2 },
-        { name: '세븐일레븐 덮픽한돈제육덮밥', tag: 'D-1', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 헬로키티 하트 티라미수 2종', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '빽다방 씨앗호떡·계란빵 2종', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 2 }
+        { name: 'GS25 딸기 디저트(복심이 샌드위치 등)', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '최자 해장 와퍼', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '스키틀즈 클라우즈', tag: 'D+2', mood: '지속 가능', vol: '확인 중', stars: 3 },
+        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '메가MGC 깨먹 케이크 세트', tag: 'D-day', mood: '단발성', vol: '80 (출시 전)', stars: 2 },
+        { name: '세븐일레븐 덮픽한돈제육덮밥', tag: 'D-day', mood: '지속 가능', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 헬로키티 하트 티라미수 2종', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 수제쫀득감자볼·감자모짜치즈스틱', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 2 },
+        { name: '세븐일레븐 오하요 저지우유푸딩 카페라떼', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '빽다방 씨앗호떡·계란빵 2종', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 2 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
