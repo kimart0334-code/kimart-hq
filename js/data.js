@@ -885,7 +885,7 @@ const HQ_GAUGES = {
   updated: '2026-12-08',
   accounts: {
     '모카': {
-      visit: { value: 28, goal: 1000, posts: 51, neighbors: 90 },
+      visit: { value: 76, goal: 1000, posts: 51, neighbors: 90 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -905,6 +905,7 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: 'GS25 딸기 디저트(복심이 샌드위치 등)', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '최자 해장 와퍼', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '스키틀즈 클라우즈', tag: 'D+1', mood: '지속 가능', vol: '확인 중', stars: 3 },
         { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -929,11 +930,11 @@ const HQ_GAUGES = {
       rank: null, hot: [], weekly: null
     },
     '호야': {
-      visit: { value: 7, goal: 1000, posts: 19, neighbors: 50 },
+      visit: { value: 24, goal: 1000, posts: 19, neighbors: 50 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
-        { name: '국가건강검진 연말 마감', tag: 'D-23', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '국가건강검진 연말 마감', tag: 'D-22', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
         { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 }
