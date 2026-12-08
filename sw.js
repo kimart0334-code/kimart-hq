@@ -1,6 +1,6 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v251 · 12/7 핫딜헌터 20건 반영 · 재제출 2건 사후 확인 (12/8) */
-const CACHE = 'kimart-hq-v251';
+/* build rev: v252 · 12/8 오전 집중 모드 설문·퀴즈 4건 반영 (누적 185건) */
+const CACHE = 'kimart-hq-v252';
 const SHELL = [
   './',
   './index.html',
