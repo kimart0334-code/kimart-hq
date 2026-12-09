@@ -896,7 +896,7 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-09 06:00 실측',
+  updated: '2026-12-09 13:00 실측',
   accounts: {
     '모카': {
       visit: { value: 18, goal: 1000, posts: 52, neighbors: 90 },
@@ -919,6 +919,8 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: 'GS25 에드워드 리 간편식 2종', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 헬로키티 크리스마스 굿즈 4종', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'GS25 딸기 디저트(복심이 샌드위치 등)', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '최자 해장 와퍼', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '스키틀즈 클라우즈', tag: 'D+2', mood: '지속 가능', vol: '확인 중', stars: 3 },
