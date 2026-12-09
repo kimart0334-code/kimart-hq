@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-09 22:00 실측 기준',
+    updated: '2026-12-10 공개 글 기준',
     blogs: [
-      { name: '모카', count: 55, today: 3, nbToday: 12, nbTotal: 90, approved: true },
-      { name: '호야', count: 22, today: 2, nbToday: 0, nbTotal: 70 },
+      { name: '모카', count: 55, today: 0, nbToday: 0, nbTotal: 90, approved: true },
+      { name: '호야', count: 22, today: 0, nbToday: 0, nbTotal: 70 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 46 }
     ]
   },
@@ -72,7 +72,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: 'D-1(못산템 0/1) · 오늘 발행 5편 · 던킨 발행 대기'
+    text: 'D-0(못산템 0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/9) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다.',
