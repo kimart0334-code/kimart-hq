@@ -16,9 +16,9 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-10 19:00 공개 글 기준',
+    updated: '2026-12-11 공개 글 기준',
     blogs: [
-      { name: '모카', count: 57, today: 2, nbToday: 0, nbTotal: 172, approved: true },
+      { name: '모카', count: 57, today: 0, nbToday: 0, nbTotal: 172, approved: true },
       { name: '호야', count: 23, today: 0, nbToday: 0, nbTotal: 89 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 69 }
     ]
@@ -73,7 +73,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: '🟡 주의 · 못산템 12/10 마감 0/1(판매 없음) · 농할 v3 G-BLOG 35/43(형식 6개 수정 → 22:40 임시저장) · 블로그 임시저장 전 PASS 필수 · AI모델 #1 앤커 각도시트 5장 검수 대기(#1-B 선행분 완료) · 틱톡 12/12(토) 10:17까지 정지'
+    text: 'D+1(0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/10) 원장님 직접 발행·세팅 몫과 요원 진행 현황을 한눈에 확인합니다. 못산템 첫 판매 마감일(D-0)입니다.',
@@ -784,7 +784,7 @@ const DIVISIONS = [
     agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크', '월·수·금 14:00 카카오 체험단'],
     links: [],
-    progress: { label: '오늘 리워드·체험단', value: 16, max: 40, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 0, max: 40, unit: '건' }
   }
 ];
 
