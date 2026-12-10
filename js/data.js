@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-10 06:15 공개 글 기준',
+    updated: '2026-12-10 19:00 공개 글 기준',
     blogs: [
-      { name: '모카', count: 55, today: 0, nbToday: 0, nbTotal: 172, approved: true },
-      { name: '호야', count: 24, today: 0, nbToday: 0, nbTotal: 89 },
+      { name: '모카', count: 57, today: 2, nbToday: 0, nbTotal: 172, approved: true },
+      { name: '호야', count: 23, today: 0, nbToday: 0, nbTotal: 89 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 69 }
     ]
   },
@@ -900,10 +900,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-10 17:05',
+  updated: '2026-12-10 19:00',
   accounts: {
     '모카': {
-      visit: { value: 52, goal: 1000, posts: 55, neighbors: 172 },
+      visit: { value: 110, goal: 1000, posts: 57, neighbors: 172 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -938,7 +938,10 @@ const HQ_GAUGES = {
         { name: '로로멜로 떠먹는 딸기 케이크', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '최자 해장 와퍼', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '스키틀즈 클라우즈', tag: 'D+3', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '스타벅스 헬로키티 리유저블컵 2차', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 음mmm! 와인 2종(리슬링·피노누아)', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-6', mood: '단발성', vol: '확인 중', stars: 4 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -960,7 +963,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 24, goal: 1000, posts: 24, neighbors: 89 },
+      visit: { value: 24, goal: 1000, posts: 23, neighbors: 89 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
