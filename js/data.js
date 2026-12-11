@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-11 19:00 공개 글 기준',
+    updated: '2026-12-12 공개 글 기준',
     blogs: [
-      { name: '모카', count: 59, today: 2, nbToday: 0, nbTotal: 197, approved: true },
-      { name: '호야', count: 24, today: 1, nbToday: 0, nbTotal: 90 },
+      { name: '모카', count: 59, today: 0, nbToday: 0, nbTotal: 197, approved: true },
+      { name: '호야', count: 24, today: 0, nbToday: 0, nbTotal: 90 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 80 }
     ]
   },
@@ -77,7 +77,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: '🟢 마감 · 오늘 발행 모카 2편(롯데리아·GS25)·호야 1편(공복혈당) · 임시저장 모카 8편·호야 4편(발행분 제외로 정정) · #2 온풍기 19:00 예약이 final_v1 그대로 자동 게시됨(캡션 구버전·DM 키워드 「링크」) — 원장님 확인 필요 · #4·#5 제품 정보 미전달로 피클 착수 못함 · 위탁 마진표 3개 완료(빗고데기 NOT·스텝퍼/우산 OK, 차감 전 20% 미달) · 호야2 v2 재제출 결정 대기 · 쿠파스 형식 [클로드확인] 미수신 · 틱톡 12/12(토) 10:17까지 정지'
+    text: 'D+2(0/1) · 오늘 작업 대기 중'
   },
   todayTodos: {
     note: '오늘(12/11) 원장님 직접 처리 몫과 요원 진행 현황입니다. 저녁에는 모카2 발행글 수정 저장(18:56)·감말랭이 쿠파스 부착(19:02)·위탁 마진표 입력(21:32)이 완료됐고, #2 온풍기 19:00 예약이 final_v1 그대로 자동 게시된 것이 확인됐습니다. 호야2 v2 재제출과 #4·#5 제품 정보 전달은 내일로 넘어갑니다.',
@@ -815,7 +815,7 @@ const DIVISIONS = [
     agents: ['피클부장', 'Aside(PC)', '원장님'],
     times: ['08:00 출석체크', '월·수·금 14:00 카카오 체험단'],
     links: [],
-    progress: { label: '오늘 리워드·체험단', value: 8, max: 40, unit: '건' }
+    progress: { label: '오늘 리워드·체험단', value: 0, max: 40, unit: '건' }
   }
 ];
 
