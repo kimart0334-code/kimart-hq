@@ -124,7 +124,7 @@
     if (!el) return;
     const d = HQ_META.drafts;
     if (!d) return;
-    let html = '<span class="ap-label">임시저장</span>';
+    let html = '<span class="ap-label">임시저장 (발행 대기)</span>';
     d.blogs.forEach((b) => {
       html +=
         '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
@@ -825,9 +825,9 @@
     if (newTitle) {
       return '모카 블로그 글 「' + title + '」의 제목을 「' + newTitle + '」으로 교체해줘.' +
         ' 첫 문단에 \'' + binKw + '\'' + kwJosaIga(binKw) + ' 없으면 자연스럽게 넣어 다듬어줘.' +
-        ' 직접 올리지는 말고 수정 저장까지만. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
+        ' 발행은 하지 말고 수정 저장까지만. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
     }
-    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 글 「' + title +
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + title +
       '」의 제목을 빈집 키워드 「' + binKw + '」를 앞머리에 넣어 실제로 교체해줘.' +
       (targetKw ? ' (현재 타겟 키워드: ' + targetKw + ')' : '') +
       ' 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 제목 교체 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
@@ -837,15 +837,15 @@
     if (!c.post) {
       return '상황실 지시: 빈집 키워드 「' + kw + '」로 모카 신규 글 기획안 만들어줘. ' + c.how + '.';
     }
-    if (c.how.indexOf('임시저장') !== -1) {
+    if (c.how.indexOf('임시저장') !== -1 || c.how.indexOf('발행') !== -1) {
       return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 임시저장 글 「' + c.post +
-        '」의 제목 앞머리에 빈집 키워드 「' + kw + '」가 제대로 들어가 있는지 확인하고 임시저장 전 검수까지만 진행해줘. 세부: ' + c.how +
-        '. 직접 올리지는 마 — 올리는 건 원장님만 해. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
+        '」의 제목 앞머리에 빈집 키워드 「' + kw + '」가 제대로 들어가 있는지 확인하고 발행 전 검수까지 진행해줘. 세부: ' + c.how +
+        '. 발행은 하지 마 — 발행은 원장님만 해. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
     }
     if (c.how.indexOf('제목') !== -1) {
       return kwTitleCmd(c.post, kwTargetKwOf(c.post), c.fixKw || kw, c.newTitle);
     }
-    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 글 「' + c.post +
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + c.post +
       '」에 다음 작업을 실제로 진행해줘: ' + c.how + '. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
   function kwRowCmd(r) {
@@ -853,7 +853,7 @@
     if (r.fix.mode === 'title') {
       return kwTitleCmd(r.title, r.kw, r.fix.kw, r.fix.newTitle);
     }
-    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 글 「' + r.title +
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + r.title +
       '」의 키워드 「' + r.fix.kw + '」 순위를 재측정하고 선점 유지·보완까지 실제로 진행해줘.' +
       ' (현재 타겟 키워드: ' + r.kw + ') 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
@@ -2457,7 +2457,7 @@
 
 /* ============================================================
    v176 · 게이지 3종 + 지금 뜨는 것 + 주간 검색량 (개편안 B)
-   - 부스터(자동차 계기판 시동 세리머니): 스크롤 진입 1회 · 게이지 터치 · 임시저장 버튼
+   - 부스터(자동차 계기판 시동 세리머니): 스크롤 진입 1회 · 게이지 터치 · 발행 버튼
      게이지마다 180ms 딜레이를 두고 순차 구동
    ============================================================ */
 (function () {
@@ -2502,7 +2502,7 @@
         tabs() + '</div>' +
       '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30', 'cyan') +
         '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
-      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 글', 'emerald', ' data-rank="1"') +
+      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald', ' data-rank="1"') +
         tabs() + '</div>' +
       '</div>';
 
@@ -2525,7 +2525,7 @@
         var id = 'kw:' + k.name;
         var chks = '';
         if (k.coupas) chks += chk('cp:' + k.name, !!state.coupas[state.acct + '|' + id], true, '쿠파스');
-        chks += chk(id, !!state.sel[state.acct + '|' + id], false, k.coupas ? '임시저장' : '');
+        chks += chk(id, !!state.sel[state.acct + '|' + id], false, k.coupas ? '발행' : '');
         listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(k.name) +
           (k.empty ? '<span class="gp-tag">빈집</span>' : '') +
           '<span class="gp-tag' + (k.mood === '단발성' ? ' gold' : '') + '">' + k.mood + '</span></div>' +
@@ -2538,7 +2538,7 @@
     var nCp = Object.keys(state.coupas).filter(function (k) { return state.coupas[k] && k.indexOf(state.acct + '|') === 0; }).length;
     listsHtml += '<div class="gp-bar"><span class="gp-count">선택 ' + nSel + '개' +
       (nCp ? ' · 쿠파스 ' + nCp + '개는 공정위 문구 포함' : '') +
-      '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 임시저장하기</button></div></div>';
+      '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 발행하기</button></div></div>';
     listsHtml += '<div class="gp-note">탭을 바꾸면 계정별 현황·키워드로 교체 · 검색량은 검색광고 API 실측 · 목록은 최근 ' + LIST_MAX + '개까지</div>';
     host.innerHTML = html;
     if (listsHost) listsHost.innerHTML = listsHtml;
@@ -2587,7 +2587,7 @@
     }
     var m = document.createElement('div');
     m.id = 'gpModal'; m.className = 'gp-modal';
-    m.innerHTML = '<div class="gp-modal-card"><div class="gp-modal-head"><div><div class="gp-modal-title">이번 주 글 순위 · ' +
+    m.innerHTML = '<div class="gp-modal-card"><div class="gp-modal-head"><div><div class="gp-modal-title">이번 주 발행 순위 · ' +
       state.acct + '</div><div class="gp-modal-period">' + (r && r.period ? esc(r.period) : '') +
       (r ? ' · 순위권 ' + r.inCnt + '/' + r.total : '') + '</div></div>' +
       '<button type="button" class="gp-modal-x" aria-label="닫기">✕</button></div>' + rows +
@@ -2676,13 +2676,13 @@
         if (state.sel[state.acct + '|kw:' + k.name]) lines.push('- ' + k.name + ' (주간 검색량)' + (state.coupas[state.acct + '|kw:' + k.name] ? ' · 쿠파스 포함 — 공정위 문구를 넣어 작성' : ''));
       });
       if (!lines.length) { toast('선택한 소재가 없어요 — 먼저 체크해주세요'); return; }
-      var text = '[상황실 임시저장주문] @뮤즈 ' + state.acct + ' 블로그 소재 ' + lines.length + '개 임시저장 준비해줘\n' + lines.join('\n');
+      var text = '[상황실 발행주문] @뮤즈 ' + state.acct + ' 블로그 소재 ' + lines.length + '개 발행 준비해줘\n' + lines.join('\n');
       var hookUrl = null;
       try { hookUrl = localStorage.getItem('hqSignalWebhook'); } catch (e) {}
       if (!hookUrl) {
         // 웹훅이 저장 안 된 기기에서는 프롬프트로 막지 않고, 지시문 복사 + 뮤즈 채팅 열기로 자동 전환한다.
         // 모바일에서 새 탭을 먼저 열면 클립보드 권한이 끊길 수 있어 복사를 먼저 시작하고 채팅을 연다.
-        var cmdText = text.replace('[상황실 임시저장주문] @뮤즈 ', '상황실 지시: ');
+        var cmdText = text.replace('[상황실 발행주문] @뮤즈 ', '상황실 지시: ');
         copyText(cmdText, function () {
           toast('웹훅이 없어서 지시문을 복사했어요 — 채팅에 붙여넣으면 시작해요');
         }, function () {
@@ -2698,7 +2698,7 @@
       go.textContent = '신호 보내는 중…';
       fetch(hookUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'payload=' + encodeURIComponent(JSON.stringify({ text: text })) }).then(function () {
         go.textContent = '주문 접수됨 · 준비 중';
-        toast('임시저장 주문을 슬랙에 보냈어요 — 준비되면 알려드릴게요');
+        toast('발행 주문을 슬랙에 보냈어요 — 준비되면 알려드릴게요');
         setTimeout(function () { go.disabled = false; go.textContent = oldLbl; }, 4000);
       }).catch(function () {
         try { localStorage.removeItem('hqSignalWebhook'); } catch (e) {}
