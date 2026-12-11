@@ -18,9 +18,9 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-12 공개 글 기준',
     blogs: [
-      { name: '모카', count: 59, today: 0, nbToday: 0, nbTotal: 197, approved: true },
+      { name: '모카', count: 59, today: 0, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 24, today: 0, nbToday: 0, nbTotal: 90 },
-      { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 80 }
+      { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 83 }
     ]
   },
   hotTopics: {
@@ -943,10 +943,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-11 22:00 정기 동기화 (19:00 저녁 실측 유지 · 발행 변동 없음)',
+  updated: '2026-12-12 06:00 주간 수치 갱신 (이웃 실측 · 방문자 위젯 미표시로 기존 유지)',
   accounts: {
     '모카': {
-      visit: { value: 106, goal: 1000, posts: 59, neighbors: 197 },
+      visit: { value: 106, goal: 1000, posts: 59, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1001,7 +1001,7 @@ const HQ_GAUGES = {
       }
     },
     '테디': {
-      visit: { value: 11, goal: 1000, posts: 40, neighbors: 80 },
+      visit: { value: 11, goal: 1000, posts: 40, neighbors: 83 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
         { name: 'KT 냅냅 5G 무제한', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
