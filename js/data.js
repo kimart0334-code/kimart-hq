@@ -917,7 +917,7 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-11 06:05 공개 실측',
+  updated: '2026-12-11 13:00 점심 핫이슈 체크',
   accounts: {
     '모카': {
       visit: { value: 14, goal: 1000, posts: 57, neighbors: 197 },
@@ -940,6 +940,8 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: '롯데리아 스노우치즈 양념감자', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '맥도날드 치이카와 해피밀 토이', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '이마트24 유물Z 잉어왔수다', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '세븐일레븐 오하요 저지우유푸딩 카페라떼', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -976,7 +978,7 @@ const HQ_GAUGES = {
       visit: { value: 11, goal: 1000, posts: 40, neighbors: 80 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
-        { name: 'KT 냅냅 5G 무제한', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'KT 냅냅 5G 무제한', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '연말 택배 마감·증시 휴장', tag: 'D-11', mood: '단발성', vol: '확인 중', stars: 3 }
       ], weekly: null
     },
@@ -985,6 +987,7 @@ const HQ_GAUGES = {
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
+        { name: '독감 고위험군 예방접종', tag: 'D+1', mood: '단발성', vol: '83,600', stars: 4 },
         { name: '국가건강검진 연말 마감', tag: 'D-21', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
