@@ -240,10 +240,9 @@
     if (!el) return;
     const m = HQ_META.motsantem;
     if (!m) return;
-    const dl = deadlineText();
     let html =
       '<span class="sos-label">못산템 긴급 방안</span>' +
-      '<span class="sos-count">판매 <b>' + m.sales + '</b>/' + m.target + '건 · ' + dl.text + ' (12/10 마감)</span>' +
+      '<span class="sos-count">판매 <b>' + m.sales + '</b>/' + m.target + '건 · 12/10 종료</span>' +
       (m.actions.length > 3 ? '<button type="button" class="sos-more" id="sosMoreBtn">펼치기 (' + (m.actions.length - 3) + '개 더)</button>' : '') +
       '<span class="sos-actions">';
     const chipHtml = (a) => {
