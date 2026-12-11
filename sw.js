@@ -1,6 +1,6 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v283 · 12/11 06:00 정기 동기화 */
-const CACHE = 'kimart-hq-v283';
+/* build rev: v284 · 12/11 11:00 정기 동기화 */
+const CACHE = 'kimart-hq-v284';
 const SHELL = [
   './',
   './index.html',
