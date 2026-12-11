@@ -124,7 +124,7 @@
     if (!el) return;
     const d = HQ_META.drafts;
     if (!d) return;
-    let html = '<span class="ap-label">임시저장 (발행 대기)</span>';
+    let html = '<span class="ap-label">임시저장</span>';
     d.blogs.forEach((b) => {
       html +=
         '<span class="ap-blog"><span class="ap-name">' + b.name + '</span>' +
@@ -307,7 +307,7 @@
       html +=
         '<span class="hot-label">이달의 선점 (' + h.month + ') · 오늘의 SNS 화제' + (h.updatedAt ? ' · ' + h.updatedAt : '') + '</span>' +
         '<span class="hot-actions">';
-      h.topics.forEach((t) => {
+      h.topics.slice(0, 6).forEach((t) => {
         html += '<span class="hot-chip"><span class="hot-text">' + t + '</span>' +
           '<button type="button" class="hot-run" data-owner="muse" data-wake="' + SOS_WAKE_MUSE + '" data-cmd="' +
           hotCmdFor(t).replace(/"/g, '&quot;') +
@@ -825,9 +825,9 @@
     if (newTitle) {
       return '모카 블로그 글 「' + title + '」의 제목을 「' + newTitle + '」으로 교체해줘.' +
         ' 첫 문단에 \'' + binKw + '\'' + kwJosaIga(binKw) + ' 없으면 자연스럽게 넣어 다듬어줘.' +
-        ' 발행은 하지 말고 수정 저장까지만. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
+        ' 직접 올리지는 말고 수정 저장까지만. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
     }
-    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + title +
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 글 「' + title +
       '」의 제목을 빈집 키워드 「' + binKw + '」를 앞머리에 넣어 실제로 교체해줘.' +
       (targetKw ? ' (현재 타겟 키워드: ' + targetKw + ')' : '') +
       ' 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 제목 교체 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
@@ -837,15 +837,15 @@
     if (!c.post) {
       return '상황실 지시: 빈집 키워드 「' + kw + '」로 모카 신규 글 기획안 만들어줘. ' + c.how + '.';
     }
-    if (c.how.indexOf('임시저장') !== -1 || c.how.indexOf('발행') !== -1) {
+    if (c.how.indexOf('임시저장') !== -1) {
       return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 임시저장 글 「' + c.post +
-        '」의 제목 앞머리에 빈집 키워드 「' + kw + '」가 제대로 들어가 있는지 확인하고 발행 전 검수까지 진행해줘. 세부: ' + c.how +
-        '. 발행은 하지 마 — 발행은 원장님만 해. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
+        '」의 제목 앞머리에 빈집 키워드 「' + kw + '」가 제대로 들어가 있는지 확인하고 임시저장 전 검수까지만 진행해줘. 세부: ' + c.how +
+        '. 직접 올리지는 마 — 올리는 건 원장님만 해. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
     }
     if (c.how.indexOf('제목') !== -1) {
       return kwTitleCmd(c.post, kwTargetKwOf(c.post), c.fixKw || kw, c.newTitle);
     }
-    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + c.post +
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 글 「' + c.post +
       '」에 다음 작업을 실제로 진행해줘: ' + c.how + '. 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
   function kwRowCmd(r) {
@@ -853,7 +853,7 @@
     if (r.fix.mode === 'title') {
       return kwTitleCmd(r.title, r.kw, r.fix.kw, r.fix.newTitle);
     }
-    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 발행 글 「' + r.title +
+    return '상황실 지시: 네이버 로그인 세션이 살아 있으면 접속해서, 글 「' + r.title +
       '」의 키워드 「' + r.fix.kw + '」 순위를 재측정하고 선점 유지·보완까지 실제로 진행해줘.' +
       ' (현재 타겟 키워드: ' + r.kw + ') 지금 세션이 없으면 로그인 필요하다고 먼저 알리고, 이 요청을 대기 큐(~/workspace/blog-writing/title-fix-queue.md)에 등록해둬 — 다음 모카 세션이 열릴 때 함께 처리해줘.';
   }
@@ -1034,7 +1034,7 @@
     /* checklist */
     if (item.tasks) {
       const isDone = (t, i) => {
-        const cid = item.id + ':' + i;
+        const cid = item.id + ':' + (t && typeof t === 'object' && t._i != null ? t._i : i);
         if (checks[cid] !== undefined) return !!checks[cid];
         return !!(t && typeof t === 'object' && t.done);
       };
@@ -1043,7 +1043,7 @@
         done + '/' + item.tasks.length + ')</div>';
       html += item.tasks
         .map((t, i) => {
-          const cid = item.id + ':' + i;
+          const cid = item.id + ':' + (t && typeof t === 'object' && t._i != null ? t._i : i);
           const label = t && typeof t === 'object' ? t.text : t;
           const badge = t && typeof t === 'object' && t.done ? ' <span style="font-size:10px;color:#34D399;font-weight:700">[완료]</span>' : '';
           const on = isDone(t, i);
@@ -2410,6 +2410,21 @@
     const hash = (location.hash || '').replace('#', '');
     if (hash === 'schedule' || hash === 'exp' || hash === 'it' || hash === 'kw') switchView(hash);
 
+    /* v296 — 오늘 할 일은 끝난 항목을 최근 3개만 남긴다 (과거 완료가 계속 쌓이지 않게) */
+    const todoList = (tasks) => {
+      const list = tasks || [];
+      const doneIdx = [];
+      list.forEach((t, i) => {
+        if (t && typeof t === 'object' && t.done) doneIdx.push(i);
+      });
+      const keep = {};
+      doneIdx.slice(-3).forEach((i) => { keep[i] = true; });
+      return list
+        .map((t, i) => ({ t, i }))
+        .filter(({ t, i }) => !(t && typeof t === 'object' && t.done) || keep[i])
+        .map(({ t, i }) => (t && typeof t === 'object' ? Object.assign({}, t, { _i: i }) : t));
+    };
+
     const todoBtn = $('#todayTodoBtn');
     if (todoBtn) {
       todoBtn.addEventListener('click', () => {
@@ -2423,7 +2438,7 @@
           status: '진행 중',
           summary: (HQ_META.signal && HQ_META.signal.text) || '',
           goal: t.note || '',
-          tasks: t.tasks || [],
+          tasks: todoList(t.tasks),
           times: t.times || [],
           agents: ['원장님', '피클부장', '뮤즈요원', 'Aside']
         }, 'div');
@@ -2442,7 +2457,7 @@
 
 /* ============================================================
    v176 · 게이지 3종 + 지금 뜨는 것 + 주간 검색량 (개편안 B)
-   - 부스터(자동차 계기판 시동 세리머니): 스크롤 진입 1회 · 게이지 터치 · 발행 버튼
+   - 부스터(자동차 계기판 시동 세리머니): 스크롤 진입 1회 · 게이지 터치 · 임시저장 버튼
      게이지마다 180ms 딜레이를 두고 순차 구동
    ============================================================ */
 (function () {
@@ -2452,6 +2467,7 @@
   var C = 2 * Math.PI * 50;
   var state = { acct: '모카', sel: {}, coupas: {} };
   var NAMES = ['모카', '테디', '호야'];
+  var LIST_MAX = 6;   /* v296 — 지금 뜨는 것 · 주간 검색량 · JARVIS LOG는 최근 6개까지만 보여준다 */
   var monthLbl = (new Date().getMonth() + 1) + '월';
 
   function stars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
@@ -2486,13 +2502,13 @@
         tabs() + '</div>' +
       '<div class="gp-g">' + ring(aFrac, 'ADPOST', a.value == null ? '—' : a.value.toLocaleString() + '<small>원</small>', monthLbl + ' 수익 / 월 30', 'cyan') +
         '<div class="gp-sub">' + esc(a.note) + '</div></div>' +
-      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 발행', 'emerald', ' data-rank="1"') +
+      '<div class="gp-g">' + ring(rFrac, 'RANK · ' + state.acct, r ? r.inCnt + '<small>/' + r.total + '</small>' : '—', '순위권 / 이번 주 글', 'emerald', ' data-rank="1"') +
         tabs() + '</div>' +
       '</div>';
 
     var listsHtml = '<div class="gp-card"><h4>지금 뜨는 것 · ' + state.acct + '<button type="button" class="gp-refresh" id="gpRefreshHot">↻ 새로고침</button></h4>';
     if (!d.hot.length) listsHtml += '<div class="gp-empty">준비 중이에요</div>';
-    d.hot.forEach(function (h) {
+    d.hot.slice(0, LIST_MAX).forEach(function (h) {
       var id = 'hot:' + h.name;
       listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(h.name) +
         '<span class="gp-tag">' + esc(h.tag) + '</span><span class="gp-tag' + (h.mood === '단발성' ? ' gold' : '') + '">' + h.mood + '</span></div>' +
@@ -2509,7 +2525,7 @@
         var id = 'kw:' + k.name;
         var chks = '';
         if (k.coupas) chks += chk('cp:' + k.name, !!state.coupas[state.acct + '|' + id], true, '쿠파스');
-        chks += chk(id, !!state.sel[state.acct + '|' + id], false, k.coupas ? '발행' : '');
+        chks += chk(id, !!state.sel[state.acct + '|' + id], false, k.coupas ? '임시저장' : '');
         listsHtml += '<div class="gp-row"><div><div class="gp-name">' + esc(k.name) +
           (k.empty ? '<span class="gp-tag">빈집</span>' : '') +
           '<span class="gp-tag' + (k.mood === '단발성' ? ' gold' : '') + '">' + k.mood + '</span></div>' +
@@ -2522,8 +2538,8 @@
     var nCp = Object.keys(state.coupas).filter(function (k) { return state.coupas[k] && k.indexOf(state.acct + '|') === 0; }).length;
     listsHtml += '<div class="gp-bar"><span class="gp-count">선택 ' + nSel + '개' +
       (nCp ? ' · 쿠파스 ' + nCp + '개는 공정위 문구 포함' : '') +
-      '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 발행하기</button></div></div>';
-    listsHtml += '<div class="gp-note">탭을 바꾸면 계정별 현황·키워드로 교체 · 검색량은 검색광고 API 실측</div>';
+      '</span><button type="button" class="gp-go" id="gpGo">선택한 소재 임시저장하기</button></div></div>';
+    listsHtml += '<div class="gp-note">탭을 바꾸면 계정별 현황·키워드로 교체 · 검색량은 검색광고 API 실측 · 목록은 최근 ' + LIST_MAX + '개까지</div>';
     host.innerHTML = html;
     if (listsHost) listsHost.innerHTML = listsHtml;
     bind();
@@ -2571,7 +2587,7 @@
     }
     var m = document.createElement('div');
     m.id = 'gpModal'; m.className = 'gp-modal';
-    m.innerHTML = '<div class="gp-modal-card"><div class="gp-modal-head"><div><div class="gp-modal-title">이번 주 발행 순위 · ' +
+    m.innerHTML = '<div class="gp-modal-card"><div class="gp-modal-head"><div><div class="gp-modal-title">이번 주 글 순위 · ' +
       state.acct + '</div><div class="gp-modal-period">' + (r && r.period ? esc(r.period) : '') +
       (r ? ' · 순위권 ' + r.inCnt + '/' + r.total : '') + '</div></div>' +
       '<button type="button" class="gp-modal-x" aria-label="닫기">✕</button></div>' + rows +
@@ -2655,18 +2671,18 @@
       boost();
       var d = HQ_GAUGES.accounts[state.acct];
       var lines = [];
-      d.hot.forEach(function (h) { if (state.sel[state.acct + '|hot:' + h.name]) lines.push('- ' + h.name + ' (지금 뜨는 것)'); });
+      d.hot.slice(0, LIST_MAX).forEach(function (h) { if (state.sel[state.acct + '|hot:' + h.name]) lines.push('- ' + h.name + ' (지금 뜨는 것)'); });
       if (d.weekly) d.weekly.keywords.forEach(function (k) {
         if (state.sel[state.acct + '|kw:' + k.name]) lines.push('- ' + k.name + ' (주간 검색량)' + (state.coupas[state.acct + '|kw:' + k.name] ? ' · 쿠파스 포함 — 공정위 문구를 넣어 작성' : ''));
       });
       if (!lines.length) { toast('선택한 소재가 없어요 — 먼저 체크해주세요'); return; }
-      var text = '[상황실 발행주문] @뮤즈 ' + state.acct + ' 블로그 소재 ' + lines.length + '개 발행 준비해줘\n' + lines.join('\n');
+      var text = '[상황실 임시저장주문] @뮤즈 ' + state.acct + ' 블로그 소재 ' + lines.length + '개 임시저장 준비해줘\n' + lines.join('\n');
       var hookUrl = null;
       try { hookUrl = localStorage.getItem('hqSignalWebhook'); } catch (e) {}
       if (!hookUrl) {
         // 웹훅이 저장 안 된 기기에서는 프롬프트로 막지 않고, 지시문 복사 + 뮤즈 채팅 열기로 자동 전환한다.
         // 모바일에서 새 탭을 먼저 열면 클립보드 권한이 끊길 수 있어 복사를 먼저 시작하고 채팅을 연다.
-        var cmdText = text.replace('[상황실 발행주문] @뮤즈 ', '상황실 지시: ');
+        var cmdText = text.replace('[상황실 임시저장주문] @뮤즈 ', '상황실 지시: ');
         copyText(cmdText, function () {
           toast('웹훅이 없어서 지시문을 복사했어요 — 채팅에 붙여넣으면 시작해요');
         }, function () {
@@ -2682,7 +2698,7 @@
       go.textContent = '신호 보내는 중…';
       fetch(hookUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'payload=' + encodeURIComponent(JSON.stringify({ text: text })) }).then(function () {
         go.textContent = '주문 접수됨 · 준비 중';
-        toast('발행 주문을 슬랙에 보냈어요 — 준비되면 알려드릴게요');
+        toast('임시저장 주문을 슬랙에 보냈어요 — 준비되면 알려드릴게요');
         setTimeout(function () { go.disabled = false; go.textContent = oldLbl; }, 4000);
       }).catch(function () {
         try { localStorage.removeItem('hqSignalWebhook'); } catch (e) {}
@@ -2733,6 +2749,12 @@
   if (upd) upd.textContent = '업데이트 ' + HQ_LIVE.updated.slice(5).replace('-', '/');
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var runCnt = HQ_LIVE.jobs.filter(function (j) { return j.state === 'run'; }).length;
+  /* v296 — 카드·로그는 최근 6개까지만 (진행 중 우선 → 최근 완료 순) */
+  var LIVE_MAX = 6;
+  var shownJobs = HQ_LIVE.jobs.filter(function (j) { return j.state === 'run'; })
+    .concat(HQ_LIVE.jobs.filter(function (j) { return j.state === 'wait'; }))
+    .concat(HQ_LIVE.jobs.filter(function (j) { return j.state === 'done'; }))
+    .slice(0, LIVE_MAX);
   var reactor = '<span class="live-reactor' + (runCnt ? ' on' : '') + '" aria-hidden="true">' +
     '<svg viewBox="0 0 48 48"><defs><radialGradient id="lrCoreGrad"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#A5F3FC"/><stop offset="100%" stop-color="rgba(34,211,238,.15)"/></radialGradient></defs>' +
     '<circle class="lr-o" cx="24" cy="24" r="21.5"/><circle class="lr-h" cx="24" cy="24" r="18"/><circle class="lr-m" cx="24" cy="24" r="14.5"/><circle class="lr-i" cx="24" cy="24" r="9.5"/><circle class="lr-c" cx="24" cy="24" r="4.4" fill="url(#lrCoreGrad)"/></svg>' +
@@ -2742,7 +2764,7 @@
       ? '<span class="live-dot run"></span><b>작업 중 ' + runCnt + '건 진행</b><span class="live-st-sub">써칭 중 · 말씀하시면 바로 처리할게요</span>'
       : '<span class="live-dot"></span><b>STANDBY</b><span class="live-st-sub">대기 중 · 진행 중인 작업이 없어요</span>') +
     '</div>';
-  HQ_LIVE.jobs.forEach(function (j) {
+  shownJobs.forEach(function (j) {
     var steps = HQ_LIVE.stages.map(function (s, i) {
       var cls = i < j.stage ? 'done' : (i === j.stage ? (j.state === 'wait' && j.pct >= 100 ? 'done' : 'now') : '');
       return '<span class="live-step ' + cls + '">' + s + '</span>' + (i < HQ_LIVE.stages.length - 1 ? '<span class="live-arrow">›</span>' : '');
@@ -2757,7 +2779,8 @@
       '<div class="live-note"><span>' + esc(j.note) + '</span><b>' + j.pct + '%</b></div></div>';
   });
   if (HQ_LIVE.log && HQ_LIVE.log.length) {
-    html += '<div class="live-log"><div class="live-log-h">JARVIS LOG</div>' + HQ_LIVE.log.map(function (l) {
+    var shownLog = HQ_LIVE.log.slice(0, LIVE_MAX);
+    html += '<div class="live-log"><div class="live-log-h">JARVIS LOG<span class="live-log-cnt">최근 ' + shownLog.length + '건</span></div>' + shownLog.map(function (l) {
       return '<div class="live-log-row"><span class="live-log-t">' + esc(l.t) + '</span><span>' + esc(l.msg) + '</span></div>';
     }).join('') + '</div>';
   }

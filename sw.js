@@ -1,6 +1,6 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v295 · 12/12 06:00 정기 동기화 (라벨 정정: 칸쵸·못산템 마감 유지) */
-const CACHE = 'kimart-hq-v295';
+/* build rev: v296 · 12/12 목록 상한(최근 6개) + 발행 표시 제거 → 임시저장 */
+const CACHE = 'kimart-hq-v296';
 const SHELL = [
   './',
   './index.html',
