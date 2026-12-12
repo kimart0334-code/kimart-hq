@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HQ 검증 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#05080f;color:#9fe8ff;font:12px/1.4 monospace;}
+  .wrap{display:flex;flex-direction:column;gap:12px;padding:8px;}
+  iframe{border:0;display:block;background:#05080f;}
+  #d{width:1920px;height:945px;}
+  #m{width:390px;height:844px;}
+  pre{white-space:pre-wrap;margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <pre id="out">measuring…</pre>
+  <iframe id="d" src="../index.html?v=309" title="desktop 1920x945"></iframe>
+  <iframe id="m" src="../index.html?v=309" title="mobile 390x844"></iframe>
+</div>
+<script>
+  var results = [];
+  function measure(id, label) {
+    var f = document.getElementById(id);
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      var de = d.documentElement;
+      var over = de.scrollWidth - de.clientWidth;
+      var broken = [];
+      var imgs = d.images || [];
+      for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i];
+        if (im.complete && im.naturalWidth === 0) broken.push(im.getAttribute('src'));
+      }
+      var jc = d.querySelector('.jc-stage') || d.querySelector('.jc-core');
+      results.push(label + ' | viewport ' + w.innerWidth + 'x' + w.innerHeight +
+        ' | scrollWidth ' + de.scrollWidth + ' vs clientWidth ' + de.clientWidth +
+        ' | overflow ' + over +
+        ' | img ' + imgs.length + ' broken ' + broken.length + (broken.length ? ' -> ' + broken.join(',') : '') +
+        ' | title ' + (d.title || '(none)') +
+        ' | signal ' + ((d.querySelector('#signalBar') && d.querySelector('#signalBar').dataset.lamp) || 'n/a'));
+    } catch (e) {
+      results.push(label + ' | ERROR ' + e.message);
+    }
+  }
+  window.__errors = [];
+  function attach(id, label) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () {
+      try {
+        var w = f.contentWindow;
+        w.addEventListener('error', function (e) {
+          window.__errors.push(label + ' error: ' + (e.message || (e.target && e.target.src) || 'unknown'));
+        }, true);
+        w.addEventListener('unhandledrejection', function (e) {
+          window.__errors.push(label + ' rejection: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)));
+        });
+      } catch (e) {}
+    });
+  }
+  attach('d', 'D'); attach('m', 'M');
+  setTimeout(function () {
+    measure('d', 'DESKTOP 1920x945');
+    measure('m', 'MOBILE 390x844');
+    document.getElementById('out').textContent = results.join('\n') +
+      '\nerrors: ' + (window.__errors.length ? window.__errors.join(' ; ') : 'none');
+  }, 6000);
+</script>
+</body>
+</html>
