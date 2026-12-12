@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-12 06:00 공개 글 기준',
+    updated: '2026-12-12 19:00 공개 글 기준',
     blogs: [
-      { name: '모카', count: 59, today: 0, nbToday: 0, nbTotal: 173, approved: true },
-      { name: '호야', count: 26, today: 0, nbToday: 0, nbTotal: 90 },
+      { name: '모카', count: 61, today: 2, nbToday: 0, nbTotal: 173, approved: true },
+      { name: '호야', count: 25, today: 1, nbToday: 0, nbTotal: 90 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 71 }
     ]
   },
@@ -955,10 +955,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-12 17:00 정기 동기화 (데이터랩 기준일 12/11, 방문자·글 수는 13:00 핫이슈 체크 값 유지 — 17시 재실측 없음)',
+  updated: '2026-12-12 19:00 주간 수치 갱신 (비로그인 공개 실측 — 모카 방문자 TODAY 83·글 61·오늘 2편, 호야 글 25·오늘 1편, 테디 글 40·오늘 0편 · 서로이웃 수는 공개 위젯에 안 보여 기존 값 유지, 테디·호야 방문자 위젯 안 보여 기존 값 유지 · 저녁 핫이슈 재확인: 화이트브레드딸기크림빵 D-day 등 기존 목록 유지, 골든타임 지난 소재 없음)',
   accounts: {
     '모카': {
-      visit: { value: 34, goal: 1000, posts: 59, neighbors: 173 },
+      visit: { value: 83, goal: 1000, posts: 61, neighbors: 173 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1023,7 +1023,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 12, goal: 1000, posts: 26, neighbors: 90 },
+      visit: { value: 12, goal: 1000, posts: 25, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
