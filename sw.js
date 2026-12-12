@@ -1,6 +1,6 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v298 · 12/12 발행 버튼 복원(발행 라벨·발행주문) + 목록 최근 6개 상한 유지 */
-const CACHE = 'kimart-hq-v298';
+/* build rev: v299 · 12/12 11:00 동기화(모카 새 형식·5편 사진 검수·12/12 응모 6건) + 발행 버튼·목록 최근 6개 상한 유지 */
+const CACHE = 'kimart-hq-v299';
 const SHELL = [
   './',
   './index.html',
