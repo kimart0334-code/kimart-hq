@@ -959,7 +959,7 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-12 19:00 주간 수치 갱신 (비로그인 공개 실측 — 모카 방문자 TODAY 83·글 61·오늘 2편, 호야 글 25·오늘 1편, 테디 글 40·오늘 0편 · 서로이웃 수는 공개 위젯에 안 보여 기존 값 유지, 테디·호야 방문자 위젯 안 보여 기존 값 유지 · 저녁 핫이슈 재확인: 화이트브레드딸기크림빵 D-day 등 기존 목록 유지, 골든타임 지난 소재 없음)',
+  updated: '2026-12-13 06:00 아침 스캔 갱신 (12/9 출시 소재 골든타임 경과로 제외, 성시경 육개장칼면 12/16·CU 파리파리 샌드 12/17·아이스 모찌 12/19 반영)',
   accounts: {
     '모카': {
       visit: { value: 83, goal: 1000, posts: 61, neighbors: 173 },
@@ -982,29 +982,23 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: '롯데리아 스노우치즈 양념감자', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-5', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '맥도날드 치이카와 해피밀 토이', tag: 'D+3·2차 D-4', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: '롯데리아 스노우치즈 양념감자', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 말차그릭크래커', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 아이스 모찌 3종', tag: 'D-6', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '성심당 말차시루', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '파라다이스그레인', tag: '식품 10위 신규', mood: '지속 가능', vol: '확인 중', stars: 2 },
-        { name: '맥도날드 치이카와 해피밀 토이', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 5 },
-        { name: '이마트24 유물Z 잉어왔수다', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 화이트브레드딸기크림빵', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 오하요 저지우유푸딩 카페라떼', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '메가MGC 꿀홍삼차', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '해태 어드벤트 캘린더', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '롯데마트 윈터 페스타', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'GS25 로로멜로 딸기 요거트 타르트', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 음mmm! 와인 2종(리슬링·피노누아)', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'GS25 에드워드 리 도시락·통다리', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '로로멜로 딸기꾸덕바', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '로로멜로 레어치즈타르트', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 딸기그릭크래커', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 덮픽한돈제육덮밥', tag: 'D+3', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 헬로키티 하트 티라미수 2종', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 수제쫀득감자볼·감자모짜치즈스틱', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 2 },
-        { name: '메가MGC 깨먹 케이크 세트', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 2 },
-        { name: '롯데호텔 파스퇴르 우유 케이크', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 2 },
-        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 4 }
+        { name: '이마트24 유물Z 잉어왔수다', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 화이트브레드딸기크림빵', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 오하요 저지우유푸딩 카페라떼', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '메가MGC 꿀홍삼차', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '해태 어드벤트 캘린더', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '롯데마트 윈터 페스타', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'GS25 로로멜로 딸기 요거트 타르트', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 음mmm! 와인 2종(리슬링·피노누아)', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
