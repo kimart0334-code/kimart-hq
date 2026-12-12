@@ -937,10 +937,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-12 11:00 정기 동기화 (글·이웃은 05:55 비로그인 실측 유지, 방문자·순위는 12/11 19:00 값 유지)',
+  updated: '2026-12-12 13:00 핫이슈 체크 (데이터랩 기준일 12/11, 방문자는 12:58 비로그인 실측, 테디 위젯 안 보여 기존 값 유지)',
   accounts: {
     '모카': {
-      visit: { value: 106, goal: 1000, posts: 59, neighbors: 173 },
+      visit: { value: 34, goal: 1000, posts: 59, neighbors: 173 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -961,6 +961,8 @@ const HQ_GAUGES = {
       ] },
       hot: [
         { name: '롯데리아 스노우치즈 양념감자', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-5', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '파라다이스그레인', tag: '식품 10위 신규', mood: '지속 가능', vol: '확인 중', stars: 2 },
         { name: '맥도날드 치이카와 해피밀 토이', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: '이마트24 유물Z 잉어왔수다', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -997,16 +999,17 @@ const HQ_GAUGES = {
       visit: { value: 11, goal: 1000, posts: 40, neighbors: 71 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
+        { name: '생활공작소', tag: '생활/건강 1위', mood: '지속 가능', vol: '확인 중', stars: 3 },
         { name: 'KT 냅냅 5G 무제한', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '연말 택배 마감·증시 휴장', tag: 'D-11', mood: '단발성', vol: '확인 중', stars: 3 }
       ], weekly: null
     },
     '호야': {
-      visit: { value: 7, goal: 1000, posts: 26, neighbors: 90 },
+      visit: { value: 12, goal: 1000, posts: 26, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
-        { name: '독감 고위험군 예방접종', tag: 'D+1', mood: '단발성', vol: '83,600', stars: 4 },
+        { name: '독감 고위험군 예방접종', tag: '49주 54.1명·7주 연속↑', mood: '단발성', vol: '83,600', stars: 4 },
         { name: '국가건강검진 연말 마감', tag: 'D-21', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
