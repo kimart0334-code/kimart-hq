@@ -39,6 +39,7 @@
           'window.onerror=function(m,s,l){window.__errs.push(String(m)+" @"+l);};' +
           'window.addEventListener("error",function(e){if(e&&e.target&&e.target.tagName){window.__errs.push("res: "+e.target.tagName+" "+e.target.src);}else{window.__errs.push("err: "+(e&&e.message));}},true);' +
           '<\/script>';
+        html = html.replace(/\?v=310/g, '?v=310&cb=' + Date.now());
         var doc = html.replace(/<head([^>]*)>/i, '<head$1>' + inject);
         var d = f.contentWindow.document;
         d.open();
