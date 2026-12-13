@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>HQ QA</title>
+<style>
+  body{margin:0;background:#111;color:#eee;font:12px/1.4 monospace}
+  .box{border:1px solid #333}
+  iframe{display:block;border:0;background:#000}
+  pre{white-space:pre-wrap;max-width:380px}
+</style>
+</head>
+<body>
+<!-- 1920·390 넘침·깨진 이미지·콘솔 오류 검증용 임시 페이지 (검증 후 삭제) -->
+<pre id="res">loading…</pre>
+<script>
+(function () {
+  var SIZES = [{ id: 'w1920', w: 1920, h: 945 }, { id: 'w390', w: 390, h: 844 }];
+  var results = {};
+  var pending = SIZES.length;
+
+  function build(conf) {
+    var wrap = document.createElement('div');
+    wrap.className = 'box';
+    var f = document.createElement('iframe');
+    f.width = conf.w;
+    f.height = conf.h;
+    document.body.appendChild(wrap);
+    wrap.appendChild(f);
+
+    fetch('./index.html?v=311', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        html = html.replace(/\?v=311/g, '?v=311&cb=' + Date.now());
+        var inject = '<script>window.__errs=[];' +
+          'window.onerror=function(m,s,l){window.__errs.push(String(m)+" @"+l);};' +
+          'window.addEventListener("error",function(e){if(e&&e.target&&e.target.tagName){window.__errs.push("res: "+e.target.tagName+" "+e.target.src);}else{window.__errs.push("err: "+(e&&e.message));}},true);' +
+          '<\/script>';
+        var doc = html.replace(/<head([^>]*)>/i, '<head$1>' + inject);
+        var d = f.contentWindow.document;
+        d.open();
+        d.write(doc);
+        d.close();
+        setTimeout(function () { measure(conf, f); }, 2500);
+      });
+  }
+
+  function measure(conf, f) {
+    var out = { width: conf.w };
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      out.innerWidth = w.innerWidth;
+      out.scrollWidth = d.documentElement.scrollWidth;
+      out.bodyScrollWidth = d.body ? d.body.scrollWidth : null;
+      out.overflow = d.documentElement.scrollWidth > w.innerWidth;
+      var imgs = [].slice.call(d.images);
+      out.images = imgs.length;
+      out.brokenImages = imgs.filter(function (i) { return i.complete && i.naturalWidth === 0; }).map(function (i) { return i.getAttribute('src'); });
+      out.errors = (w.__errs || []).slice(0, 10);
+      out.signal = d.body && d.body.innerText.indexOf('11시 동기화') > -1;
+      out.store = d.body && d.body.innerText.indexOf('GB70 가습기') > -1;
+      out.textLen = d.body ? d.body.innerText.length : 0;
+    } catch (e) {
+      out.error = String(e);
+    }
+    results[conf.id] = out;
+    if (--pending === 0) {
+      document.getElementById('res').textContent = JSON.stringify(results, null, 1);
+      document.title = 'QA DONE';
+    }
+  }
+
+  SIZES.forEach(build);
+})();
+</script>
+</body>
+</html>
