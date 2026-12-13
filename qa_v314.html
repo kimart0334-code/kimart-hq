@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>QA v313 · 실행 중</title>
+<title>QA v314 · 실행 중</title>
 <style>
   body{background:#05070b;color:#7ff;font:13px/1.4 monospace;margin:0;padding:8px}
   #out{white-space:pre-wrap}
@@ -20,11 +20,11 @@
 (function () {
   const results = { startedAt: new Date().toISOString(), frames: {} };
   const ASSETS = [
-    './assets/jarvis_hologram.png?v=313', './assets/agent_pickle.png?v=313',
-    './assets/agent_muse.png?v=313', './assets/agent_jammin.png?v=313',
-    './assets/agent_aside.png?v=313', './assets/icon-192.png?v=313',
-    './assets/icon-512.png?v=313', './assets/favicon-32.png?v=313',
-    './assets/apple-touch-icon.png?v=313'
+    './assets/jarvis_hologram.png?v=314', './assets/agent_pickle.png?v=314',
+    './assets/agent_muse.png?v=314', './assets/agent_jammin.png?v=314',
+    './assets/agent_aside.png?v=314', './assets/icon-192.png?v=314',
+    './assets/icon-512.png?v=314', './assets/favicon-32.png?v=314',
+    './assets/apple-touch-icon.png?v=314'
   ];
 
   function hook(win, rec) {
@@ -97,7 +97,7 @@
       }
     });
 
-    fr.src = './?v=313&qa=' + w;
+    fr.src = './?v=314&qa=' + w;
   }
 
   measure('desktop', 'f1920', 1920, 945);
@@ -110,9 +110,9 @@
   };
 
   Promise.all([
-    fetch('./js/data.js?v=313', { cache: 'no-store' }).then(function (r) { return r.text(); }),
-    fetch('./sw.js?v=313', { cache: 'no-store' }).then(function (r) { return r.text(); }),
-    fetch('./index.html?v=313', { cache: 'no-store' }).then(function (r) { return r.text(); }),
+    fetch('./js/data.js?v=314', { cache: 'no-store' }).then(function (r) { return r.text(); }),
+    fetch('./sw.js?v=314', { cache: 'no-store' }).then(function (r) { return r.text(); }),
+    fetch('./index.html?v=314', { cache: 'no-store' }).then(function (r) { return r.text(); }),
     Promise.all(ASSETS.map(get))
   ]).then(function (a) {
     const data = a[0], sw = a[1], idx = a[2], assets = a[3];
@@ -122,7 +122,7 @@
       dataHas171: data.indexOf('171건') !== -1,
       dataHasBangkkumi: data.indexOf('방꾸미기') !== -1,
       swCache: (sw.match(/CACHE = '([^']+)'/) || [])[1],
-      indexAll313: idx.indexOf('?v=312') === -1 && idx.indexOf('?v=313') !== -1,
+      indexAll313: idx.indexOf('?v=312') === -1 && idx.indexOf('?v=314') !== -1,
       assetsFailed: assets.filter(function (x) { return !x.ok; })
     };
   }).catch(function (e) {
@@ -142,7 +142,7 @@
       results.PASS = framesOk && deployOk;
       results.finishedAt = new Date().toISOString();
       document.getElementById('out').textContent = JSON.stringify(results, null, 1);
-      document.title = results.PASS ? 'QA v313 · PASS' : 'QA v313 · FAIL';
+      document.title = results.PASS ? 'QA v314 · PASS' : 'QA v314 · FAIL';
     }, 2500);
   });
 })();
