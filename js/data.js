@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-14 공개 글 기준',
+    updated: '2026-12-14 06:00 공개 화면 실측 기준',
     blogs: [
-      { name: '모카', count: 64, today: 0, nbToday: 0, nbTotal: 185, approved: true },
+      { name: '모카', count: 65, today: 0, nbToday: 1, nbTotal: 186, approved: true },
       { name: '호야', count: 26, today: 0, nbToday: 0, nbTotal: 90 },
-      { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 71 }
+      { name: '테디', count: 3, today: 0, nbToday: 0, nbTotal: 71 }
     ]
   },
   hotTopics: {
@@ -993,10 +993,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-13 19:00 저녁 실측 — 방문자 모카 TODAY 116·호야 오늘 18·테디 오늘 6 (공개 위젯/모바일 프로필) · 지금 뜨는 것 저녁 재확인: 당일 뉴스(CU 머랭롤 12/17 출시·세븐일레븐 글로벌 디저트 할인) 기준 기존 목록 유지, 골든타임(+3일) 지난 항목 없음',
+  updated: '2026-12-14 06:00 아침 실측 — 방문자 모카 오늘 22·호야 오늘 4·테디 오늘 1 (모바일 프로필 공개 화면) · 공개 글 모카 65·호야 26·테디 3',
   accounts: {
     '모카': {
-      visit: { value: 116, goal: 1000, posts: 64, neighbors: 185 },
+      visit: { value: 22, goal: 1000, posts: 65, neighbors: 186 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1016,24 +1016,19 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: '맥도날드 치이카와 해피밀 토이', tag: 'D+3·2차 D-4', mood: '단발성', vol: '확인 중', stars: 5 },
-        { name: '롯데리아 스노우치즈 양념감자', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 머랭롤 2종', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 말차그릭크래커', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 아이스 모찌 3종', tag: 'D-6', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '성심당 말차시루', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 유물Z 잉어왔수다', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 화이트브레드딸기크림빵', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 오하요 저지우유푸딩 카페라떼', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '메가MGC 꿀홍삼차', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '해태 어드벤트 캘린더', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '롯데마트 윈터 페스타', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'GS25 로로멜로 딸기 요거트 타르트', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 음mmm! 와인 2종(리슬링·피노누아)', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-3', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+0·60만 개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '롯데리아 스노우치즈 양념감자', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '성심당 말차시루', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 머랭롤 2종', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 말차그릭크래커', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 아이스 모찌 3종', tag: 'D-5', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 유물Z 잉어왔수다', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 화이트브레드딸기크림빵', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -1047,7 +1042,7 @@ const HQ_GAUGES = {
       }
     },
     '테디': {
-      visit: { value: 6, goal: 1000, posts: 40, neighbors: 71 },
+      visit: { value: 1, goal: 1000, posts: 3, neighbors: 71 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
         { name: '생활공작소', tag: '생활/건강 2위', mood: '지속 가능', vol: '확인 중', stars: 3 },
@@ -1055,7 +1050,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 18, goal: 1000, posts: 26, neighbors: 90 },
+      visit: { value: 4, goal: 1000, posts: 26, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
