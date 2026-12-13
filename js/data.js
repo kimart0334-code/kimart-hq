@@ -16,10 +16,10 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-13 06:00 공개 글 기준',
+    updated: '2026-12-13 19:00 공개 화면 실측 기준',
     blogs: [
-      { name: '모카', count: 62, today: 1, nbToday: 0, nbTotal: 178, approved: true },
-      { name: '호야', count: 27, today: 0, nbToday: 0, nbTotal: 90 },
+      { name: '모카', count: 64, today: 3, nbToday: 7, nbTotal: 185, approved: true },
+      { name: '호야', count: 26, today: 1, nbToday: 0, nbTotal: 90 },
       { name: '테디', count: 40, today: 0, nbToday: 0, nbTotal: 71 }
     ]
   },
@@ -993,10 +993,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-13 17:00 동기화 — 13:00 핫이슈 실측값 유지 (모카 방문자 TODAY 50·호야 7·테디 위젯 미표시로 기존 값) · 데이터랩 12/12 기준 (CU 머랭롤 12/17·세븐일레븐 글로벌 디저트 감사제 12/14, 파라다이스그레인 제외, 생활공작소 생활/건강 2위)',
+  updated: '2026-12-13 19:00 저녁 실측 — 방문자 모카 TODAY 116·호야 오늘 18·테디 오늘 6 (공개 위젯/모바일 프로필) · 지금 뜨는 것 저녁 재확인: 당일 뉴스(CU 머랭롤 12/17 출시·세븐일레븐 글로벌 디저트 할인) 기준 기존 목록 유지, 골든타임(+3일) 지난 항목 없음',
   accounts: {
     '모카': {
-      visit: { value: 50, goal: 1000, posts: 62, neighbors: 178 },
+      visit: { value: 116, goal: 1000, posts: 64, neighbors: 185 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1047,7 +1047,7 @@ const HQ_GAUGES = {
       }
     },
     '테디': {
-      visit: { value: 11, goal: 1000, posts: 40, neighbors: 71 },
+      visit: { value: 6, goal: 1000, posts: 40, neighbors: 71 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
         { name: '생활공작소', tag: '생활/건강 2위', mood: '지속 가능', vol: '확인 중', stars: 3 },
@@ -1055,7 +1055,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 7, goal: 1000, posts: 27, neighbors: 90 },
+      visit: { value: 18, goal: 1000, posts: 26, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
