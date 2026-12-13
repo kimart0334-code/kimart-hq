@@ -976,10 +976,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-13 06:00 정기 동기화 · 05:45 아침 스캔 비로그인 실측 — 모카 글 62·오늘 1편·방문자 TODAY 12·이웃 178, 호야 글 27·오늘 0편·방문자 TODAY 4, 테디 글 40·오늘 0편·이웃 71 유지 (지금 뜨는 것은 06:00 아침 스캔 값 — 12/9 출시 소재는 골든타임 경과로 제외, 성시경 육개장칼면 12/16·CU 파리파리 샌드 12/17·아이스 모찌 12/19)',
+  updated: '2026-12-13 13:00 핫이슈 체크 · 데이터랩 12/12 기준·공개 블로그 비로그인 실측 — 모카 방문자 TODAY 50, 호야 TODAY 7, 테디 위젯 안 보여 기존 값 유지 (CU 머랭롤 12/17·세븐일레븐 글로벌 디저트 감사제 12/14 추가, 파라다이스그레인 식품 순위 이탈로 제외, 생활공작소 생활/건강 2위)',
   accounts: {
     '모카': {
-      visit: { value: 12, goal: 1000, posts: 62, neighbors: 178 },
+      visit: { value: 50, goal: 1000, posts: 62, neighbors: 178 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1003,10 +1003,11 @@ const HQ_GAUGES = {
         { name: '롯데리아 스노우치즈 양념감자', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 머랭롤 2종', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 말차그릭크래커', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 아이스 모찌 3종', tag: 'D-6', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '성심당 말차시루', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '파라다이스그레인', tag: '식품 10위 신규', mood: '지속 가능', vol: '확인 중', stars: 2 },
         { name: '이마트24 유물Z 잉어왔수다', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '이마트24 화이트브레드딸기크림빵', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -1032,18 +1033,17 @@ const HQ_GAUGES = {
       visit: { value: 11, goal: 1000, posts: 40, neighbors: 71 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
-        { name: '생활공작소', tag: '생활/건강 1위', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: 'KT 냅냅 5G 무제한', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '생활공작소', tag: '생활/건강 2위', mood: '지속 가능', vol: '확인 중', stars: 3 },
         { name: '연말 택배 마감·증시 휴장', tag: 'D-11', mood: '단발성', vol: '확인 중', stars: 3 }
       ], weekly: null
     },
     '호야': {
-      visit: { value: 4, goal: 1000, posts: 27, neighbors: 90 },
+      visit: { value: 7, goal: 1000, posts: 27, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
         { name: '독감 고위험군 예방접종', tag: '49주 54.1명·7주 연속↑', mood: '단발성', vol: '83,600', stars: 4 },
-        { name: '국가건강검진 연말 마감', tag: 'D-21', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '국가건강검진 연말 마감', tag: 'D-18', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
         { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 }
