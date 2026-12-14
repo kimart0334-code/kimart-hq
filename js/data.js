@@ -1080,21 +1080,18 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-3', mood: '단발성', vol: '확인 중', stars: 5 },
-        { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+0·60만 개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '롯데리아 스노우치즈 양념감자', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '성심당 말차시루', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 머랭롤 2종', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: 'CU 홈파티 플래터 4종', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 말차그릭크래커', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 아이스 모찌 3종', tag: 'D-5', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 유물Z 잉어왔수다', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 겨울 딸기 디저트 5종', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 화이트브레드딸기크림빵', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-2', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+1·60만 개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '성심당 말차시루', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 머랭롤 2종', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 홈파티 플래터 4종', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 말차그릭크래커', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 아이스 모찌 3종', tag: 'D-4', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 화이트브레드딸기크림빵', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
