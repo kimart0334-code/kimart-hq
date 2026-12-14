@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-15 공개 글 기준',
+    updated: '2026-12-15 05:58 실측 (공개 화면 05:56~05:58)',
     blogs: [
-      { name: '모카', count: 67, today: 0, nbToday: 0, nbTotal: 186, approved: true },
-      { name: '호야', count: 26, today: 0, nbToday: 0, nbTotal: 90 },
-      { name: '테디', count: 5, today: 0, nbToday: 0, nbTotal: 71 }
+      { name: '모카', count: 69, today: 0, nbToday: 0, nbTotal: 186, approved: true },
+      { name: '호야', count: 0, today: 0, nbToday: 0, nbTotal: 90 },
+      { name: '테디', count: 6, today: 0, nbToday: 0, nbTotal: 71 }
     ]
   },
   hotTopics: {
@@ -1057,10 +1057,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-14 19:00 저녁 실측 — 방문자 모카 오늘 108·호야 오늘 28 (공개 블로그 TODAY 위젯, 18:58~19:01 확인) · 테디 오늘 위젯 안 보여 기존 1 유지 · 공개 글 모카 67(오늘 2)·호야 26(오늘 0)·테디 5(오늘 0) · 서로이웃 구분 수치 안 보여 이웃 수 기존 유지 · 지금 뜨는 것 저녁 재확인(치이카와 2차·머랭롤·다마고치포켓몬 12/17, 성시경 12/16, CU 홈파티 12/14) 태그 변동 없음',
+  updated: '2026-12-15 05:58 실측 — 방문자 모카 오늘 26·호야 오늘 1 (공개 블로그 TODAY 위젯, 05:56~05:58 확인) · 테디 오늘 위젯 안 보여 기존 1 유지 · 공개 글 모카 69(오늘 0)·호야 0(오늘 0)·테디 6(오늘 0) · 서로이웃 구분 수치 안 보여 이웃 수 기존 유지',
   accounts: {
     '모카': {
-      visit: { value: 108, goal: 1000, posts: 67, neighbors: 186 },
+      visit: { value: 26, goal: 1000, posts: 69, neighbors: 186 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1108,7 +1108,7 @@ const HQ_GAUGES = {
       }
     },
     '테디': {
-      visit: { value: 1, goal: 1000, posts: 5, neighbors: 71 },
+      visit: { value: 1, goal: 1000, posts: 6, neighbors: 71 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
         { name: '생활공작소', tag: '생활/건강 2위', mood: '지속 가능', vol: '확인 중', stars: 3 },
@@ -1117,7 +1117,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 28, goal: 1000, posts: 26, neighbors: 90 },
+      visit: { value: 1, goal: 1000, posts: 0, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
