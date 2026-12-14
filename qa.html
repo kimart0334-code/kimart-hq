@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HQ QA (temporary)</title>
+<style>
+  html, body { margin: 0; background: #05080c; color: #9ff; font: 12px/1.4 monospace; }
+  iframe { display: block; border: 1px solid #234; background: #000; }
+  pre { white-space: pre-wrap; padding: 8px; }
+</style>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="f390" width="390" height="844" title="qa390"></iframe>
+<iframe id="f1920" width="1920" height="945" title="qa1920"></iframe>
+<script>
+(function () {
+  const SHIM = '<' + 'script>' +
+    'window.__qaErrors=[];' +
+    'window.addEventListener("error",function(e){window.__qaErrors.push("error: "+e.message+" @"+(e.filename||"")+":"+(e.lineno||0));});' +
+    'window.addEventListener("unhandledrejection",function(e){window.__qaErrors.push("rejection: "+String(e.reason));});' +
+    '<' + '/script>';
+
+  function measure(id, width, height) {
+    return new Promise(function (resolve) {
+      const frame = document.getElementById(id);
+      frame.addEventListener('load', function () {
+        const w = frame.contentWindow;
+        const d = w.document;
+        setTimeout(function () {
+          const imgs = Array.prototype.map.call(d.images, function (i) {
+            const r = i.getBoundingClientRect();
+            return {
+              src: String(i.currentSrc || i.src).split('/').pop(),
+              nw: i.naturalWidth,
+              renderedW: Math.round(r.width)
+            };
+          });
+          const broken = imgs.filter(function (i) { return i.renderedW > 0 && i.nw === 0; });
+          const hidden = imgs.filter(function (i) { return i.renderedW === 0; });
+          const txt = d.body ? d.body.innerText : '';
+          resolve({
+            width: width,
+            innerWidth: w.innerWidth,
+            innerHeight: w.innerHeight,
+            docScrollWidth: d.documentElement.scrollWidth,
+            bodyScrollWidth: d.body ? d.body.scrollWidth : null,
+            overflowX: d.documentElement.scrollWidth > w.innerWidth,
+            imgTotal: imgs.length,
+            brokenCount: broken.length,
+            broken: broken.slice(0, 8),
+            hiddenZeroSize: hidden.map(function (i) { return i.src; }).slice(0, 8),
+            jsErrors: (w.__qaErrors || []).slice(0, 10),
+            markerSignal: txt.indexOf('12/14(월) 17:00 정기 동기화') >= 0,
+            markerJobs: txt.indexOf('PS 원고 4편') >= 0 && txt.indexOf('소형가전 3편') >= 0 && txt.indexOf('업데이트 12/14 17:00') >= 0,
+            markerTables: (d.querySelectorAll('section, .card, article').length),
+            title: d.title
+          });
+        }, 7000);
+      }, { once: true });
+
+      fetch('./index.html?qa=1', { cache: 'no-store' })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          const injected = html.replace('<head>', '<head><base href="./">' + SHIM);
+          frame.srcdoc = injected;
+        })
+        .catch(function (e) {
+          resolve({ width: width, fatal: 'fetch failed: ' + e.message });
+        });
+    });
+  }
+
+  Promise.all([measure('f390', 390, 844), measure('f1920', 1920, 945)])
+    .then(function (res) {
+      document.getElementById('out').textContent = 'QA_RESULT ' + JSON.stringify(res, null, 1);
+    })
+    .catch(function (e) {
+      document.getElementById('out').textContent = 'QA_ERROR ' + e.message;
+    });
+})();
+</script>
+</body>
+</html>
