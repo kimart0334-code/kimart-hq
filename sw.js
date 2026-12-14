@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v326 · 12/14 22:00 하루 마무리 (발행 모카 2편·이웃 모카 13/테디 12·테디 GTA6 임시저장·모카 3편 말투 교체, 정정 5건) */
-const CACHE = 'kimart-hq-v326';
+/* build rev: v327 · 12/15 00:00 자정 초기화 (오늘 발행·이웃·리워드·클립 진행 리셋, 못산템 D+5(0/1)) */
+const CACHE = 'kimart-hq-v327';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=326',
-  './js/data.js?v=326',
-  './js/app.js?v=326',
-  './manifest.json?v=326',
-  './assets/jarvis_hologram.png?v=326',
-  './assets/icon-192.png?v=326',
-  './assets/icon-512.png?v=326',
-  './assets/apple-touch-icon.png?v=326',
-  './assets/favicon-32.png?v=326'
+  './css/styles.css?v=327',
+  './js/data.js?v=327',
+  './js/app.js?v=327',
+  './manifest.json?v=327',
+  './assets/jarvis_hologram.png?v=327',
+  './assets/icon-192.png?v=327',
+  './assets/icon-512.png?v=327',
+  './assets/apple-touch-icon.png?v=327',
+  './assets/favicon-32.png?v=327'
 ];
 
 self.addEventListener('install', (event) => {
