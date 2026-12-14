@@ -1032,10 +1032,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-14 06:00 아침 실측 — 방문자 모카 오늘 22·호야 오늘 4·테디 오늘 1 (모바일 프로필 공개 화면) · 공개 글 모카 65·호야 26·테디 3',
+  updated: '2026-12-14 13:00 점심 실측 — 방문자 모카 오늘 52·호야 오늘 16 (공개 블로그 TODAY 위젯, 12:58 확인) · 테디 오늘 위젯 안 보여 기존 1 유지 · 공개 글 모카 65·호야 26·테디 3',
   accounts: {
     '모카': {
-      visit: { value: 22, goal: 1000, posts: 65, neighbors: 186 },
+      visit: { value: 52, goal: 1000, posts: 65, neighbors: 186 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1063,6 +1063,8 @@ const HQ_GAUGES = {
         { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 머랭롤 2종', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'CU 홈파티 플래터 4종', tag: 'D+0', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 말차그릭크래커', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 아이스 모찌 3종', tag: 'D-5', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '이마트24 유물Z 잉어왔수다', tag: 'D+3', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -1085,15 +1087,16 @@ const HQ_GAUGES = {
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
         { name: '생활공작소', tag: '생활/건강 2위', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '연말 택배 마감·증시 휴장', tag: 'D-11', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '연말 택배 마감·증시 휴장', tag: 'D-11', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '스노우체인', tag: '생활/건강 6위 재진입', mood: '단발성', vol: '확인 중', stars: 2 }
       ], weekly: null
     },
     '호야': {
-      visit: { value: 4, goal: 1000, posts: 26, neighbors: 90 },
+      visit: { value: 16, goal: 1000, posts: 26, neighbors: 90 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
-        { name: '독감 고위험군 예방접종', tag: '49주 54.1명·7주 연속↑', mood: '단발성', vol: '83,600', stars: 4 },
+        { name: '독감 고위험군 예방접종', tag: '정점 전·사망 86명', mood: '단발성', vol: '83,600', stars: 4 },
         { name: '국가건강검진 연말 마감', tag: 'D-18', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
