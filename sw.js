@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v335 · 12/15 17:00 정기 동기화 (못산템 판매 우선 전환 — 마진 15% 하한·하루 10건, GB70 13,900원·스퀴지 12,900원, 스마트스토어센터 로그인 완료·욕실 선반 탈락 / 블로그 모카 규칙 10개·13:55 일괄 판정 뒤 테디 진격 v4·클리오 3·4번 v2·모카 하정우 원고 제출 / 체험단 레뷰 5건 대행 0건 제출·원장님 답 3건 대기) */
-const CACHE = 'kimart-hq-v335';
+/* build rev: v336 · 12/15 17:00 정기 동기화 (못산템 판매 우선 전환 — 마진 15% 하한·하루 10건, GB70 13,900원·스퀴지 12,900원, 스마트스토어센터 로그인 완료·욕실 선반 탈락 / 블로그 모카 규칙 10개·13:55 일괄 판정 뒤 테디 진격 v4·클리오 3·4번 v2·모카 하정우 원고 제출 / 체험단 레뷰 5건 대행 0건 제출·원장님 답 3건 대기) */
+const CACHE = 'kimart-hq-v336';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=335',
-  './js/data.js?v=335',
-  './js/app.js?v=335',
-  './manifest.json?v=335',
-  './assets/jarvis_hologram.png?v=335',
-  './assets/icon-192.png?v=335',
-  './assets/icon-512.png?v=335',
-  './assets/apple-touch-icon.png?v=335',
-  './assets/favicon-32.png?v=335'
+  './css/styles.css?v=336',
+  './js/data.js?v=336',
+  './js/app.js?v=336',
+  './manifest.json?v=336',
+  './assets/jarvis_hologram.png?v=336',
+  './assets/icon-192.png?v=336',
+  './assets/icon-512.png?v=336',
+  './assets/apple-touch-icon.png?v=336',
+  './assets/favicon-32.png?v=336'
 ];
 
 self.addEventListener('install', (event) => {
