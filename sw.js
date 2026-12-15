@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v338 · 12/15 19:00 저녁 실측 (모카 71편·오늘 2·방문자 282 / 테디 8편·오늘 2·방문자 13 / 호야 공개 0편·방문자 1, 서로이웃 미표시 기존 유지, 핫이슈 블루보틀·디저트39 D-day 추가) */
-const CACHE = 'kimart-hq-v338';
+/* build rev: v339 · 12/15 22:00 동기화 (검수 체제 카리나+원이 투톱·클로드 12/19 10:00까지 정지, 스퀴지 2개 세트 등록 완료·GB70 KC 대기·쇼핑커넥트 제휴 등록 후 클립 미발행, 클리오 2편 폐기·소재 분리 재교육 뒤 IT 2편 22:07 제출, 모카 하정우·이마트24·성시경 임시저장 교체, 체험단 4건 추가) */
+const CACHE = 'kimart-hq-v339';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=338',
-  './js/data.js?v=338',
-  './js/app.js?v=338',
-  './manifest.json?v=338',
-  './assets/jarvis_hologram.png?v=338',
-  './assets/icon-192.png?v=338',
-  './assets/icon-512.png?v=338',
-  './assets/apple-touch-icon.png?v=338',
-  './assets/favicon-32.png?v=338'
+  './css/styles.css?v=339',
+  './js/data.js?v=339',
+  './js/app.js?v=339',
+  './manifest.json?v=339',
+  './assets/jarvis_hologram.png?v=339',
+  './assets/icon-192.png?v=339',
+  './assets/icon-512.png?v=339',
+  './assets/apple-touch-icon.png?v=339',
+  './assets/favicon-32.png?v=339'
 ];
 
 self.addEventListener('install', (event) => {
