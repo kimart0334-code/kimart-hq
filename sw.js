@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v332 · 12/15 11:00 정기 동기화 (기준일 12/15 분산주의 — 못산템 1·2호 립싱크 v3 완료·v2 폐기, 블로그 90점 통과 기준·아침 4편 v2 재제출·모카 교체 2건, 체험단 8건 제출·레뷰 미선정, 못산템 0/1 D+5·K-Zen 10/50 보류) */
-const CACHE = 'kimart-hq-v332';
+/* build rev: v333 · 12/15 13:00 핫이슈 체크 (데이터랩 12/14 기준 생활공작소 1위 탈환·모카 오늘 방문자 117, 세븐일레븐 글로벌 간식 3종·스타벅스 럭키 쉽 케이크·프롬비 부분가열 가습기 hot 반영) */
+const CACHE = 'kimart-hq-v333';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=331',
-  './js/data.js?v=331',
-  './js/app.js?v=331',
-  './manifest.json?v=331',
-  './assets/jarvis_hologram.png?v=331',
-  './assets/icon-192.png?v=331',
-  './assets/icon-512.png?v=331',
-  './assets/apple-touch-icon.png?v=331',
-  './assets/favicon-32.png?v=331'
+  './css/styles.css?v=333',
+  './js/data.js?v=333',
+  './js/app.js?v=333',
+  './manifest.json?v=333',
+  './assets/jarvis_hologram.png?v=333',
+  './assets/icon-192.png?v=333',
+  './assets/icon-512.png?v=333',
+  './assets/apple-touch-icon.png?v=333',
+  './assets/favicon-32.png?v=333'
 ];
 
 self.addEventListener('install', (event) => {
