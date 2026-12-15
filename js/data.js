@@ -16,7 +16,7 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-16 공개 글 기준',
+    updated: '2026-12-16 06:00 공개 실측',
     blogs: [
       { name: '모카', count: 71, today: 0, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 0, today: 0, nbToday: 0, nbTotal: 91 },
@@ -1151,10 +1151,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-15(화) 19:00 저녁 실측·핫이슈 체크 (18:58~19:00 공개 화면) — 22:00 동기화 시점 새 실측 없음(19:00 값 유지) — 방문자 모카 오늘 282(TOTAL 7,034)·테디 오늘 13·호야 오늘 1 · 글 모카 71(오늘 2)·테디 8(오늘 2)·호야 0(오늘 0) · 서로이웃 미표시로 이웃 수 기존 유지(전체 이웃은 다른 지표라 미반영) · 핫이슈 블루보틀 겨울 한정 3종·디저트39 크리스마스 케이크 2종 D-day 추가, 이마트24 딸기크림빵 D+3 마지막 날 유지',
+  updated: '2026-12-16(수) 06:00 공개 실측 (05:56~05:58) — 방문자 모카 오늘 143(TOTAL 7,266)·호야 오늘 0(TOTAL 1,036)·테디 미표시로 기존 13 유지 · 글 모카 71(오늘 0)·테디 8(오늘 0)·호야 0(오늘 0) · 서로이웃 3곳 모두 미표시로 이웃 수 기존 유지(전체 이웃은 다른 지표라 미반영)',
   accounts: {
     '모카': {
-      visit: { value: 282, goal: 1000, posts: 71, neighbors: 199 },
+      visit: { value: 143, goal: 1000, posts: 71, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1212,7 +1212,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 1, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
