@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v337 · 12/15 17:00 정기 동기화 (못산템 판매 우선 전환 — 마진 15% 하한·하루 10건, GB70 13,900원·스퀴지 12,900원, 스마트스토어센터 로그인 완료·욕실 선반 탈락 / 블로그 모카 규칙 10개·13:55 일괄 판정 뒤 테디 진격 v4·클리오 3·4번 v2·모카 하정우 원고 제출 / 체험단 레뷰 5건 대행 0건 제출·원장님 답 3건 대기) */
-const CACHE = 'kimart-hq-v337';
+/* build rev: v338 · 12/15 19:00 저녁 실측 (모카 71편·오늘 2·방문자 282 / 테디 8편·오늘 2·방문자 13 / 호야 공개 0편·방문자 1, 서로이웃 미표시 기존 유지, 핫이슈 블루보틀·디저트39 D-day 추가) */
+const CACHE = 'kimart-hq-v338';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=337',
-  './js/data.js?v=337',
-  './js/app.js?v=337',
-  './manifest.json?v=337',
-  './assets/jarvis_hologram.png?v=337',
-  './assets/icon-192.png?v=337',
-  './assets/icon-512.png?v=337',
-  './assets/apple-touch-icon.png?v=337',
-  './assets/favicon-32.png?v=337'
+  './css/styles.css?v=338',
+  './js/data.js?v=338',
+  './js/app.js?v=338',
+  './manifest.json?v=338',
+  './assets/jarvis_hologram.png?v=338',
+  './assets/icon-192.png?v=338',
+  './assets/icon-512.png?v=338',
+  './assets/apple-touch-icon.png?v=338',
+  './assets/favicon-32.png?v=338'
 ];
 
 self.addEventListener('install', (event) => {
