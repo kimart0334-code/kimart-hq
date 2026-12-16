@@ -1167,10 +1167,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-16(수) 06:00 공개 실측 (05:56~05:58) — 방문자 모카 오늘 143(TOTAL 7,266)·호야 오늘 0(TOTAL 1,036)·테디 미표시로 기존 13 유지 · 글 모카 71(오늘 0)·테디 8(오늘 0)·호야 0(오늘 0) · 서로이웃 3곳 모두 미표시로 이웃 수 기존 유지(전체 이웃은 다른 지표라 미반영)',
+  updated: '2026-12-16(수) 13:00 핫이슈 체크 공개 실측 — 방문자 모카 오늘 267·호야 오늘 0·테디 미표시로 기존 13 유지 · 데이터랩 12/15 기준 식품 과메기 1위 유지, 생활/건강 스노우체인 5→1위·생활공작소 1→6위 · GS25 할맥 파인애플 오늘 출시 hot 추가',
   accounts: {
     '모카': {
-      visit: { value: 143, goal: 1000, posts: 71, neighbors: 199 },
+      visit: { value: 267, goal: 1000, posts: 71, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1192,6 +1192,7 @@ const HQ_GAUGES = {
       hot: [
         { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-1', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'GS25 역전할머니맥주 할맥 파인애플', tag: 'D-day·4,500원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+2·60만 개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 글로벌 간식 3종', tag: '청사과젤리 D-day·치로루 12/22', mood: '단발성', vol: '확인 중', stars: 4 },
@@ -1205,7 +1206,8 @@ const HQ_GAUGES = {
         { name: 'CU 말차그릭크래커', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: 'CU 아이스 모찌 3종', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '블루보틀 겨울 한정 3종(윈터 말차 라떼 등)', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '디저트39 크리스마스 케이크 2종', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '디저트39 크리스마스 케이크 2종', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 소주한잔 26도(임창정)', tag: 'D-2·단독', mood: '단발성', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -1222,9 +1224,9 @@ const HQ_GAUGES = {
       visit: { value: 13, goal: 1000, posts: 8, neighbors: 77 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
-        { name: '생활공작소', tag: '생활/건강 1위 탈환', mood: '지속 가능', vol: '확인 중', stars: 3 },
+        { name: '생활공작소', tag: '생활/건강 1→6위 하락', mood: '지속 가능', vol: '확인 중', stars: 3 },
         { name: '연말 택배 마감·증시 휴장', tag: 'D-11', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '스노우체인', tag: '생활/건강 5위 상승', mood: '단발성', vol: '확인 중', stars: 2 }
+        { name: '스노우체인', tag: '생활/건강 5→1위 급상승', mood: '단발성', vol: '확인 중', stars: 3 }
       ], weekly: null
     },
     '호야': {
@@ -1233,11 +1235,11 @@ const HQ_GAUGES = {
       rank: null,
       hot: [
         { name: '독감 고위험군 예방접종', tag: '정점 전·사망 86명', mood: '단발성', vol: '83,600', stars: 4 },
-        { name: '국가건강검진 연말 마감', tag: 'D-16', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '국가건강검진 연말 마감', tag: 'D-15', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
         { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 },
-        { name: '프롬비 부분가열 가습기 스마트히트', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '프롬비 부분가열 가습기 스마트히트', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 }
       ],
       weekly: null
     }
