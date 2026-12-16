@@ -1,18 +1,18 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
-/* build rev: v349 · 12/16 17:00 정기 동기화 (체험단 대장 242행·카카오 100건 별도 장부, 클리오 임시저장 2건) — v348 data.js 문자열 오류 수정 재배포 */
-const CACHE = 'kimart-hq-v349';
+/* build rev: v350 · 12/16 17:00 정기 동기화 최종 (체험단 대장 242행·카카오 100건 별도 장부, 클리오 임시저장 2건) */
+const CACHE = 'kimart-hq-v350';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=349',
-  './js/data.js?v=349',
-  './js/app.js?v=349',
-  './manifest.json?v=349',
-  './assets/jarvis_hologram.png?v=349',
-  './assets/icon-192.png?v=349',
-  './assets/icon-512.png?v=349',
-  './assets/apple-touch-icon.png?v=349',
-  './assets/favicon-32.png?v=349'
+  './css/styles.css?v=350',
+  './js/data.js?v=350',
+  './js/app.js?v=350',
+  './manifest.json?v=350',
+  './assets/jarvis_hologram.png?v=350',
+  './assets/icon-192.png?v=350',
+  './assets/icon-512.png?v=350',
+  './assets/apple-touch-icon.png?v=350',
+  './assets/favicon-32.png?v=350'
 ];
 
 self.addEventListener('install', (event) => {
