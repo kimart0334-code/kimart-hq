@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-16 06:00 공개 실측',
+    updated: '2026-12-16 19:00 공개 실측',
     blogs: [
-      { name: '모카', count: 71, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '모카', count: 73, today: 2, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 0, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 8, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '테디', count: 9, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1174,10 +1174,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-16(수) 13:00 핫이슈 체크 공개 실측 — 방문자 모카 오늘 267·호야 오늘 0·테디 미표시로 기존 13 유지 · 데이터랩 12/15 기준 식품 과메기 1위 유지, 생활/건강 스노우체인 5→1위·생활공작소 1→6위 · GS25 할맥 파인애플 오늘 출시 hot 추가',
+  updated: '2026-12-16(수) 19:00 저녁 공개 실측 — 방문자 모카 오늘 372·호야 오늘 4·테디 미표시로 기존 13 유지 · 모카 글 73편(오늘 2)·테디 9편(오늘 1)·호야 0편 · 서로이웃은 공개 화면에 전체 이웃만 표시돼 기존 값 유지 · 치이카와 해피밀 2차 판매방식 변경(12/17 오전 7시·1인 4세트·카운터 주문) hot 반영',
   accounts: {
     '모카': {
-      visit: { value: 267, goal: 1000, posts: 71, neighbors: 199 },
+      visit: { value: 372, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1197,9 +1197,9 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-1', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-1·오전7시·1인4세트', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: 'GS25 역전할머니맥주 할맥 파인애플', tag: 'D-day·4,500원', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'GS25 역전할머니맥주 할맥 파인애플', tag: 'D-day·4,500원·2종 12/23', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+2·60만 개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 글로벌 간식 3종', tag: '청사과젤리 D-day·치로루 12/22', mood: '단발성', vol: '확인 중', stars: 4 },
@@ -1228,7 +1228,7 @@ const HQ_GAUGES = {
       }
     },
     '테디': {
-      visit: { value: 13, goal: 1000, posts: 8, neighbors: 77 },
+      visit: { value: 13, goal: 1000, posts: 9, neighbors: 77 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
         { name: '생활공작소', tag: '생활/건강 1→6위 하락', mood: '지속 가능', vol: '확인 중', stars: 3 },
@@ -1237,7 +1237,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 4, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
