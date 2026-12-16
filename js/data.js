@@ -16,7 +16,7 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-17 공개 글 기준',
+    updated: '2026-12-17 06:00 공개 실측',
     blogs: [
       { name: '모카', count: 73, today: 0, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 0, today: 0, nbToday: 0, nbTotal: 91 },
@@ -1181,10 +1181,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-16(수) 19:00 저녁 공개 실측 — 방문자 모카 오늘 372·호야 오늘 4·테디 미표시로 기존 13 유지 · 모카 글 73편(오늘 2)·테디 9편(오늘 1)·호야 0편 · 서로이웃은 공개 화면에 전체 이웃만 표시돼 기존 값 유지 · 치이카와 해피밀 2차 판매방식 변경(12/17 오전 7시·1인 4세트·카운터 주문) hot 반영',
+  updated: '2026-12-17(목) 06:00 공개 실측 (05:56~05:59) — 방문자 모카 오늘 34(TOTAL 7,598)·호야 오늘 0(TOTAL 1,040)·테디 미표시로 기존 13 유지 · 글 모카 73(오늘 0)·테디 9(오늘 0)·호야 0(오늘 0) · 서로이웃 3곳 모두 미표시로 이웃 수 기존 유지(전체 이웃은 다른 지표라 미반영)',
   accounts: {
     '모카': {
-      visit: { value: 372, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 34, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1204,24 +1204,28 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: '맥도날드 치이카와 해피밀 2차', tag: '2차 D-1·오전7시·1인4세트', mood: '단발성', vol: '확인 중', stars: 5 },
-        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: 'GS25 역전할머니맥주 할맥 파인애플', tag: 'D-day·4,500원·2종 12/23', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+2·60만 개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '세븐일레븐 글로벌 간식 3종', tag: '청사과젤리 D-day·치로루 12/22', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '하정우 마키키 와인 팝업', tag: '팝업 D-2·전국 12/24', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '맥도날드 치이카와 해피밀 2차', tag: 'D-day·오전7시·1인4세트·카운터만', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: 'CU 머랭롤 2종', tag: 'D-day·피스타치오 먼저·4,900원', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'CU 다마고치·포켓몬 크리스마스 케이크', tag: 'D-day·순차 출시', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'GS25 한정선 생초코 헤이즐넛 찹쌀떡', tag: 'D-day·3,900원', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '세븐일레븐 성시경 라면 2탄 육개장칼면', tag: 'D+1·3,900원', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: 'GS25 역전할머니맥주 할맥 파인애플', tag: 'D+1·4,500원·2종 12/23', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '세븐일레븐 생초코파이 스트로베리', tag: 'D+3·60만 개 한정·마지막 날', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '세븐일레븐 글로벌 간식 3종', tag: '청사과젤리 D+1·치로루 12/22', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '하정우 마키키 와인 팝업', tag: '팝업 D-1·전국 12/24', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '스타벅스 럭키 쉽 케이크', tag: '예약 ~12/23', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '성심당 말차시루', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 머랭롤 2종', tag: 'D-1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 홈파티 플래터 4종', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 말차그릭크래커', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: 'CU 아이스 모찌 3종', tag: 'D-3', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '블루보틀 겨울 한정 3종(윈터 말차 라떼 등)', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '디저트39 크리스마스 케이크 2종', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '이마트24 소주한잔 26도(임창정)', tag: 'D-2·단독', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '이마트24 요거딸기 쫀득쿠키·딸기솔티밀크콘', tag: 'D-1·3,300/2,500원', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '이마트24 소주한잔 26도(임창정)', tag: 'D-1·단독·16,800원', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 파리파리 샌드(모리나가)', tag: 'D-day', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'GS25 로로멜로 아이스 브륄레 딸기맛(몰랑이)', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '버거킹 솔티드 카라멜 피칸 파이로얄', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 말차그릭크래커', tag: 'D+1', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '성심당 말차시루', tag: 'D+3·마지막 날', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '세븐일레븐 글로벌 디저트 감사제', tag: 'D+3·~12/31', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 홈파티 플래터 4종', tag: 'D+3·마지막 날', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'CU 아이스 모찌 3종', tag: 'D-2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '블루보틀 겨울 한정 3종(윈터 말차 라떼 등)', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '디저트39 크리스마스 케이크 2종', tag: 'D+2', mood: '단발성', vol: '확인 중', stars: 3 }
       ],
       weekly: {
         period: '11월 30일(월) ~ 12월 6일(일)',
@@ -1244,7 +1248,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 4, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
