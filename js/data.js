@@ -1249,7 +1249,7 @@ const HQ_GAUGES = {
   updated: '2026-12-17(목) 22:00 하루 마무리 — 19:00 공개 실측 방문자 모카 235·호야 7·테디 미표시, 글 모카 75·테디 10·호야 1(오늘 발행 2/1/1) · 피클 22:00 기록(13:00 값 유지 표기는 정정됨): 17:00~22:00 추가 실측 없음(방문자 모카 114(TOTAL 7,678)·호야 1(TOTAL 1,041)·테디 미표시로 기존 13 유지, 글 모카 73·테디 9·호야 0) · 서로이웃 미표시로 기존 유지 · 인스타 팔로워 18:41 모트 8·집템 6(아침과 동일, 저녁 회차 미실시) · 못산템 스토어 판매 0건(20:00 저녁 회차 발행 보류·가격 복원 스토어 반영 0/2)',
   accounts: {
     '모카': {
-      visit: { value: 114, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 27, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1312,7 +1312,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 1, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
