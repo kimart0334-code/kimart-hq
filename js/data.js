@@ -1287,10 +1287,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-18(금) 19:00 저녁 갱신 — 공개 블로그 실측 글 모카78(오늘3)·테디11(오늘1)·호야2(오늘1), 오늘 방문자 모카192·호야4·테디 미표시(기존 유지), 서로이웃 미표시로 기존 유지 · 지금 뜨는 것: 매머드커피 베이커리 7종·오뚜기 비밀 즉석스프 2종·버거킹 플레임그라운드 6종 D-day 추가(뉴스 재확인), 골든타임 지난 소재 없음',
+  updated: '2026-12-19(토) 06:00 주간 갱신 — 공개 블로그 실측 글 모카78(오늘0)·테디11(오늘0)·호야2(오늘0), 오늘 방문자 모카21·호야0·테디 미표시(기존 유지), 서로이웃 미표시로 기존 유지',
   accounts: {
     '모카': {
-      visit: { value: 192, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 21, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1356,7 +1356,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 4, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
