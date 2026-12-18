@@ -18,9 +18,9 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-18 공개 글 기준',
     blogs: [
-      { name: '모카', count: 75, today: 0, nbToday: 0, nbTotal: 199, approved: true },
-      { name: '호야', count: 1, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 10, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '모카', count: 78, today: 3, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '호야', count: 2, today: 1, nbToday: 0, nbTotal: 91 },
+      { name: '테디', count: 11, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1282,10 +1282,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-18(금) 13:00 핫이슈 체크 — 데이터랩 12/17 기준 식품·생활/건강 갱신(빨래건조대 1위·치이카와 5위), 독감 50주차 48.6명 감소 반영, 프롬비 D+4 제외 · 공개 블로그 오늘 방문자 모카 115·호야 2·테디 미표시(기존 유지)',
+  updated: '2026-12-18(금) 19:00 저녁 갱신 — 공개 블로그 실측 글 모카78(오늘3)·테디11(오늘1)·호야2(오늘1), 오늘 방문자 모카192·호야4·테디 미표시(기존 유지), 서로이웃 미표시로 기존 유지 · 지금 뜨는 것: 매머드커피 베이커리 7종·오뚜기 비밀 즉석스프 2종·버거킹 플레임그라운드 6종 D-day 추가(뉴스 재확인), 골든타임 지난 소재 없음',
   accounts: {
     '모카': {
-      visit: { value: 115, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 192, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1305,6 +1305,9 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: '매머드커피 베이커리·디저트 7종', tag: 'D-day·붕어빵 12/29 추가', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '오뚜기 비밀 즉석스프 2종', tag: 'D-day·글루텐프리 양송이/콘크림', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '버거킹 플레임그라운드 전용 6종', tag: 'D-day·성수 플래그십 한정', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '맘스터치 핫치즈 골든밤', tag: 'D-day·순살치킨 2종', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '맥도날드 치이카와 해피밀 2차', tag: 'D+1·생활/건강 8→5위', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: '롯데리아 리아 불고기 레드·두툼새우 재출시', tag: 'D+1·누적 300만 개', mood: '단발성', vol: '확인 중', stars: 4 },
@@ -1350,7 +1353,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 2, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 4, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
