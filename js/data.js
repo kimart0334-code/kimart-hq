@@ -16,9 +16,9 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-20 공개 글 기준',
+    updated: '2026-12-20 06:00 공개 글 기준',
     blogs: [
-      { name: '모카', count: 84, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '모카', count: 83, today: 0, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 2, today: 0, nbToday: 0, nbTotal: 91 },
       { name: '테디', count: 12, today: 0, nbToday: 0, nbTotal: 77 }
     ]
@@ -1295,10 +1295,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-19(토) 19:00 저녁 갱신 — 오늘 방문자 모카126(공개 위젯 실측)·테디/호야 미표시(기존 유지), 공개 글 모카84(오늘6)·테디12(오늘1)·호야2(오늘0), 서로이웃 수 미표시로 기존 유지',
+  updated: '2026-12-20(일) 06:00 주간 갱신 — 오늘 방문자 모카14(공개 위젯 실측)·테디/호야 미표시(기존 유지), 공개 글 모카83(오늘0)·테디12(오늘0)·호야2(오늘0), 서로이웃 수 미표시로 기존 유지',
   accounts: {
     '모카': {
-      visit: { value: 126, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 14, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
