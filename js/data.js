@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-19 공개 글 기준',
+    updated: '2026-12-19 19:00 공개 글 기준',
     blogs: [
-      { name: '모카', count: 78, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '모카', count: 84, today: 6, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 2, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 11, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '테디', count: 12, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1290,10 +1290,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-19(토) 13:00 핫이슈 갱신 — 오늘 방문자 모카75(공개 위젯 실측)·테디/호야 미표시(기존 유지), 데이터랩 12/18 기준 해각포 식품 1위·텀블러 생활/건강 1위',
+  updated: '2026-12-19(토) 19:00 저녁 갱신 — 오늘 방문자 모카126(공개 위젯 실측)·테디/호야 미표시(기존 유지), 공개 글 모카84(오늘6)·테디12(오늘1)·호야2(오늘0), 서로이웃 수 미표시로 기존 유지',
   accounts: {
     '모카': {
-      visit: { value: 75, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 126, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1313,6 +1313,8 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: 'CU 귀멸의 칼날 삼립 3종', tag: 'CU 공식 NEW 확인 12/19·2,600~3,800원', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '이디야 메리베리 말차·홀리데이 애플뱅쇼', tag: '크리스마스 시즌 음료 2종', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '베지밀 산리오 시즌그리팅', tag: '사전주문 ~12/20·1,000개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '해태 오예스 빅위시케이크', tag: 'D+3·3배 크기·개당 3,000원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '매머드커피 베이커리·디저트 7종', tag: 'D+1·붕어빵 12/29 추가', mood: '단발성', vol: '확인 중', stars: 3 },
