@@ -1298,10 +1298,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-20(일) 19:00 저녁 갱신 — 오늘 방문자 모카125·호야5(공개 위젯 실측)·테디 미표시(기존 유지), 테디 인왕3 DLC 오늘 발행으로 공개 글 13개, 지금 뜨는 것 저녁 재확인(리센느 호빵 D-3·오설록 해리포터 D-1 추가)',
+  updated: '2026-12-21(월) 06:00 아침 갱신 — 오늘 방문자 모카18·호야0(공개 위젯 실측)·테디 미표시(기존 유지), 공개 글 모카83·테디13·호야2·오늘 발행 0편, 서로이웃 미표시로 기존 값 유지',
   accounts: {
     '모카': {
-      visit: { value: 125, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 18, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1372,7 +1372,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 5, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
