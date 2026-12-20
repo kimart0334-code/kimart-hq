@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-20 06:00 공개 글 기준',
+    updated: '2026-12-20 19:00 공개 글 기준',
     blogs: [
       { name: '모카', count: 83, today: 0, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 2, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 12, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '테디', count: 13, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1296,10 +1296,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-20(일) 13:00 핫이슈 갱신 — 오늘 방문자 모카58·호야3(공개 위젯 실측)·테디 미표시(기존 유지), 데이터랩 12/19 기준 식품 해각포 1위 유지·생활/건강 빨래건조대 1위 탈환',
+  updated: '2026-12-20(일) 19:00 저녁 갱신 — 오늘 방문자 모카125·호야5(공개 위젯 실측)·테디 미표시(기존 유지), 테디 인왕3 DLC 오늘 발행으로 공개 글 13개, 지금 뜨는 것 저녁 재확인(리센느 호빵 D-3·오설록 해리포터 D-1 추가)',
   accounts: {
     '모카': {
-      visit: { value: 58, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 125, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1319,11 +1319,12 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
-        { name: 'CU 리센느 호빵 3종·협업 14종', tag: 'D-3·12/23 호빵·누적 800만 개·띠부씰 190종', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: 'CU 리센느 호빵 3종·협업 14종', tag: 'D-3·12/23 호빵 3종·12/29 삼각김밥 6종·누적 800만 개·띠부씰 190종', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: 'CU 귀멸의 칼날 삼립 3종', tag: 'CU 공식 NEW 확인 12/19·2,600~3,800원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: 'CU 연세 딸기라떼 산도', tag: 'CU 공식 NEW 확인 12/19·3,900원', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '베지밀 산리오 시즌그리팅', tag: '사전주문 오늘 마감 ~12/20·1,000개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '성심당 딸기시루 막내', tag: 'D-1·12/21 판매 시작(대전)', mood: '단발성', vol: '확인 중', stars: 4 },
+        { name: '오설록 해리포터 컬렉션', tag: 'D-1·12/21 정식 출시·연말 한정', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 치로루초코딸기모찌', tag: 'D-2·12/22·2,500원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 헬로키티 다이어리 2차', tag: 'D-3·12/23·1차 6만 개 완판', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: 'GS25 오렌지자몽하이볼 할맥', tag: 'D-3·12/23·4,500원', mood: '단발성', vol: '확인 중', stars: 4 },
@@ -1369,7 +1370,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 3, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 5, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
