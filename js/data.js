@@ -1295,10 +1295,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-20(일) 06:00 주간 갱신 — 오늘 방문자 모카14(공개 위젯 실측)·테디/호야 미표시(기존 유지), 공개 글 모카83(오늘0)·테디12(오늘0)·호야2(오늘0), 서로이웃 수 미표시로 기존 유지',
+  updated: '2026-12-20(일) 13:00 핫이슈 갱신 — 오늘 방문자 모카58·호야3(공개 위젯 실측)·테디 미표시(기존 유지), 데이터랩 12/19 기준 식품 해각포 1위 유지·생활/건강 빨래건조대 1위 탈환',
   accounts: {
     '모카': {
-      visit: { value: 14, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 58, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1318,6 +1318,7 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: 'CU 리센느 호빵 3종·협업 14종', tag: 'D-3·12/23 호빵·누적 800만 개·띠부씰 190종', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: 'CU 귀멸의 칼날 삼립 3종', tag: 'CU 공식 NEW 확인 12/19·2,600~3,800원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: 'CU 연세 딸기라떼 산도', tag: 'CU 공식 NEW 확인 12/19·3,900원', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '베지밀 산리오 시즌그리팅', tag: '사전주문 오늘 마감 ~12/20·1,000개 한정', mood: '단발성', vol: '확인 중', stars: 4 },
@@ -1358,21 +1359,21 @@ const HQ_GAUGES = {
       visit: { value: 13, goal: 1000, posts: 9, neighbors: 77 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
-        { name: '빨래건조대', tag: '생활/건강 1→2위', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '생활공작소', tag: '생활/건강 4위 유지', mood: '지속 가능', vol: '확인 중', stars: 3 },
-        { name: '에이스 컴뱃 8 체험판', tag: 'D+1·PS5 미션4까지 무료', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '페이트/엑스트라 레코드 체험판', tag: 'D+1·제품판 1/28', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '빨래건조대', tag: '생활/건강 2→1위 탈환', mood: '지속 가능', vol: '확인 중', stars: 3 },
+        { name: '생활공작소', tag: '생활/건강 4→5위', mood: '지속 가능', vol: '확인 중', stars: 3 },
+        { name: '에이스 컴뱃 8 체험판', tag: 'D+2·PS5 미션4까지 무료', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: '페이트/엑스트라 레코드 체험판', tag: 'D+2·제품판 1/28', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '연말 택배 마감·증시 휴장', tag: 'D-10', mood: '단발성', vol: '확인 중', stars: 3 },
-        { name: '스노우체인', tag: '생활/건강 8→6위', mood: '단발성', vol: '확인 중', stars: 3 }
+        { name: '크리스마스트리', tag: '생활/건강 4위 재진입·시즌 피크', mood: '단발성', vol: '확인 중', stars: 3 }
       ], weekly: null
     },
     '호야': {
-      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 3, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
         { name: '독감 고위험군 예방접종', tag: '50주차 48.6명 감소·정점 전', mood: '단발성', vol: '83,600', stars: 4 },
-        { name: '국가건강검진 연말 마감', tag: 'D-12', mood: '단발성', vol: '76,600', stars: 4 },
+        { name: '국가건강검진 연말 마감', tag: 'D-11', mood: '단발성', vol: '76,600', stars: 4 },
         { name: '비타민D 수치', tag: '겨울 부족', mood: '지속 가능', vol: '99,500', stars: 4 },
         { name: '대상포진 예방접종', tag: '상수 수요', mood: '지속 가능', vol: '103,300', stars: 3 },
         { name: '독감검사', tag: '유행 중', mood: '단발성', vol: '20,020', stars: 3 }
