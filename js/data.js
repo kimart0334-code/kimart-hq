@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-21 공개 글 기준',
+    updated: '2026-12-21 19:00 공개 글 기준',
     blogs: [
-      { name: '모카', count: 83, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '모카', count: 84, today: 1, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 2, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 13, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '테디', count: 14, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1298,10 +1298,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-21(월) 13:00 점심 갱신 — 오늘 방문자 모카51(공개 위젯 실측)·테디·호야 위젯 미표시로 기존 값 유지, 데이터랩 12/20 기준 과메기 식품 1위 탈환·빨래건조대 생활/건강 1위 유지·생활공작소 순위 이탈(1차)',
+  updated: '2026-12-21(월) 19:00 저녁 갱신 — 공개 글 모카84·테디14·호야2(오늘 발행 모카1·테디1·호야0), 오늘 방문자 모카103·호야5(공개 위젯 실측)·테디 미표시로 기존 값 유지, 서로이웃 수는 위젯 미표시(전체 이웃만 표시)라 기존 값 유지, 지금 뜨는 것 머랭롤 후속 추가',
   accounts: {
     '모카': {
-      visit: { value: 51, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 103, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1322,6 +1322,7 @@ const HQ_GAUGES = {
       ] },
       hot: [
         { name: 'CU 리센느 호빵 3종·협업 14종', tag: 'D-2·12/23 호빵 3종·12/29 삼각김밥 6종·누적 800만 개·띠부씰 190종·클로드 보류 판정', mood: '단발성', vol: '확인 중', stars: 5 },
+        { name: 'CU·세븐일레븐 머랭롤 후속', tag: 'CU 라즈베리요거트 12/23·세븐일레븐 딸기 머랭롤 12/22 선판매·4,900원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '오설록 해리포터 컬렉션', tag: 'D+0·오늘 정식 출시·연말 한정', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '성심당 딸기시루 막내', tag: 'D+0·오늘 판매 시작(대전)·2.3kg 12/23', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 치로루초코딸기모찌', tag: 'D-1·12/22·2,500원', mood: '단발성', vol: '확인 중', stars: 4 },
@@ -1365,7 +1366,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 5, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
