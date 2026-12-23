@@ -4,15 +4,15 @@ const CACHE = 'kimart-hq-v399';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=399',
-  './js/data.js?v=399',
-  './js/app.js?v=399',
-  './manifest.json?v=399',
-  './assets/jarvis_hologram.png?v=399',
-  './assets/icon-192.png?v=399',
-  './assets/icon-512.png?v=399',
-  './assets/apple-touch-icon.png?v=399',
-  './assets/favicon-32.png?v=399'
+  './css/styles.css?v=400',
+  './js/data.js?v=400',
+  './js/app.js?v=400',
+  './manifest.json?v=400',
+  './assets/jarvis_hologram.png?v=400',
+  './assets/icon-192.png?v=400',
+  './assets/icon-512.png?v=400',
+  './assets/apple-touch-icon.png?v=400',
+  './assets/favicon-32.png?v=400'
 ];
 
 self.addEventListener('install', (event) => {
