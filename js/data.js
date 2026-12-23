@@ -1321,7 +1321,7 @@ const HQ_GAUGES = {
   updated: '2026-12-23(수) 13:00 핫이슈 체크 — 데이터랩 12/22 기준 식품·생활/건강 반영, 오늘 방문자 모카64(12:57~12:59 공개 위젯 실측)·테디·호야 미표시로 기존 값 유지, 테디 체험판 2건 골든타임 종료로 hot 제외',
   accounts: {
     '모카': {
-      visit: { value: 117, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 17, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1378,7 +1378,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 5, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
