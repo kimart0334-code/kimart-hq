@@ -16,9 +16,9 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-24 공개 글 기준',
+    updated: '2026-12-24 19:00 공개 화면 실측',
     blogs: [
-      { name: '모카', count: 86, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '모카', count: 87, today: 1, nbToday: 0, nbTotal: 199, approved: true },
       { name: '호야', count: 2, today: 0, nbToday: 0, nbTotal: 91 },
       { name: '테디', count: 15, today: 0, nbToday: 0, nbTotal: 77 }
     ]
@@ -1321,10 +1321,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-24(목) 13:00 핫이슈 체크 — 데이터랩 12/23 기준 식품·생활/건강 반영(딸기 9→4위·대게 신규, 다이어리 10→2위·가열텀블러 신규), 오늘 방문자 모카37·호야2(12:58~13:00 공개 위젯 실측)·테디 미표시로 기존 값 유지, 노브랜드 샤퀴테리 7종 오늘 출시 hot 신규',
+  updated: '2026-12-24(목) 19:00 저녁 갱신 — 공개 화면 실측 모카 87글·오늘 1편·오늘 방문자 77, 테디 15글·오늘 0편·방문자 미표시(기존 유지), 호야 2글·오늘 0편·오늘 방문자 3, 서로이웃 별도 미표시로 기존 값 유지, hot 저녁 재확인(세븐일레븐 8,000원대 치킨 할인·GS25 우마무스메 12/30 추가)',
   accounts: {
     '모카': {
-      visit: { value: 37, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 77, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1344,6 +1344,7 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: '세븐일레븐 8,000원대 치킨 할인', tag: 'D+0·오늘부터 연말까지 할인', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '하정우 마키키 와인', tag: '전국 판매 D+0·오늘부터·팝업 ~12/27', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '하림 맛닭가슴살 피자맛', tag: 'D+0·오늘 편의점 입점·단백질 16g', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '노브랜드 세스크멘슬 샤퀴테리 7종', tag: 'D+0·오늘 출시·플래터 9,980원 한정·파스타 2,980원', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -1375,6 +1376,7 @@ const HQ_GAUGES = {
       visit: { value: 13, goal: 1000, posts: 9, neighbors: 77 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null, hot: [
+        { name: 'GS25 우마무스메 햄버거·도시락', tag: 'D-6·12/30 출시·게임 IP 협업', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '다이어리', tag: '생활/건강 10→2위 급상승(12/23 기준)', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '빨래건조대', tag: '생활/건강 3→4위(12/23 기준)', mood: '지속 가능', vol: '확인 중', stars: 3 },
         { name: '생활공작소', tag: '생활/건강 순위 이탈(4차)', mood: '지속 가능', vol: '확인 중', stars: 3 },
@@ -1386,7 +1388,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 2, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 3, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
