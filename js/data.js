@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-25 공개 글 기준',
+    updated: '2026-12-25 19:00 공개 실측',
     blogs: [
       { name: '모카', count: 87, today: 0, nbToday: 0, nbTotal: 199, approved: true },
-      { name: '호야', count: 2, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 15, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '호야', count: 3, today: 1, nbToday: 0, nbTotal: 91 },
+      { name: '테디', count: 16, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1327,10 +1327,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-25(금) 13:00 점심 갱신 — 공개 블로그 오늘 방문자 모카 14·호야 4(12:58 실측), 테디 미표시(기존 유지), hot 점심 재확인(세븐일레븐 마이스윗피아노 딸기 8종 마지막 2종 오늘 출시·독감 51주차 41.5명·크리스마스트리 생활/건강 2위 재진입)',
+  updated: '2026-12-25(금) 19:00 저녁 갱신 — 공개 블로그 실측(18:58) 글 모카 87(오늘 0)·테디 16(오늘 1)·호야 3(오늘 1), 오늘 방문자 모카 26·호야 13, 테디 방문자·3곳 서로이웃 미표시(기존 유지), hot 저녁 재확인(CU 튀김폭탄튀김우동·스스스두바이샌드 추가, 맥도날드 행운버거 D-3 유지)',
   accounts: {
     '모카': {
-      visit: { value: 14, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 26, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1350,6 +1350,7 @@ const HQ_GAUGES = {
         { title: '티니핑 크리스마스 씰 GS25 3,000원, 12월 1일부터 사면 기부돼요', keyword: '티니핑 크리스마스 씰 (검색비허용 글)', rank: 0 }
       ] },
       hot: [
+        { name: 'CU 치트키 튀김폭탄튀김우동·스스스두바이샌드', tag: 'D+1~2·12/23~24 공식 SNS 공개·튀김우동 2,200원·두바이샌드 4,700원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '세븐일레븐 마이스윗피아노 딸기 8종', tag: 'D+0·오늘 마지막 2종(모찌롤 4,000원·크루아상 3,600원)·1,000~4,500원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '이마트24 딸기생초코파이', tag: 'D+0·오늘 출시·2,700원·겨울 디저트 5종 마지막 탄', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '세븐일레븐 8,000원대 치킨 할인', tag: 'D+1·연말까지 할인', mood: '단발성', vol: '확인 중', stars: 3 },
@@ -1396,7 +1397,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 4, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 13, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
