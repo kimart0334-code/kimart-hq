@@ -18,9 +18,9 @@ const HQ_META = {
     target: 50,
     updated: '2026-12-27 공개 글 기준',
     blogs: [
-      { name: '모카', count: 88, today: 0, nbToday: 0, nbTotal: 199, approved: true },
-      { name: '호야', count: 4, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 17, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '모카', count: 89, today: 1, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '호야', count: 5, today: 1, nbToday: 0, nbTotal: 91 },
+      { name: '테디', count: 18, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1339,10 +1339,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-27(일) 13:00 핫이슈 체크 — 데이터랩 12/26 기준 안마의자 생활/건강 8→1위·문풍지 7위 신규, 노로바이러스 7주 연속 증가(51주차 289명) 호야 후보 신규, 방문자 모카 27·호야 4 실측',
+  updated: '2026-12-27(일) 19:00 주간 수치 갱신 — 공개 실측 모카 89·테디 18·호야 5(오늘 각 1편), 오늘 방문자 모카 51·호야 6·테디 미표시, 지금 뜨는 것 저녁 재확인(행운버거 D-1·다이소 양 시리즈 D-1 기존 목록 유지)',
   accounts: {
     '모카': {
-      visit: { value: 27, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 51, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1407,7 +1407,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 4, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 6, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
