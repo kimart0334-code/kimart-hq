@@ -1347,7 +1347,7 @@ const HQ_GAUGES = {
   updated: '2026-12-27(일) 19:00 주간 수치 갱신 — 공개 실측 모카 89·테디 18·호야 5(오늘 각 1편), 오늘 방문자 모카 51·호야 6·테디 미표시, 지금 뜨는 것 저녁 재확인(행운버거 D-1·다이소 양 시리즈 D-1 기존 목록 유지)',
   accounts: {
     '모카': {
-      visit: { value: 51, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 9, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1409,7 +1409,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 6, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 0, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
