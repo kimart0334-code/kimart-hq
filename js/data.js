@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-28 공개 글 기준',
+    updated: '2026-12-28 19:00 공개 실측 기준',
     blogs: [
-      { name: '모카', count: 89, today: 0, nbToday: 0, nbTotal: 199, approved: true },
-      { name: '호야', count: 5, today: 0, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 18, today: 0, nbToday: 0, nbTotal: 77 }
+      { name: '모카', count: 90, today: 1, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '호야', count: 6, today: 1, nbToday: 0, nbTotal: 91 },
+      { name: '테디', count: 19, today: 1, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1347,10 +1347,10 @@ const ROADMAP = [
    - 쿠파스는 큰 가전·고가 제품만 가능 (coupas: true). 불가한 건 표기하지 않음.
    ============================================================ */
 const HQ_GAUGES = {
-  updated: '2026-12-28(월) 13:00 핫이슈 체크 — 데이터랩 12/27 기준(식품 떡국떡 3위 신규·생활/건강 빨래건조대 1위 탈환·디지털/가전 가습기 1위), 오늘 방문자 모카 29·호야 6·테디 미표시, 호야 hot 질병 소재 제거·소형가전 교체',
+  updated: '2026-12-28(월) 19:00 저녁 갱신 — 공개 실측 공개 글 모카 90·테디 19·호야 6(오늘 각 1편), 오늘 방문자 모카 48·호야 9·테디 미표시, 모카 hot GS25 밀크티 4종(12/30 출시) 추가·박은영 협업 골든타임 경과로 제거',
   accounts: {
     '모카': {
-      visit: { value: 29, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 48, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1377,7 +1377,7 @@ const HQ_GAUGES = {
         { name: 'CU 리센느 협업 14종', tag: '호빵 2종 경과·12/29 삼각김밥 D-1·12/30 달구마 단팥 D-2·누적 800만 개·띠부씰 190종', mood: '단발성', vol: '확인 중', stars: 5 },
         { name: '매머드커피 붕어빵', tag: 'D-1·12/29 출시·겨울 디저트 13종 완성', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '세븐일레븐 딸기 머랭롤', tag: '정식 D-2·12/30 정식 출시·선판매 경과·4,900원', mood: '단발성', vol: '확인 중', stars: 4 },
-        { name: '이마트24 박은영 셰프 협업 3종', tag: '12/21 발표·여신로제마라샹궈 6,900원·카드 30% 할인 ~12/31', mood: '단발성', vol: '확인 중', stars: 3 },
+        { name: 'GS25 밀크티 4종', tag: 'D-2·12/30 순차 출시·공차·3시15분·차트라뮤 협업·각 2,800원', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '올리브영 해리포터 협업 230종', tag: 'D-3·12/31~1/31·식품 포함·성수 팝업', mood: '단발성', vol: '확인 중', stars: 4 },
         { name: '스타벅스 럭키 쉽 케이크', tag: '수령 D+2·12/26~1/3 수령', mood: '단발성', vol: '확인 중', stars: 3 },
         { name: '세븐일레븐 8,000원대 치킨 할인', tag: '연말까지 할인', mood: '단발성', vol: '확인 중', stars: 3 }
@@ -1414,7 +1414,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 6, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 9, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
