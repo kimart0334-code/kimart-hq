@@ -1354,7 +1354,7 @@ const HQ_GAUGES = {
   updated: '2026-12-28(월) 19:00 저녁 갱신 — 공개 실측 공개 글 모카 90·테디 19·호야 6(오늘 각 1편), 오늘 방문자 모카 48·호야 9·테디 미표시, 모카 hot GS25 밀크티 4종(12/30 출시) 추가·박은영 협업 골든타임 경과로 제거',
   accounts: {
     '모카': {
-      visit: { value: 48, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 11, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
