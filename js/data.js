@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2026-12-28 22:00 하루 마무리 — 공개 글·오늘 발행은 19:00 공개 화면 실측(모카 90·호야 6·테디 19, 오늘 각 1편), 이웃신청 모카 5곳·공감 8·댓글 7(합계 20 상한 중단)·테디 5곳·공감 5·댓글 5(신청 제한 중단)·호야 기록 없음, 오늘 방문자 모카 48·호야 9(19:00 실측)·테디 미표시',
+    updated: '2026-12-29 공개 글 기준',
     blogs: [
-      { name: '모카', count: 90, today: 1, nbToday: 5, nbTotal: 199, approved: true },
-      { name: '호야', count: 6, today: 1, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 19, today: 1, nbToday: 5, nbTotal: 77 }
+      { name: '모카', count: 90, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '호야', count: 6, today: 0, nbToday: 0, nbTotal: 91 },
+      { name: '테디', count: 19, today: 0, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -138,7 +138,7 @@ const HQ_META = {
   },
   signal: {
     lamp: 'yellow',
-    text: '12/28 발행 모카·테디·호야 각 1편(공개 90/19/6) · 이웃 모카 5·테디 5 · 임시저장 모카 2·호야 3·테디 8(전수 미확인) · 못산템 D+18(0/1) 보류',
+    text: 'D+19(못산템 0/1) · 오늘 작업 대기 중',
   },
   todayTodos: {
     note: '12/28 22:00 하루 마무리 기준입니다. 발행 모카·테디·호야 각 1편(공개 90·19·6, 19:00 실측), 이웃 모카 5·테디 5곳, 임시저장 모카 2·호야 3·테디 8개(호야·테디 전수 미확인)로 정정. 모카 리센느·티니핑과 테디 7편은 클로드 듀엣 확인 전, 민담야담 테디 클립 2·3화 예약은 PC 세션 대기로 0건, 인스타 응모는 당분간 보류, 못산템 스토어 반영 0/2·주문 보고 없음.',
