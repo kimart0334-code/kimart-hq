@@ -1359,7 +1359,7 @@ const HQ_GAUGES = {
   updated: '2026-12-29(화) 13:00 핫이슈 갱신 — 모카 hot QWER 포토카드 샌드위치·춘식이 키링·복받을거양 신규, 테디 스노우체인 생활/건강 1위·워셔액 신규, 호야 가습기 1위 유지·가열식가습기 9위 신규, 방문자 모카 52·호야 6 반영(테디 미표시)',
   accounts: {
     '모카': {
-      visit: { value: 52, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 9, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
@@ -1427,7 +1427,7 @@ const HQ_GAUGES = {
       ], weekly: null
     },
     '호야': {
-      visit: { value: 6, goal: 1000, posts: 0, neighbors: 91 },
+      visit: { value: 1, goal: 1000, posts: 0, neighbors: 91 },
       adpost: { value: null, note: '애드포스트 심사 중' },
       rank: null,
       hot: [
