@@ -1,13 +1,13 @@
 /* KIMART HQ · service worker — 오프라인에서도 상황실이 열리도록 */
 /* build rev: v366 · 12/18 17:00 정기 동기화 (오후 변동: 가격 복원·리뷰 포인트 2/2 완료, GB70 v4 복원가·스퀴지 썸네일+상세 첫 화면 PASS, 스토어 반영 0/2, 스퀴지 상세 전체 완성 대기) */
-const CACHE = 'kimart-hq-v461';
+const CACHE = 'kimart-hq-v462';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=461',
-  './js/data.js?v=461',
-  './js/app.js?v=461',
-  './manifest.json?v=461',
+  './css/styles.css?v=462',
+  './js/data.js?v=462',
+  './js/app.js?v=462',
+  './manifest.json?v=462',
   './assets/jarvis_hologram.png?v=461',
   './assets/icon-192.png?v=461',
   './assets/icon-512.png?v=461',
