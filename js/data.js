@@ -16,11 +16,11 @@ const HQ_META = {
   },
   adpost: {
     target: 50,
-    updated: '2027-01-01 19:00 공개 글 실측 기준',
+    updated: '2027-01-02 06:00 공개 글 실측 기준',
     blogs: [
-      { name: '모카', count: 98, today: 3, nbToday: 0, nbTotal: 199, approved: true },
-      { name: '호야', count: 11, today: 2, nbToday: 0, nbTotal: 91 },
-      { name: '테디', count: 23, today: 1, nbToday: 0, nbTotal: 77 }
+      { name: '모카', count: 98, today: 0, nbToday: 0, nbTotal: 199, approved: true },
+      { name: '호야', count: 11, today: 0, nbToday: 0, nbTotal: 91 },
+      { name: '테디', count: 23, today: 0, nbToday: 0, nbTotal: 77 }
     ]
   },
   hotTopics: {
@@ -1377,7 +1377,7 @@ const HQ_GAUGES = {
   updated: '2027-01-01(금) 13:00 핫이슈 체크 실측 — 오늘 방문자 모카 90·호야 11 반영(테디 위젯 미표시로 기존 유지), 데이터랩 기준일 12/31(식품 젖산마그네슘 7→1위·생활/건강 다이어리 1위·디지털/가전 가습기 1위 유지), 모카 hot GS25 카페25 1,500원 신규·컴포즈 가격 보강, 호야 hot 에어프라이어 에너지 라벨 시행 신규',
   accounts: {
     '모카': {
-      visit: { value: 90, goal: 1000, posts: 73, neighbors: 199 },
+      visit: { value: 22, goal: 1000, posts: 73, neighbors: 199 },
       adpost: { value: 1768, note: '오늘 수익 집계 전' },
       rank: { inCnt: 4, total: 15, ai: null, home: null, period: '11월 30일(월) ~ 12월 6일(일)', posts: [
         { title: '12월 4일 나온 투어스 병, 미에로화이바 겨울 에디션은 뭐가 다를까요?', keyword: '투어스 미에로화이바', rank: 1 },
